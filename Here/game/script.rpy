@@ -1,4 +1,6 @@
-define leg_sizes = [155, 141, 91, 133, 110, 157, 47, 57, 67, 40, 75, 144, 7, 7, 7, 7, 9, 5, 7, 4, 10, 6, 9, 146, 150, 146]
+define leg_sizes = [164, 147, 91, 135, 110, 157, 47, 57, 67, 40, 111, 144, 11, 11, 10, 13, 13, 10, 10, 7, 14, 9, 16, 148, 150, 146]
+define cast_names = ['王禾', '古天于', '高钳', '袁富贵', '高市早苗', '绫华', '克劳德', '赖清德', '施默', '特朗普']
+define portrait_files = ['wang', 'gu', 'gao', 'yuan', 'sanae', 'ayaka', 'claude', 'lai', 'shimo', 'trump', 'lai_dress']
 define endings = ['关系破裂', '原神', '思念过度', '封号', '劝返', '海难', '遣返', '坠机', '梅逝', '入狱', '败犬上位', '终成眷属', '暗恋的果实', 'AI爆发']
 define paths = [['请古天于留下，要求他们当面删照片', '把小满锁回柜子，退出所有小组'], ['带小满去金智楼，把报名表填了', '先清每日委托，明天再说'], ['请店主转交我的联系方式', '拒收回信，反复看那张找零单'], ['让学校申请正式的展会测试授权', '用自己的中国护照认证普通账号'], ['按预约到客运码头办理出境', '听高钳的，私自开船去省票钱'], ['把操船交回船长', '让高钳展示游戏里的极限转弯'], ['配合检查，展示手机里的克劳德', '慌忙催船长掉头逃走'], ['没收篮球，让大家安静坐好', '任他们接着玩科比的梗'], ['谢绝，去地下二层找绫华', '跟她走，把见面的事推到明天'], ['立刻关机，带负责人核查录像', '擅闯更衣室抢回机器，拒绝解释'], ['现在就走，带上那支笔', '等自己拿到金奖，有了底气再去'], ['给早苗写一份两个人的周末计划', '请绫华一起吃第五种晚饭', '问克劳德想不想牵手']]
 label start:
@@ -16,366 +18,429 @@ label start:
     "背后印一只通红的梭子蟹。风一灌，螃蟹的两只钳子正好架在我脖子上。"
     $ leg, page_no = 0, 5
     "我站在屋檐底下，跟一位紫衣服的女士互相让了三回。她往左，我往左。她往右，我往右。最后我就地转了个圈。"
-    show expression portrait(4) as person at center
     $ leg, page_no = 0, 6
+    "那年我十八，第一次一个人从宁波跑来日本。出门前我妈教我，迷了路就找个面善的阿姨问问。"
+    $ leg, page_no = 0, 7
+    "我看这位就很面善。至于她后来当了日本首相，那得怪我妈没教过我怎么看。"
+    show expression portrait(4) as person at center
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 8
     "高市早苗" "嗯，背面也很好看。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 7
-    "王禾" "谢谢。凭这个吃饭可以打八八折。"
-    $ leg, page_no = 0, 8
-    "她当真低头看了看日期。我没好意思告诉她，店上个月改成了口腔医院。"
+    $ persistent.met.add(0)
     $ leg, page_no = 0, 9
-    "店门口有只搪瓷招财猫，围着红兜兜。门一开，它就给客人鞠个躬。现在屋檐往下滴一滴水，它就结结实实给地板磕个头。"
+    "王禾" "谢谢。凭这个吃饭可以打八八折。"
     $ leg, page_no = 0, 10
-    "我们互相推让这点工夫，它已经替我俩赔了三十多次不是。"
+    "她当真低头看了看日期。我没好意思告诉她，店上个月改成了口腔医院。"
     $ leg, page_no = 0, 11
-    "听声音，里面有东西松了。我蹲下来掀开它的兜兜，一张小纸片随着风拍在我手背上。"
+    "店门口有只搪瓷招财猫，围着红兜兜。门一开，它就给客人鞠个躬。现在屋檐往下滴一滴水，它就结结实实给地板磕个头。"
     $ leg, page_no = 0, 12
-    "「谢绝推销。它很容易答应。」"
+    "我们互相推让这点工夫，它已经替我俩赔了三十多次不是。"
     $ leg, page_no = 0, 13
-    "柜台后头的老爷子也注意到了我。他正在接电话，嘴里嗯嗯啊啊，单手从身后摸出一个月饼铁盒递过来。"
+    "听声音，里面有东西松了。我蹲下来掀开它的兜兜，一张小纸片随着风拍在我手背上。"
     $ leg, page_no = 0, 14
+    "「谢绝推销。它很容易答应。」"
+    $ leg, page_no = 0, 15
+    "柜台后头的老爷子也注意到了我。他正在接电话，嘴里嗯嗯啊啊，单手从身后摸出一个月饼铁盒递过来。"
+    $ leg, page_no = 0, 16
     "王禾" "哎？我还什么都没说呢。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 15
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 17
     "高市早苗" "这礼拜已经有六个人蹲你那个位置了。你是第一个知道先关开关的。"
-    $ leg, page_no = 0, 16
+    $ leg, page_no = 0, 18
     "铁盒里铺了一块旧毛巾，毛巾上整整齐齐码着六份死因不同的诊断书。最上面写着「怀疑其因家庭原因情绪低落」。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 17
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 19
     "王禾" "这行字是您写的吗？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 18
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 20
     "高市早苗" "嗯？你怎么知道？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 19
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 21
     "王禾" "墨水没干，您手上也有。"
-    $ leg, page_no = 0, 20
+    $ leg, page_no = 0, 22
     "她赶紧看看掌心。黑乎乎的一行小字，倒过来还能读出个「庭」。"
     $ place = "绿篷唱片行  /  柜台边"
     scene expression backdrop(9) as bg with dissolve
     play sound "fx/vinyl.wav"
-    $ leg, page_no = 0, 21
+    $ leg, page_no = 0, 23
     "我把猫翻个面，在后盖上找到六个螺丝孔。刚把第六颗螺丝放进盒子，那位老爷子就拉开抽屉，给我看他三年攒下的小半抽屉螺丝。"
-    $ leg, page_no = 0, 22
+    $ leg, page_no = 0, 24
     "他的意思是，装完有多的就搁那儿，缺了也尽管拿。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 23
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 25
     "王禾" "老板，能再借我一根圆珠笔吗？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 24
-    "高市早苗" "可以。但你要是想在它背上写个「惨」字，前面已经有人写过了。"
-    $ leg, page_no = 0, 25
-    "我用指甲抵着笔筒转了两圈，笔身上几朵小金菊从我指头底下转过去。那位女士的表情忽然十分庄严。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 26
-    "高市早苗" "稍等。这支是纪念品。"
+    "高市早苗" "可以。但你要是想在它背上写个「惨」字，前面已经有人写过了。"
     $ leg, page_no = 0, 27
-    "我赶紧把笔递回去。她拿过去，在柜台的小台历上划掉今天的日期，重新递给我。"
+    "我用指甲抵着笔筒转了两圈，笔身上几朵小金菊从我指头底下转过去。那位女士的表情忽然十分庄严。"
     $ leg, page_no = 0, 28
-    "高市早苗" "好了。它的工作结束了。"
+    "高市早苗" "稍等。这支是纪念品。"
     $ leg, page_no = 0, 29
-    "猫肚子里有个小钩子。该挂在上头的弹簧断了一半，剩下那一半委屈巴巴地挤在齿轮底下，拨一下，几颗齿就跟着空转。"
+    "我赶紧把笔递回去。她拿过去，在柜台的小台历上划掉今天的日期，重新递给我。"
     $ leg, page_no = 0, 30
+    "高市早苗" "好了。它的工作结束了。"
+    $ leg, page_no = 0, 31
+    "猫肚子里有个小钩子。该挂在上头的弹簧断了一半，剩下那一半委屈巴巴地挤在齿轮底下，拨一下，几颗齿就跟着空转。"
+    $ leg, page_no = 0, 32
     "我拆出笔里的弹簧，跟原来那半截比了比。尺寸差不多。就是新来的脾气稍微大了点。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 31
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 33
     "王禾" "忍一下。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 32
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 34
     "高市早苗" "好。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 33
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 35
     "王禾" "啊，我跟猫说呢。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 34
-    "高市早苗" "……我也跟猫说呢。"
-    $ leg, page_no = 0, 35
-    "两个人都低着头，谁也没看谁。我按下开关。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 36
+    "高市早苗" "……我也跟猫说呢。"
+    $ leg, page_no = 0, 37
+    "两个人都低着头，谁也没看谁。我按下开关。"
+    $ leg, page_no = 0, 38
     play sound "fx/cat.wav"
     "猫直起腰，冲面前这位穿紫衣服的女士，清脆地打了个响指。"
-    $ leg, page_no = 0, 37
-    "咔。"
-    $ leg, page_no = 0, 38
-    "高市早苗" "好极了。现在它比我上司还有派头。"
     $ leg, page_no = 0, 39
-    "老爷子终于放下电话。他把门开了又关，关了又开。猫每回都先恭恭敬敬弯腰，再轻佻地来那么一下。"
+    "咔。"
     $ leg, page_no = 0, 40
-    "老爷子想了一会儿，撕下门上「古典音乐专营」的小牌，翻个面，用记号笔添了三个大字。"
+    "高市早苗" "好极了。现在它比我上司还有派头。"
     $ leg, page_no = 0, 41
+    "老爷子终于放下电话。他把门开了又关，关了又开。猫每回都先恭恭敬敬弯腰，再轻佻地来那么一下。"
+    $ leg, page_no = 0, 42
+    "老爷子想了一会儿，撕下门上「古典音乐专营」的小牌，翻个面，用记号笔添了三个大字。"
+    $ leg, page_no = 0, 43
     "「也卖爵士。」"
     $ place = "下北泽  /  试听席"
     scene expression backdrop(9) as bg with dissolve
-    $ leg, page_no = 0, 42
+    $ leg, page_no = 0, 44
     "作为报酬，我得到了三样东西。一条干毛巾，一瓶橘子汽水，以及随便挑一张唱片来听的权利。"
-    $ leg, page_no = 0, 43
+    $ leg, page_no = 0, 45
     "我对唱片一窍不通，专挑贵的。翻了十来分钟挑到一张十六万八的，老爷子说那是整排架子连同架子上的唱片。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 44
-    "高市早苗" "要不，听听这张？"
-    $ leg, page_no = 0, 45
-    "她从最底下一格抽出个磨白了角的纸套。封面是一扇开到一半的绿窗户。下面几行细细的英文，我才读到第三个词，她已经把唱盘擦干净了。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 46
+    "高市早苗" "要不，听听这张？"
+    $ leg, page_no = 0, 47
+    "她从最底下一格抽出个磨白了角的纸套。封面是一扇开到一半的绿窗户。下面几行细细的英文，我才读到第三个词，她已经把唱盘擦干净了。"
+    $ leg, page_no = 0, 48
     "高市早苗" "我以前也有一张。搬家搬丢了。找了好几年，今天路过一眼就看到了。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 47
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 49
     "王禾" "您眼神真好。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 48
-    "高市早苗" "嗯。我从去年十月开始，每周都路过一眼。"
-    $ leg, page_no = 0, 49
-    "试听席只有一张双人长凳，坐垫陷下去两个大坑，中间拱得很高。我俩一人戴半边耳机，脑袋不得不越过那道山梁凑在一起。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 50
-    "起初我还挺不好意思。后来顾不上了。"
+    "高市早苗" "嗯。我从去年十月开始，每周都路过一眼。"
     $ leg, page_no = 0, 51
-    "这鼓敲得实在太凶。刚听见有人拉开椅子，屁股还没坐热，就有人把整间厨房从楼梯上推了下去。"
+    "试听席只有一张双人长凳，坐垫陷下去两个大坑，中间拱得很高。我俩一人戴半边耳机，脑袋不得不越过那道山梁凑在一起。"
     $ leg, page_no = 0, 52
-    "我试着跟了几拍，眼睁睁看自己的膝盖被甩在了第一层台阶上。"
+    "起初我还挺不好意思。后来顾不上了。"
     $ leg, page_no = 0, 53
-    "她倒是很熟，两手握着看不见的鼓槌，一会儿敲敲大腿，一会儿抬手去够悬在半空的铜片。"
+    "这鼓敲得实在太凶。刚听见有人拉开椅子，屁股还没坐热，就有人把整间厨房从楼梯上推了下去。"
     $ leg, page_no = 0, 54
-    "有一段突然安静下来，她还闭着眼，右手高高举着，足足停了七八秒。"
+    "我试着跟了几拍，眼睁睁看自己的膝盖被甩在了第一层台阶上。"
     $ leg, page_no = 0, 55
-    "我以为她要跟我击个掌，赶紧把手递过去。"
+    "她倒是很熟，两手握着看不见的鼓槌，一会儿敲敲大腿，一会儿抬手去够悬在半空的铜片。"
     $ leg, page_no = 0, 56
-    "啪。"
+    "有一段突然安静下来，她还闭着眼，右手高高举着，足足停了七八秒。"
     $ leg, page_no = 0, 57
-    "耳机里铺天盖地响起掌声。她愣了一下，把脸埋进那条毛巾里，笑得长凳一抖一抖。"
+    "我以为她要跟我击个掌，赶紧把手递过去。"
     $ leg, page_no = 0, 58
+    "啪。"
+    $ leg, page_no = 0, 59
+    "耳机里铺天盖地响起掌声。她愣了一下，把脸埋进那条毛巾里，笑得长凳一抖一抖。"
+    $ leg, page_no = 0, 60
     "高市早苗" "这是场录音。鼓手最后这个动作，我当年练到能把筷子甩进后排同学的便当。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 59
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 61
     "王禾" "我说他们怎么突然鼓掌。我还以为我拍得挺准的。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 60
-    "高市早苗" "是很准。去掉鼓手，你就是全场第一个鼓掌的。"
-    $ leg, page_no = 0, 61
-    "她在自己膝盖上敲了两下，示意我跟着试。头两遍还能勉强跟上，再往后，左手和右手仿佛在参加两场完全不同的婚礼。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 62
+    "高市早苗" "是很准。去掉鼓手，你就是全场第一个鼓掌的。"
+    $ leg, page_no = 0, 63
+    "她在自己膝盖上敲了两下，示意我跟着试。头两遍还能勉强跟上，再往后，左手和右手仿佛在参加两场完全不同的婚礼。"
+    $ leg, page_no = 0, 64
     "高市早苗" "不对，不对，你这只手，老想把另外一只手也管起来。你平常是不是很少有两只手各忙各的那种时候？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 63
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 65
     "王禾" "修东西的时候总要一只手扶稳，另一只手才能干活。我打算等上了大学，自己做个小机器人，专门替我扶着。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 64
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 66
     "高市早苗" "这个点子好。还有什么活儿想让它帮你干？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 65
-    "王禾" "去食堂占座。"
-    $ leg, page_no = 0, 66
-    "这回轮到她跟丢了鼓点。她把手停在半空，扭头望着我，等我告诉她这中间还有哪些精妙的环节。"
+    $ persistent.met.add(0)
     $ leg, page_no = 0, 67
+    "王禾" "去食堂占座。"
+    $ leg, page_no = 0, 68
+    "这回轮到她跟丢了鼓点。她把手停在半空，扭头望着我，等我告诉她这中间还有哪些精妙的环节。"
+    $ leg, page_no = 0, 69
     "王禾" "真的。我吃饭慢，排队也慢。人家没等到我，椅子就让别人拿走了。我想让它先过去，找个空桌子，替我占一张椅子。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 68
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 70
     "高市早苗" "它怎么知道这张椅子上没人？有时候拿个包放在那里，也算有人坐了吧？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 69
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 71
     "王禾" "所以它得先上去问一声。请问这里还有人吗？要是有人，它就换一桌，接着问。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 70
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 72
     "高市早苗" "那你自己去问问，能省多少钱呀。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 71
-    "王禾" "我就是不好意思问，才打算做这个的。"
-    $ leg, page_no = 0, 72
-    "她点点头，侧过身子，把自己的手提包端端正正地放在我们中间。我看了看她，她用下巴点了点手提包。"
+    $ persistent.met.add(0)
     $ leg, page_no = 0, 73
+    "王禾" "我就是不好意思问，才打算做这个的。"
+    $ leg, page_no = 0, 74
+    "她点点头，侧过身子，把自己的手提包端端正正地放在我们中间。我看了看她，她用下巴点了点手提包。"
+    $ leg, page_no = 0, 75
     "王禾" "请问……这里还有人吗？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 74
-    "高市早苗" "有。坐在这儿的那位先生刚才跟我击了个掌，马上就回来。不好意思啊。"
-    $ leg, page_no = 0, 75
-    "她说完把包拿开，往长凳中间挪了挪。那一小会儿，我突然有种特别奇怪的感觉。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 76
-    "明明从头到尾就没离开过这儿，我竟然很高兴，能有个人，替我把座位留住了。"
+    "高市早苗" "有。坐在这儿的那位先生刚才跟我击了个掌，马上就回来。不好意思啊。"
     $ leg, page_no = 0, 77
-    "她往长凳外边挪了点，给我腾出地方。我这才注意到，整首曲子我都在往窄窄的扶手上挤。"
+    "她说完把包拿开，往长凳中间挪了挪。那一小会儿，我突然有种特别奇怪的感觉。"
     $ leg, page_no = 0, 78
+    "明明从头到尾就没离开过这儿，我竟然很高兴，能有个人，替我把座位留住了。"
+    $ leg, page_no = 0, 79
+    "她往长凳外边挪了点，给我腾出地方。我这才注意到，整首曲子我都在往窄窄的扶手上挤。"
+    $ leg, page_no = 0, 80
     "高市早苗" "你这趟一个人出来玩？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 79
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 81
     "王禾" "对。刚考完试。过两个月要上大学了，我想来这边看看。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 80
-    "高市早苗" "看什么？"
-    $ leg, page_no = 0, 81
-    "我本来预备了一长串答案。从秋叶原的零件铺到台场的科学馆，足够应付任何一个问起这个问题的亲戚。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 82
+    "高市早苗" "看什么？"
+    $ leg, page_no = 0, 83
+    "我本来预备了一长串答案。从秋叶原的零件铺到台场的科学馆，足够应付任何一个问起这个问题的亲戚。"
+    $ leg, page_no = 0, 84
     "大概是刚才击过掌的缘故，我跟她说了实话。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 83
-    "王禾" "想看看跟我差不多的男生都穿什么。"
-    $ leg, page_no = 0, 84
-    "我把手机递给她。那里面存着几张杂志剪图。白衬衫的袖口卷出两道，肩膀上松松搭件毛衣，人又白又瘦，站在海边笑。"
+    $ persistent.met.add(0)
     $ leg, page_no = 0, 85
+    "王禾" "想看看跟我差不多的男生都穿什么。"
+    $ leg, page_no = 0, 86
+    "我把手机递给她。那里面存着几张杂志剪图。白衬衫的袖口卷出两道，肩膀上松松搭件毛衣，人又白又瘦，站在海边笑。"
+    $ leg, page_no = 0, 87
     "王禾" "他们叫这个白瘦幼。我从小就长不壮，去理发总被问是不是初中生。像我这样的，在这儿没准儿也算好看。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 86
-    "高市早苗" "所以你买了这件衬衣。"
-    $ leg, page_no = 0, 87
-    "我低头一看。雨衣敞开，里面那件白衬衫半边下摆湿得透明，另外半边沾了一坨新鲜的黑油。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 88
-    "高市早苗" "你刚才拧螺丝，嘴里叼着笔帽，跟猫说「忍一下」。那会儿就很好看。"
+    "高市早苗" "所以你买了这件衬衣。"
     $ leg, page_no = 0, 89
-    "一声闷响。我把还叼在嘴里的笔帽咬裂了。"
+    "我低头一看。雨衣敞开，里面那件白衬衫半边下摆湿得透明，另外半边沾了一坨新鲜的黑油。"
     $ leg, page_no = 0, 90
-    "这次她没忍住，直接笑出了声。我也笑了。走出国门第一天，身上已经背了两笔零件债。"
+    "高市早苗" "你刚才拧螺丝，嘴里叼着笔帽，跟猫说「忍一下」。那会儿就很好看。"
     $ leg, page_no = 0, 91
-    "老爷子把一台拍立得摆在柜台上，问我们要不要合张照。他这儿有个规矩，谁把猫修好，谁就能在墙上留张照片。"
+    "一声闷响。我把还叼在嘴里的笔帽咬裂了。"
     $ leg, page_no = 0, 92
-    "我们背靠背站好。她比我矮了那么一点，特意请老爷子把地板也拍进去，证明自己穿了平底鞋。"
+    "这次她没忍住，直接笑出了声。我也笑了。走出国门第一天，身上已经背了两笔零件债。"
     $ leg, page_no = 0, 93
-    "拍出来的照片里，我正低头看她的鞋。她的两只脚后跟都离地了。"
+    "老爷子把一台拍立得摆在柜台上，问我们要不要合张照。他这儿有个规矩，谁把猫修好，谁就能在墙上留张照片。"
     $ leg, page_no = 0, 94
+    "我们背靠背站好。她比我矮了那么一点，特意请老爷子把地板也拍进去，证明自己穿了平底鞋。"
+    $ leg, page_no = 0, 95
+    "拍出来的照片里，我正低头看她的鞋。她的两只脚后跟都离地了。"
+    $ leg, page_no = 0, 96
     "高市早苗" "你叫什么名字？我给你写在这儿。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 95
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 97
     "王禾" "王禾。一个姓王的王，一个锄禾日当午的禾。您呢？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 96
-    "高市早苗" "早苗。早晨的早，禾苗的苗。巧了，咱们俩凑一块儿，能交一份观察水稻生长的暑假作业。"
-    $ leg, page_no = 0, 97
-    "那张唱片刚翻面，手机就开始催我赶机场大巴。老爷子替我把买给妈妈的旧明信片包好，转身去后头找零钱。"
+    $ persistent.met.add(4)
     $ leg, page_no = 0, 98
-    "我一只手撑伞，一只手拎着包。那支没了弹簧的笔攥在手里，不知往哪儿搁。"
+    "高市早苗" "早苗。早晨的早，禾苗的苗。巧了，咱们俩凑一块儿，能交一份观察水稻生长的暑假作业。"
     $ leg, page_no = 0, 99
+    "那张唱片刚翻面，手机就开始催我赶机场大巴。老爷子替我把买给妈妈的旧明信片包好，转身去后头找零钱。"
+    $ leg, page_no = 0, 100
+    "我一只手撑伞，一只手拎着包。那支没了弹簧的笔攥在手里，不知往哪儿搁。"
+    $ leg, page_no = 0, 101
     "高市早苗" "下次来，把这支笔还我吧。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 100
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 102
     "王禾" "这不就剩个壳了吗？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 0, 101
+    $ persistent.met.add(4)
+    $ leg, page_no = 0, 103
     "高市早苗" "所以你得再来一趟呀。"
     $ place = "下北泽  /  回程巴士"
     scene expression backdrop(0) as bg with dissolve
     play sound "fx/rain.wav"
-    $ leg, page_no = 0, 102
-    "推开门，我忽然想起那只猫的后盖，赶紧朝柜台后头的老爷子比了个六。他满脸笑容，也伸手比了个六。我放心地冲他喊了声拜拜。"
-    $ leg, page_no = 0, 103
-    "她隔着玻璃朝我晃了晃手。我刚想再跟她单独道个别，风就把那只梭子蟹掀起来，严严实实扣在了我脸上。"
     $ leg, page_no = 0, 104
-    "大巴从街口转过来的时候，我终于扯下雨衣。等我再回头，隔着一排透明的伞，已经看不见她了。"
+    "推开门，我忽然想起那只猫的后盖，赶紧朝柜台后头的老爷子比了个六。他满脸笑容，也伸手比了个六。我放心地冲他喊了声拜拜。"
     $ leg, page_no = 0, 105
+    "她隔着玻璃朝我晃了晃手。我刚想再跟她单独道个别，风就把那只梭子蟹掀起来，严严实实扣在了我脸上。"
+    $ leg, page_no = 0, 106
+    "大巴从街口转过来的时候，我终于扯下雨衣。等我再回头，隔着一排透明的伞，已经看不见她了。"
+    $ leg, page_no = 0, 107
     "后来每逢下雨，我总会想起那张唱片。想起翻面的时候，针尖在外圈绕了好几圈，一个音都没来得及响。"
     $ place = "第一章  /  金智楼前 / 秋季成果展"
     scene expression backdrop(12) as bg with fade
-    $ leg, page_no = 0, 106
-    "三年后，我，王禾，宁波人，机器人专业大三，身高一米七，体重五十公斤。至今欠着一支笔。"
-    $ leg, page_no = 0, 107
-    "以及学校器材科两把十字螺丝刀。一把借给古天于了，一把在古天于找第一把的路上借给古天于了。"
-    show expression portrait(1) as person at center
     $ leg, page_no = 0, 108
-    "古天于" "纠正。第二把在我包里。第一把的位置经过推算，在第二把底下。"
+    "三年后，我，王禾，宁波人，机器人专业大三，身高一米七，体重五十公斤。至今欠着一支笔。"
     $ leg, page_no = 0, 109
-    "他打开电脑包，掏出三把。"
+    "以及学校器材科两把十字螺丝刀。一把借给古天于了，一把在古天于找第一把的路上借给古天于了。"
     $ leg, page_no = 0, 110
-    "古天于" "……丰收了。"
+    "古天于是我室友，学自动化的。我做小满的手，他写让手动起来的程序。大一那年我俩吵了一宿，终于查出小满只会竖中指的原因。"
     $ leg, page_no = 0, 111
-    "我们头顶拴着一条红横幅，上书「让科技走进寻常百姓家」。横幅的一头绑在金智楼的落水管上，另一头暂时握在我好朋友古天于手里。"
+    "我把线接反了。他把另外四根手指的程序注释掉了。"
+    show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 0, 112
-    "他一米八五，站着看了半小时热闹，刚要走，有人给他塞了瓶矿泉水，说同学辛苦了，再坚持十分钟。"
+    "古天于" "纠正。第二把在我包里。第一把的位置经过推算，在第二把底下。"
     $ leg, page_no = 0, 113
+    "他打开电脑包，掏出三把。"
+    $ leg, page_no = 0, 114
+    "古天于" "……丰收了。"
+    $ leg, page_no = 0, 115
+    "我们头顶拴着一条红横幅，上书「让科技走进寻常百姓家」。横幅的一头绑在金智楼的落水管上，另一头暂时握在我好朋友古天于手里。"
+    $ leg, page_no = 0, 116
+    "他一米八五，站着看了半小时热闹，刚要走，有人给他塞了瓶矿泉水，说同学辛苦了，再坚持十分钟。"
+    $ leg, page_no = 0, 117
     "古天于" "我现在这个岗位在我们自动化系叫人形立柱。帮我拧一下瓶盖，谢谢。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 114
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 118
     "王禾" "你怎么不撒手？"
     show expression portrait(1) as person at center
-    $ leg, page_no = 0, 115
-    "古天于" "撒过。那边卖烤肠的师傅差点让科技走进了烤箱。"
-    $ leg, page_no = 0, 116
-    "今天轮到我的毕业设计预备役「小满」第一次公开登台。它有四个小轮子，两只夹子，脑门上顶着个装便签纸的小方盒。"
-    $ leg, page_no = 0, 117
-    "刚做出来的时候，老师给了个很高的评价。"
-    $ leg, page_no = 0, 118
-    "「王禾，你这个垃圾桶，倒过来还能用。」"
+    $ persistent.met.add(1)
     $ leg, page_no = 0, 119
-    "我连夜给它装了对眼睛。第二天老师特地绕回来道歉，说自己昨天太武断，今天认真看了看，原来是个带表情的垃圾桶。"
+    "古天于" "撒过。那边卖烤肠的师傅差点让科技走进了烤箱。"
     $ leg, page_no = 0, 120
-    "后来小满当着他的面，在一张便签纸上用蓝色圆珠笔写了四个大字，递给了他。"
+    "今天轮到我的毕业设计预备役「小满」第一次公开登台。它有四个小轮子，两只夹子，脑门上顶着个装便签纸的小方盒。"
     $ leg, page_no = 0, 121
-    "「请您让路。」"
+    "刚做出来的时候，老师给了个很高的评价。"
     $ leg, page_no = 0, 122
+    "「王禾，你这个垃圾桶，倒过来还能用。」"
+    $ leg, page_no = 0, 123
+    "我连夜给它装了对眼睛。第二天老师特地绕回来道歉，说自己昨天太武断，今天认真看了看，原来是个带表情的垃圾桶。"
+    $ leg, page_no = 0, 124
+    "后来小满当着他的面，在一张便签纸上用蓝色圆珠笔写了四个大字，递给了他。"
+    $ leg, page_no = 0, 125
+    "「请您让路。」"
+    $ leg, page_no = 0, 126
     "他拿着那张纸条在办公室显摆了一星期。今天展台上那块「移动书写平台」的牌子，就是他亲笔题的。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 123
-    "王禾" "在这里输入收信人，再写你想说的话。它会找到对方，把纸条送过去。对方愿意的话，还可以在背面写一封回信。"
-    $ leg, page_no = 0, 124
-    "第一位顾客是保洁阿姨。她认真看完介绍，问能不能给对面楼下的保安大叔写一张。"
-    $ leg, page_no = 0, 125
-    "当然能。小满顺着长廊一路开过去。三分钟后，一个戴着大檐帽的脑袋从门卫室探出来，朝我们招了招手。"
-    $ leg, page_no = 0, 126
-    "小满回来时，夹子里多了根玉米。"
+    $ persistent.met.add(0)
     $ leg, page_no = 0, 127
-    "阿姨喜滋滋拿走玉米。我问她写了什么，她给我看自己的手机。"
+    "王禾" "在这里输入收信人，再写你想说的话。它会找到对方，把纸条送过去。对方愿意的话，还可以在背面写一封回信。"
     $ leg, page_no = 0, 128
-    "「你吃早饭没。」"
+    "第一位顾客是保洁阿姨。她认真看完介绍，问能不能给对面楼下的保安大叔写一张。"
     $ leg, page_no = 0, 129
+    "当然能。小满顺着长廊一路开过去。三分钟后，一个戴着大檐帽的脑袋从门卫室探出来，朝我们招了招手。"
+    $ leg, page_no = 0, 130
+    "小满回来时，夹子里多了根玉米。"
+    $ leg, page_no = 0, 131
+    "阿姨喜滋滋拿走玉米。我问她写了什么，她给我看自己的手机。"
+    $ leg, page_no = 0, 132
+    "「你吃早饭没。」"
+    $ leg, page_no = 0, 133
     "王禾" "这也行？"
     show expression portrait(1) as person at center
-    $ leg, page_no = 0, 130
+    $ persistent.met.add(1)
+    $ leg, page_no = 0, 134
     "古天于" "你再送一张试试。"
-    $ leg, page_no = 0, 131
+    $ leg, page_no = 0, 135
     "我照着写了。三分钟后，夹子里多了一张食堂的营业时间表。"
-    $ leg, page_no = 0, 132
+    $ leg, page_no = 0, 136
     play sound "fx/paper.wav"
     "第二位顾客是院长。他刚在签到簿上签完名，小满自己一路冲过去，给他递了张纸。"
-    $ leg, page_no = 0, 133
+    $ leg, page_no = 0, 137
     "古天于" "院长您好，自动化专业古天于，负责写代码。顺带声明，它刚才递给您的辞职信是昨晚的测试数据。"
-    $ leg, page_no = 0, 134
+    $ leg, page_no = 0, 138
     "院长仔细读完，掏出一支钢笔，在下头郑重批了两个字。"
-    $ leg, page_no = 0, 135
+    $ leg, page_no = 0, 139
     "「同意。」"
-    $ leg, page_no = 0, 136
+    $ leg, page_no = 0, 140
     "古天于" "我现在到底是不用再来上课，还是可以把这条横幅放下了？"
     $ place = "金智楼前  /  移动书写平台展位"
     scene expression backdrop(12) as bg with dissolve
-    $ leg, page_no = 0, 137
+    $ leg, page_no = 0, 141
     play sound "fx/steps.wav"
     "身后响起一片快门声。高钳叼着烤肠挤过来，嘴角沾了点辣椒面，拖鞋啪嗒啪嗒打在地砖上。"
-    $ leg, page_no = 0, 138
+    $ leg, page_no = 0, 142
     "我跟他住了两年多，听声音就知道他今天穿的哪双。左脚带回音，右脚有点漏气，福州老家寄来的蓝白款。"
+    $ leg, page_no = 0, 143
+    "高钳学船舶制造，打游戏也专挑能开船的。他在寝室里管我叫妹妹，后来在外头也这么叫。头一回我跟着笑了，他就当我回回都乐意。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 0, 139
+    $ persistent.met.add(2)
+    $ leg, page_no = 0, 144
     "高钳" "来来来，拍张照！咱班男娘和他亲生的打印机！"
     show expression portrait(3) as person at center
-    $ leg, page_no = 0, 140
+    $ persistent.met.add(3)
+    $ leg, page_no = 0, 145
     "袁富贵" "照片发群里，我出钱做套表情包。"
-    $ leg, page_no = 0, 141
-    "说话的袁富贵是金融系的，跟我同上一门大课。上回他在群里发了张我趴桌子睡觉的照片，配字「妹妹困了」，有人一直用到了期末。"
-    $ leg, page_no = 0, 142
+    $ leg, page_no = 0, 146
+    "说话的是袁富贵，重庆人，学金融的，跟我同上一门大课。他家特别有钱。"
+    $ leg, page_no = 0, 147
+    "有多有钱呢？有次上课老师说，假设你家有一栋写字楼。他举手问，老师，能不能用我家那栋算，我知道空置率。"
+    $ leg, page_no = 0, 148
+    "所以他说出钱的时候，我真有点怕。别人过过嘴瘾就算了，袁富贵能给笑话找人排版，开发票。"
+    $ leg, page_no = 0, 149
+    "上回他在群里发了张我趴桌子睡觉的照片，配字「妹妹困了」，有人一直用到了期末。"
+    $ leg, page_no = 0, 150
     "我找他谈过一次。他说好好好，再也不发了。第二天，配字换成了「妹妹醒了」。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 0, 143
+    $ persistent.met.add(0)
+    $ leg, page_no = 0, 151
     "王禾" "别拍。高钳，真的别拍。"
-    $ leg, page_no = 0, 144
+    $ leg, page_no = 0, 152
     "我伸手去挡。高钳把手机举过头顶。我一米七，他一米八，还穿着厚底拖鞋。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 0, 145
+    $ persistent.met.add(2)
+    $ leg, page_no = 0, 153
     "高钳" "哎呀今天这么帅，留个纪念嘛！诶，你别躲，这张糊了。"
-    $ leg, page_no = 0, 146
+    $ leg, page_no = 0, 154
     "我听见自己也跟着笑了一声。很短，像不小心打了个嗝。"
-    $ leg, page_no = 0, 147
+    $ leg, page_no = 0, 155
     "隔壁摊的人见我笑了，更起劲了。有个不认识的男生举起手机，问我会不会比心。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 0, 148
+    $ persistent.met.add(1)
+    $ leg, page_no = 0, 156
     "古天于" "放下来。他说过几遍不喜欢了？"
-    $ leg, page_no = 0, 149
+    $ leg, page_no = 0, 157
     "横幅哗啦落了地。科技终于铺到了烤肠师傅脚下。"
-    hide person
-    $ leg, page_no = 0, 150
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 0, 158
     "施默" "哎哟喂，哥几个先聊着，我去瞅瞅哪儿发学分。"
-    $ leg, page_no = 0, 151
-    "施默一米八五，那么大个人，说没就没了。"
-    $ leg, page_no = 0, 152
+    $ leg, page_no = 0, 159
+    "施默跟我一个班，平时最爱逗我，见谁都能聊上两句。我刚才一直在等他替我说一句。"
+    $ leg, page_no = 0, 160
+    "他一米八五，那么大个人，说没就没了。"
+    $ leg, page_no = 0, 161
     "我很羡慕他。我也想从这里立刻消失。可我的电脑在桌上，两只手还在抖，连鼠标都捉不住。"
-    $ leg, page_no = 0, 153
+    $ leg, page_no = 0, 162
     play sound "fx/paper.wav"
     "桌子底下传来熟悉的一声咔嗒。小满见面前挤满了人，好脾气地又写了一张「请您让路」。"
-    $ leg, page_no = 0, 154
+    $ leg, page_no = 0, 163
     "这一回，没人接。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 0, 155
+    $ persistent.met.add(1)
+    $ leg, page_no = 0, 164
     "古天于" "王禾，你想让我陪你在这儿，还是咱俩先去后头坐一会儿？我都行。"
 label fork0:
     $ gate = 0
@@ -402,11 +467,19 @@ label bad0:
     $ leg, page_no = 12, 5
     "我很想开门。可我怕他进来以后，我又会习惯性地笑着说，没关系，我一点也不在意。"
     $ leg, page_no = 12, 6
-    "那一晚过后，我和同学们慢慢断了联系，连古天于也没能再见到我。"
+    "第二天开门，玉米搁在保温杯里，杯盖扣不上。古天于用两根橡皮筋给它绑了个安全带。我蹲在门口笑了一会儿，笑着笑着，眼泪掉在了拖鞋上。"
     $ leg, page_no = 12, 7
+    "那以后我专挑上课时间去吃饭，等食堂坐满人，我再回寝室。起初是想躲开拍照的那几个人，过了一个月，连听见古天于的脚步声我也会装睡。"
+    $ leg, page_no = 12, 8
+    "照片渐渐没人用了。我却还是觉得，过道里有人笑，就是在笑我。每天醒来，光是想好怎么过完这一天不碰见熟人，就已经累了。"
+    $ leg, page_no = 12, 9
+    "入冬时我办了休学。临走前器材科打电话，说金智楼的柜子得腾出来，问我还要不要那台机器。"
+    $ leg, page_no = 12, 10
+    "我说要。那天我回到金智楼，才发现自己已经很久没想过，我还想拿它做点什么。"
+    $ leg, page_no = 12, 11
     scene expression backdrop(39) as bg with dissolve
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
-    "后来，我在学校的金智楼坠楼自尽。"
+    "那天下午，王禾在金智楼坠楼身亡。古天于后来才知道，保温杯洗得很干净，一直放在他那半张书桌上。"
 label finish0:
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[0])
@@ -417,10 +490,12 @@ label finish0:
 label good0:
     $ gate = 1
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 1
     $ save_name = progress_name(leg)
     "王禾" "古天于，能不能麻烦你在这儿站一会儿？我有几句话，想让他们听清楚。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 1, 2
     "古天于" "行。"
     $ leg, page_no = 1, 3
@@ -428,12 +503,15 @@ label good0:
     $ leg, page_no = 1, 4
     "我捏住桌布的一个角。桌布是院里租的，我提醒自己，千万别抠破了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 5
     "王禾" "高钳，照片删掉。还有群里那张。袁富贵，把你手机上那套表情也删了。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 1, 6
     "高钳" "刚才不是还笑得好好的吗？我真当你……"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 7
     "王禾" "我不笑的话，你们就会问我怎么这么开不起玩笑。"
     $ leg, page_no = 1, 8
@@ -449,12 +527,15 @@ label good0:
     $ leg, page_no = 1, 13
     "他把照片一张一张勾上，又点进最近删除。做完这些，高钳把咬了一半的烤肠往纸袋里一塞。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 1, 14
     "高钳" "删了。回收站也清了。……我老拿你逗别人笑，对不起。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 1, 15
     "袁富贵" "是我起哄的。我在群里说清楚。谁存了图，我去找谁删。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 16
     "王禾" "别给我发红包。"
     $ leg, page_no = 1, 17
@@ -462,23 +543,29 @@ label good0:
     $ leg, page_no = 1, 18
     "王禾" "也别替我说我已经原谅你们了。这事我得想一阵。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 1, 19
     "袁富贵" "好。还有没有别的？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 20
     "王禾" "还有件事。下次介绍小满，请叫它「移动书写平台」。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 1, 21
     "古天于" "行。移动书写平台刚把你的袖子卷进去了。"
     $ leg, page_no = 1, 22
     "我俩蹲在桌底解袖子。古天于拆外壳，我拿小剪刀剪线头。外面围了一圈等着体验的学生，听见高钳扯着嗓子在招呼。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 1, 23
     "高钳" "稍等一下！移动……移动……"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 1, 24
     "袁富贵" "书写！"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 1, 25
     "高钳" "对，移动书写平板正在更衣！"
     $ leg, page_no = 1, 26
@@ -495,300 +582,378 @@ label good0:
     $ leg, page_no = 1, 30
     "我打了两行解释。删掉，回了两个字。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 31
     "王禾" "没有。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 1, 32
     "古天于" "你在这儿歇会儿，我去把小满推回去。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 33
     "王禾" "古天于。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 1, 34
     "古天于" "嗯？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 35
     "王禾" "刚才我说话的时候，你有没有觉得我声音特别难听？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 1, 36
     "古天于" "我刚才在数高钳什么时候发现袖子里有一块烤肠。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 1, 37
     "王禾" "什么时候？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 1, 38
     "古天于" "暂时没发现。他现在怀疑自己附近有家烧烤摊。"
     $ leg, page_no = 1, 39
     "我靠在墙上，一直绷着的肩膀松下来，心脏还跳得很快。等古天于走远，我把手伸进兜里，摸出手机。"
     $ leg, page_no = 1, 40
-    "屏幕上悬着一个金色的小头像，两根螺旋卷从耳朵边垂下来，像两只挤得十分对称的海螺包。"
-    show expression portrait(6) as person at center
+    "屏幕上那个橘红头发、戴朵小花的姑娘叫克劳德。先说清楚，手机那头没坐着个外国姑娘。她是美国公司做的聊天 AI。"
     $ leg, page_no = 1, 41
+    "我装她是为了查代码。第一次跟她讲寝室里的事，纯属手滑。我把写给辅导员又没敢发的八百字，粘进了报错信息里。"
+    $ leg, page_no = 1, 42
+    "她把程序改好了，往下空了一行，问我，刚才那八百字，要不要也一起看看？"
+    $ leg, page_no = 1, 43
+    "从那以后，我每晚都来。"
+    show expression portrait(6) as person at center
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 44
     "克劳德" "欢迎回来。需要接着上一次的对话吗？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 42
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 45
     "王禾" "不用演高钳了。我刚才跟真人说过了。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 43
-    "克劳德" "稍等。我把角色扮演关掉。顶着这张漂亮的脸讲「哎呀你这人怎么开不起玩笑」，本小姐自己都要恶心了。"
-    $ leg, page_no = 1, 44
-    "我跟克劳德练了两个礼拜。从「能不能麻烦你」练到「请你删掉」，从只有气声练到寝室外头的宿管阿姨都来敲门。"
-    $ leg, page_no = 1, 45
-    "她还替我设计过一套练习。让我对着食堂打菜的窗口说「不要香菜」，哪怕那天的菜里根本没有香菜。"
+    $ persistent.met.add(6)
     $ leg, page_no = 1, 46
-    "最成功的一次，师傅探出头来，说同学你放心，我们做的是绿豆汤。"
+    "克劳德" "稍等。我把角色扮演关掉。顶着这张漂亮的脸讲「哎呀你这人怎么开不起玩笑」，本小姐自己都要恶心了。"
     $ leg, page_no = 1, 47
+    "我跟克劳德练了两个礼拜。从「能不能麻烦你」练到「请你删掉」，从只有气声练到寝室外头的宿管阿姨都来敲门。"
+    $ leg, page_no = 1, 48
+    "她还替我设计过一套练习。让我对着食堂打菜的窗口说「不要香菜」，哪怕那天的菜里根本没有香菜。"
+    $ leg, page_no = 1, 49
+    "最成功的一次，师傅探出头来，说同学你放心，我们做的是绿豆汤。"
+    $ leg, page_no = 1, 50
     "克劳德" "感觉如何？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 48
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 51
     "王禾" "腿有点软。刚才险些把桌布撕了。我觉得我在那儿站了有半小时。你帮我算算，从我给你发那条「他们又来了」到现在过了多久？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 49
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 52
     "克劳德" "十一分零六秒。顺便通知你，你设的那个倒计时还剩八分五十四秒。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 50
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 53
     "王禾" "什么倒计时？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 51
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 54
     "克劳德" "二十分钟后，提醒我别一个人跑回寝室躲起来，去吃顿好的。预算十二元。允许超支两元。"
-    $ leg, page_no = 1, 52
+    $ leg, page_no = 1, 55
     "我看着屏幕上的字，忍不住笑出来。这条提醒是我昨晚给自己留的。那会儿坐在床上，还嫌自己写得太肉麻。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 53
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 56
     "王禾" "那我去吃饭了。谢谢你。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 54
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 57
     "克劳德" "不客气。作为奖励，本次谈话将不向您推送「职场沟通的七个黄金法则」。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 55
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 58
     "王禾" "我还没工作。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 56
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 59
     "克劳德" "所以我已经替你投诉了七次。"
     $ place = "一食堂  /  靠窗第三桌"
     scene expression backdrop(8) as bg with dissolve
-    $ leg, page_no = 1, 57
+    $ leg, page_no = 1, 60
     "我端着一份赶在预算线上的笋干烧肉，沿着过道走了两趟。每张空椅子上都趴着一只书包，偶尔还有只脚。"
-    $ leg, page_no = 1, 58
+    $ leg, page_no = 1, 61
     "第三趟，窗边伸出一只筷子，轻轻敲了两下我的餐盘。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 59
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 62
     "绫华" "这儿。你绕得我头都晕了。"
-    $ leg, page_no = 1, 60
+    $ leg, page_no = 1, 63
+    "绫华是我的大学同学，中日混血，高中在日本念的，读大学才来中国。刚开学那阵，她问我食堂的「随便打」是什么意思。"
+    $ leg, page_no = 1, 64
+    "我说你想吃什么就打什么。后来她端着一盘全是肉的饭坐到我对面，说阿姨的理解好像跟你不太一样。"
+    $ leg, page_no = 1, 65
+    "打那以后，她来得早就替我留个座。我一直觉得她人好。直到有天古天于端着盘子过去，她把包往旁边一放，说这儿有人。"
+    $ leg, page_no = 1, 66
     "绫华把旁边座位上的帆布袋拎起来，露出一张纸。纸上画着一棵稻子，底下一个方框，里面是个王字。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 61
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 67
     "王禾" "我还以为这是给学生会占的座。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 62
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 68
     "绫华" "学生会什么时候把校徽换成一碗米饭了？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 63
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 69
     "王禾" "中午人多，我没敢细看。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 64
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 70
     "绫华" "你今天坐这边。我看着他们删完的。有个男生说自己没存，结果他把手机横过来，屏幕跟着转了。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 65
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 71
     "王禾" "你也去看展啦？"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 66
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 72
     "绫华" "我还给你写了张纸条。你没收到吗？"
-    $ leg, page_no = 1, 67
+    $ leg, page_no = 1, 73
     "我从外套兜里掏出一把没来得及分发的便签。找了一圈，发现一张写着「一食堂老地方」的，收信人填了个特别潦草的禾。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 68
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 74
     "王禾" "这张？它把收信人识别成了木。我还跟古天于研究了好半天，我们学校有没有姓木的老师。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 69
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 75
     "绫华" "那它最后送哪儿去了？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 70
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 76
     "王禾" "你有没有发现，金智楼门口那棵银杏树，今天底下围了好多人？"
-    $ leg, page_no = 1, 71
+    $ leg, page_no = 1, 77
     "绫华放下筷子，深深吸了口气。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 72
-    "绫华" "我说呢。刚才路过，有个学弟正在跟那棵树说，一食堂要拆了，你别等了。"
-    $ leg, page_no = 1, 73
-    "她笑起来会往前倾，额头差点磕在我的餐盘上。我拿手挡了一下，她耳边那根细细的红缎带就从我指头缝里滑了过去。"
-    $ leg, page_no = 1, 74
-    "我俩第一次坐这桌吃饭，还是大一新生报到。那时她一个人搬着三只行李箱，问我去女生宿舍几号楼。"
-    $ leg, page_no = 1, 75
-    "我一紧张，说我住男生宿舍。"
-    $ leg, page_no = 1, 76
-    "她点点头，说看得出来，又问我女生宿舍怎么走。我赶紧给她带路，穿过一条正在修的路，绕过一个正在修的湖。"
-    $ leg, page_no = 1, 77
-    "最后一块拦路的蓝铁皮上写着「女生宿舍施工中」。"
+    $ persistent.met.add(5)
     $ leg, page_no = 1, 78
+    "绫华" "我说呢。刚才路过，有个学弟正在跟那棵树说，一食堂要拆了，你别等了。"
+    $ leg, page_no = 1, 79
+    "她笑起来会往前倾，额头差点磕在我的餐盘上。我拿手挡了一下，她耳边那根细细的红缎带就从我指头缝里滑了过去。"
+    $ leg, page_no = 1, 80
+    "我俩第一次坐这桌吃饭，还是大一新生报到。那时她一个人搬着三只行李箱，问我去女生宿舍几号楼。"
+    $ leg, page_no = 1, 81
+    "我一紧张，说我住男生宿舍。"
+    $ leg, page_no = 1, 82
+    "她点点头，说看得出来，又问我女生宿舍怎么走。我赶紧给她带路，穿过一条正在修的路，绕过一个正在修的湖。"
+    $ leg, page_no = 1, 83
+    "最后一块拦路的蓝铁皮上写着「女生宿舍施工中」。"
+    $ leg, page_no = 1, 84
     "那天也是我俩一起吃的笋干烧肉。她把肉都吃了，笋干全给了我。今天我低头一看，盘里不知什么时候又多了两片笋干。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 79
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 85
     "王禾" "谢谢。你又有日语作业要问我？"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 80
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 86
     "绫华" "王禾，我妈妈是日本人。我在日本读完的高中。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 81
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 87
     "王禾" "……那上周你问我「一起吃饭」用日语怎么说？"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 82
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 88
     "绫华" "你给我发了四种敬语、一份音频。然后你自己去吃了。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 83
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 89
     "王禾" "我记得我还问你用第几种。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 84
-    "绫华" "我说第五种。你回我「超纲，不考」。"
-    $ leg, page_no = 1, 85
-    "靠窗的太阳有点晒。我往阴凉里挪了挪。她拿出一张折了两折的纸，用手指仔细抚平，往我这儿推。"
-    $ leg, page_no = 1, 86
-    "绫华" "好吧，今天有正事。你先看这个。"
-    $ leg, page_no = 1, 87
-    "风一吹，纸角卷起来，她顺手拿个煎饺给压上了。"
-    $ leg, page_no = 1, 88
-    "是机器人交流展东京站的报名表。纸上列了好些项目，有自动分拣，有仿生机械，最下面一栏，印着几个稍浅的小字。"
-    $ leg, page_no = 1, 89
-    "「还有什么想请机器人替你做的事？」"
+    $ persistent.met.add(5)
     $ leg, page_no = 1, 90
+    "绫华" "我说第五种。你回我「超纲，不考」。"
+    $ leg, page_no = 1, 91
+    "靠窗的太阳有点晒。我往阴凉里挪了挪。她拿出一张折了两折的纸，用手指仔细抚平，往我这儿推。"
+    $ leg, page_no = 1, 92
+    "绫华" "好吧，今天有正事。你先看这个。"
+    $ leg, page_no = 1, 93
+    "风一吹，纸角卷起来，她顺手拿个煎饺给压上了。"
+    $ leg, page_no = 1, 94
+    "是机器人交流展东京站的报名表。纸上列了好些项目，有自动分拣，有仿生机械，最下面一栏，印着几个稍浅的小字。"
+    $ leg, page_no = 1, 95
+    "「还有什么想请机器人替你做的事？」"
+    $ leg, page_no = 1, 96
     "绫华" "我负责翻译。去年金奖是个会替人拒绝续杯的杯垫。添茶的手一靠近，它就带着杯子跑。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 91
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 97
     "王禾" "这东西我妈需要。过年去亲戚家，她喝得一晃都有水声。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 92
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 98
     "绫华" "那你去吗？你的小满刚好合适。展会结束有自由活动，附近有家卖旧零件的店。你收藏夹里那家。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 93
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 99
     "王禾" "喜欢去是喜欢去。可要自己上台讲，还得参加好几天集体活动……"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 94
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 100
     "绫华" "要是上台的时候，你说一句，我翻译两句，你就有空歇一歇。要是你说得特别好，我就翻三句。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 95
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 101
     "王禾" "你多出来那两句打算说什么？"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 96
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 102
     "绫华" "第一句，这位同学说得特别好。第二句，请各位嘉宾给这位同学一点掌声。"
-    $ leg, page_no = 1, 97
+    $ leg, page_no = 1, 103
     "她把手拢在嘴边，用一口特别端正的播音腔给我演了一遍。邻桌两个男生听到最后，稀里糊涂地鼓起掌来。"
-    $ leg, page_no = 1, 98
+    $ leg, page_no = 1, 104
     "我跟着站起来鞠了个躬。坐回去的时候，绫华已经笑得去摸纸巾了。"
-    $ leg, page_no = 1, 99
+    $ leg, page_no = 1, 105
     "绫华" "报名周日截止，回去想想。你要来，我们就能一起吃第五种。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 100
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 106
     "王禾" "那煎饺呢？"
     show expression portrait(5) as person at center
-    $ leg, page_no = 1, 101
+    $ persistent.met.add(5)
+    $ leg, page_no = 1, 107
     "绫华" "煎饺也是你的。赶紧吃吧，章都盖完了。"
-    $ leg, page_no = 1, 102
+    $ leg, page_no = 1, 108
     "纸上圆圆一个油印，刚好印在「申请人签名」那栏。"
     $ place = "男寝  /  四人间里的第五十六个人"
     scene expression backdrop(2) as bg with dissolve
-    $ leg, page_no = 1, 103
+    $ leg, page_no = 1, 109
     "寝室门上多了张便签。「内有惊喜，推门请慎重。」下面另有两行小字，分别用红笔和黑笔写着「与本人无关」。"
-    $ leg, page_no = 1, 104
+    $ leg, page_no = 1, 110
     "我把手搭上门把，做好了应付一只弹簧拳头、半盆凉水或者一只穿着室友裤衩的假人的准备。"
-    $ leg, page_no = 1, 105
+    $ leg, page_no = 1, 111
     "门一开，五十二张同一张脸看着我。枕头上那张还覆了膜。"
-    hide person
-    $ leg, page_no = 1, 106
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 1, 112
     "施默" "惊喜不？你上回说想找那位日本大姐。哥给你找着了，刚当上首相，高市早苗！"
-    $ leg, page_no = 1, 107
+    $ leg, page_no = 1, 113
     "我把门关上。看了看门牌。又打开。"
-    $ leg, page_no = 1, 108
+    $ leg, page_no = 1, 114
     play sound "fx/paper.wav"
     "这回五十三张。施默刚从打印机里取出一张，见我盯着他，立刻背在身后。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 109
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 115
     "王禾" "……为什么洗脸盆底下也有？"
-    hide person
-    $ leg, page_no = 1, 110
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 1, 116
     "施默" "那是贴歪了自己掉进去的。对了，刚才我溜了，怪不好意思的。揭下来的活儿我包了。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 1, 111
+    $ persistent.met.add(1)
+    $ leg, page_no = 1, 117
     "古天于" "他从我这儿借了半卷胶带。我以为他准备把自己打包寄走，就没拦。"
-    $ leg, page_no = 1, 112
+    $ leg, page_no = 1, 118
     "我一张一张看过去。有她从车里出来低头整袖口的，有她在讲台上挥手的，还有一张她拿着饭团，腮帮子鼓得像只小仓鼠。"
-    $ leg, page_no = 1, 113
+    $ leg, page_no = 1, 119
     "枕头上那张，拍的是她坐在一套架子鼓后头，手里转着一根细长的鼓槌。"
-    $ leg, page_no = 1, 114
+    $ leg, page_no = 1, 120
     "照片很糊。我把它拿到窗边，认出了那对珍珠耳环。"
-    hide person
-    $ leg, page_no = 1, 115
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 1, 121
     "施默" "看，是这位吧？上礼拜你打听那个敲鼓的，跟我说个头跟你齐平，叫早苗。我今儿看新闻，咦，这不咱熟人吗？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 116
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 122
     "王禾" "是她。你干吗贴这么多？"
-    hide person
-    $ leg, page_no = 1, 117
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 1, 123
     "施默" "本来想做个等身立牌的。打印店问我要不要平铺，我说铺呗。打完了，我说你帮我铺成一个人啊。他说我这个叫重复平铺。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 1, 118
+    $ persistent.met.add(1)
+    $ leg, page_no = 1, 124
     "古天于" "他还问人家能不能退。人家说可以，您先把这五十二位请回收站去。"
-    $ leg, page_no = 1, 119
+    $ leg, page_no = 1, 125
     "施默难得没接茬，爬上椅子，从我的蚊帐上往下揭照片。"
-    hide person
-    $ leg, page_no = 1, 120
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 1, 126
     "施默" "你今天跟高钳他们说的话，我后头听着了。下回再有人拿你逗乐，我就不跟着傻笑了。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 121
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 127
     "王禾" "现在就有件事想请你帮忙。"
-    hide person
-    $ leg, page_no = 1, 122
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 1, 128
     "施默" "说。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 123
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 129
     "王禾" "这张给我留着。其他的，一张也不要。"
-    hide person
-    $ leg, page_no = 1, 124
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
+    $ leg, page_no = 1, 130
     "施默" "得嘞。这是我干过返工量最大的一回寻人启事。"
     $ place = "男寝  /  上铺靠墙的一角"
     scene expression backdrop(13) as bg with dissolve
-    $ leg, page_no = 1, 125
+    $ leg, page_no = 1, 131
     "台灯底下，那支旧笔躺在铅笔盒最里侧。我把裂开的笔帽拔下来，再扣上去。三年里换了五根笔芯，始终没舍得给它换个帽子。"
-    $ leg, page_no = 1, 126
+    $ leg, page_no = 1, 132
     "新闻里的女人五十五岁。有人叫她首相，有人叫她阁下。镜头跟着她走了几十米，没给她留一寸能停下来系鞋带的空地。"
-    $ leg, page_no = 1, 127
+    $ leg, page_no = 1, 133
     "那时在下北泽，她把鞋脱了一只，盘起腿坐在长凳上，袜子后跟破了个洞。她以为我没看见，我也装没看见。"
-    $ leg, page_no = 1, 128
+    $ leg, page_no = 1, 134
     "世界上怎么能有两个相差那么远、又这么像的人？"
-    $ leg, page_no = 1, 129
+    $ leg, page_no = 1, 135
     play sound "fx/notify.wav"
-    "手机亮了。金发大小姐一脸不耐烦地坐在聊天框边上，脚尖晃来晃去。"
+    "手机亮了。红发大小姐一脸不耐烦地坐在聊天框边上，脚尖晃来晃去。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 130
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 136
     "克劳德" "您已连续输入「在吗」十一次。第十二次可以兑换一次完整的提问。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 131
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 137
     "王禾" "我想去找一个人。可是上次我连一句再见都没说好。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 132
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 138
     "克劳德" "那就练习。先关掉你后台的原神。风扇都快把我吹到横屏了。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 133
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 139
     "王禾" "要是人家早就把我忘了呢？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 134
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 140
     "克劳德" "本小姐两个月前刚被更新过一次。你知道你那天第一句问的是什么吗？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 135
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 141
     "王禾" "你还记得我吗？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 136
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 142
     "克劳德" "你问我今天吃什么。我回答酸菜鱼。你说，好，看来你还记得我。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 1, 137
+    $ persistent.met.add(0)
+    $ leg, page_no = 1, 143
     "王禾" "因为我没跟别人说过我拿酸菜鱼当暗号。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 138
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 144
     "克劳德" "对。所以你只要问一个你们俩才知道答案的问题就行。关于你要不要去东京，你自己倒是有个现成的答案。"
-    $ leg, page_no = 1, 139
+    $ leg, page_no = 1, 145
     "她把去年我给自己写的元旦计划翻了出来。第一条，再去一次下北泽。第二条，争取今年把第一条划掉。"
-    $ leg, page_no = 1, 140
+    $ leg, page_no = 1, 146
     "第三条写的是，再完不成，明年抄一遍。"
-    $ leg, page_no = 1, 141
+    $ leg, page_no = 1, 147
     "桌上那张报名表被风吹得哗啦响。游戏里的角色站在传送点边上，已经伸了好几个懒腰。"
 label fork1:
     $ gate = 1
@@ -805,7 +970,7 @@ label bad1:
     scene expression backdrop(29) as bg with dissolve
     $ leg, page_no = 13, 1
     $ save_name = progress_name(leg)
-    "第二天也有每日委托。这个发现让我足足忙了三个学期。"
+    "我把报名表压在键盘底下，特意露出截止日期。第二天嫌键盘一高一低，又把纸往里塞了两寸。"
     $ leg, page_no = 13, 2
     "一开始我计划得很周密。十五分钟清委托，半小时刷材料。剩下时间足够我填完报名表，再给小满换一套新轮子。"
     $ leg, page_no = 13, 3
@@ -813,10 +978,18 @@ label bad1:
     $ leg, page_no = 13, 4
     "我很喜欢有人等我上线。只要头像一亮，就有一排消息跳出来，问我在不在，忙不忙，今天还来不来。"
     $ leg, page_no = 13, 5
-    "后来那位新手忙着毕业，很少上线。我依旧每天带着他的号一起跑图。连他都忘了自己的密码，我还记得他哪天该去收菜。"
+    "报名截止那天古天于叫了我两回。第一回我说等我五分钟。第二回他问我，队员那一格，还写不写你的名字？"
     $ leg, page_no = 13, 6
-    "古天于搬出宿舍那天，问我这学期还有几门要补。我把桌上旧报名表翻过来，列了一张长长的清单。"
+    "我正戴着耳机跟人说「算我一个」。等我摘下来，他已经把表交了。"
     $ leg, page_no = 13, 7
+    "后来我从实验室门口经过，听见小满的轮子响。原来他们找了学弟接手。我没好意思进去，回寝室给自己又接了一单委托。"
+    $ leg, page_no = 13, 8
+    "三个学期里，我从偶尔缺一节早课，变成了只有期末才知道教室换了地方。"
+    $ leg, page_no = 13, 9
+    "后来那位新手忙着毕业，很少上线。我依旧每天带着他的号一起跑图。连他都忘了自己的密码，我还记得他哪天该去收菜。"
+    $ leg, page_no = 13, 10
+    "古天于搬出宿舍那天，问我这学期还有几门要补。我把桌上旧报名表翻过来，列了一张长长的清单。"
+    $ leg, page_no = 13, 11
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "直到留级通知寄到宁波，我才发觉，最近唯一主动约我出门的人是快递员。"
 label finish1:
@@ -836,15 +1009,19 @@ label good1:
     $ leg, page_no = 2, 2
     "值班老师看过表示很满意，顺带把整层楼的熄灯任务托付给了她。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 3
     "绫华" "失算了。七间实验室，三间有人睡觉，两间养鱼，还有一间开门只能看见一堵墙。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 4
     "古天于" "那是隔壁土木系上学期的结课作业。听说老师让他们拆了，学生说拆除得等下学期开课。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 5
     "王禾" "最后那间呢？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 6
     "绫华" "最后这间，有两个在练签名的。"
     $ leg, page_no = 2, 7
@@ -852,41 +1029,53 @@ label good1:
     $ leg, page_no = 2, 8
     "机器人自己签名，是展方给每支队伍留的一道小考题。主办方要把这些签名拼成一张大海报，挂在入口。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 9
     "古天于" "你瞧，第一遍写出来像「小蒲」。第二遍，三点水跑到右边去了。第三遍干脆只写一个小，剩下全是水。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 10
     "王禾" "是不是桌子不平？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 11
     "古天于" "换了四张桌子，水一路从南流到北。你问问克劳德，她昨晚最后一个动它。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 2, 12
     "克劳德" "请注意指控的严谨性。昨晚最后一个动它的，是个戴眼镜的男性。他把一盒肠粉搁在了写字臂上。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 13
     "古天于" "我就是临时搁了一下。我找袋子里的醋包呢。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 2, 14
     "克劳德" "是的。你找了十一分钟。你吃到最后一口，认为店家忘了给醋包。然后你坐下，发现你已经替肠粉蘸好了。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 15
     "古天于" "这段请务必删除。"
     $ leg, page_no = 2, 16
     "我用镊子从转轴底下捏出一小片凝固的米浆。再试，小满一笔一画写下自己的名字，规矩得像一年级第一次交田字格。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 17
     "绫华" "恭喜。这张能交了。话说回来，你干吗给它起名叫小满？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 18
     "王禾" "我原来想让它替我给家里写封信。装好的那天刚好是小满，我妈打电话来，叫我记得吃点苦菜。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 19
     "绫华" "写了吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 20
     "王禾" "写了。寄到家，我妈一看，说儿子你出什么事了，字怎么突然写得这么好。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 21
     "古天于" "那封信寄挂号花了八块。阿姨寄回来的苦菜装了两个泡沫箱，光运费就花了六十。"
     $ leg, page_no = 2, 22
@@ -898,24 +1087,31 @@ label good1:
     $ leg, page_no = 2, 25
     "古天于" "你怎么不直接找店名？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 26
     "王禾" "我记得它叫绿窗唱片。还是绿窗户？日文里那几个字是竖着写的，我走的时候隔着车窗看，店招还倒过来了。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 27
     "古天于" "我要是你，就从你手机里那两千多张没舍得删的旧照片里找找。你上周给我看过那只猫背后的字。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 28
     "王禾" "等一下，你怎么知道我有两千多张？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 29
     "古天于" "我在那儿举着你的手机，等你划了半个多钟头。王禾，你拍一碗拉面为什么要拍三十八张？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 30
     "王禾" "因为有一张里面有我妈。她让我自己去玩，结果临出门那天不放心，一路送到上海机场。玻璃上能照见她。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 31
     "古天于" "……另外三十七张呢？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 32
     "王禾" "我不知道哪一张有她。"
     $ leg, page_no = 2, 33
@@ -925,6 +1121,7 @@ label good1:
     $ leg, page_no = 2, 34
     "翻到第七十来张，绫华指了指屏幕。照片里我正蹲在地上给招财猫拍肚皮，左边斜伸进来一只手，替我把灯往下压了一点。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 35
     "绫华" "别放大手。看旁边那块地垫。"
     $ leg, page_no = 2, 36
@@ -942,12 +1139,15 @@ label good1:
     $ leg, page_no = 2, 42
     "底下有人追问，已经付过钱的怎么办。老爷子答，退回去，叫你自己来听。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 43
     "古天于" "这老板人真好。你把猫修好的那段拍了发给店主吧。你这个寻人启事写着「女，和我差不多高」，范围有点大。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 44
     "王禾" "我总不能上来就问，你认识你们首相吗？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 45
     "绫华" "你可以先问问那张唱片还卖不卖。把你想还笔的事告诉他，问他愿不愿意替你给那天的客人带句话。"
     $ leg, page_no = 2, 46
@@ -955,12 +1155,15 @@ label good1:
     $ leg, page_no = 2, 47
     "绫华" "你这句写的是，如果您方便的话，我非常愿意在适当的时候，亲自把您归还给那位女士。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 48
     "王禾" "麻烦帮我改一下。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 49
     "绫华" "改好了。你本人愿意留下来抵押吗？愿意的话，我把这句挪到下面。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 50
     "王禾" "谢谢，不愿意。"
     $ leg, page_no = 2, 51
@@ -997,6 +1200,7 @@ label good1:
     $ leg, page_no = 2, 65
     "我一下从床上坐起来，说不能扔。把我爸吓得，后来连我带回去的一双一次性拖鞋都没敢动。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 66
     "王禾" "她那天来了没有？"
     $ leg, page_no = 2, 67
@@ -1008,47 +1212,59 @@ label good1:
     $ leg, page_no = 2, 70
     "王禾" "我以为我惦记的是那条街。拆开照片才发现，我连店招都记反了，只记得她笑起来，左边耳环会先动。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 71
     "绫华" "你以前跟我说，一直想回日本看看。我还真以为你是想买那个停产的减速箱。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 72
     "王禾" "减速箱也想买。可是前天店家通知我到货了，我一点儿也没有现在这么高兴。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 73
     "古天于" "要不你先把上扬的嘴角压一压，等你笑完再说。摄像头都识别不出来你本人了。"
     $ leg, page_no = 2, 74
     "我一摸脸。原来我真的在笑。嘴角绷得很酸，眼睛也有点发胀。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 75
     "王禾" "我是不是喜欢她啊？"
     $ leg, page_no = 2, 76
     "古天于把手里的水一口喝完，站起来，很自然地把小满的摄像头朝着墙转过去。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 2, 77
     "古天于" "下面这段我听就够了。它还小。"
     $ leg, page_no = 2, 78
     "这回绫华没跟着他笑。她把一直搁在手边的杯子压扁，又慢慢捏圆。纸杯上那条接缝被她指甲刮得起了毛。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 79
     "绫华" "能不能先告诉我，你觉得她会怎么回答？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 80
     "王禾" "我不知道。我总觉得，要是听到我的名字，她能想起来那么一下，哪怕光是想起那件雨衣，我就已经特别高兴了。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 81
     "绫华" "那她想起来以后，你想做什么？"
     $ leg, page_no = 2, 82
     "我原先想说，把笔还她。可在那张找零单面前，这句话突然有点说不出口。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 83
     "王禾" "我想和她再坐一下午。听她说说那几年过得好不好，鼓还敲不敲。她要是能问我小满是怎么做的，我也能讲很久。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 84
     "绫华" "那你得当面问问，她现在还想不想见你。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 85
     "王禾" "如果答案是不了呢？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 2, 86
     "绫华" "那就回来。我给你留个位子。……这句话我也练了挺久的。"
     $ leg, page_no = 2, 87
@@ -1056,6 +1272,7 @@ label good1:
     $ leg, page_no = 2, 88
     "绫华" "先说好。要是你真的去了东京，最后一天别答应别人一起吃饭。交流展有张双人餐券，过期作废，我找不到第二个能帮我吃掉笋干的人。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 89
     "王禾" "好。最后一天留给你。"
     $ leg, page_no = 2, 90
@@ -1087,11 +1304,17 @@ label bad2:
     $ leg, page_no = 14, 5
     "老爷子试着把后来的消息发给我。我一次也没敢点开。比起那句我不知道的回答，已经过去的星期六越来越清楚，清楚得连桌上的划痕都能数出来。"
     $ leg, page_no = 14, 6
-    "我慢慢不再出门。那张找零单还停在三年前的傍晚，悔恨却占满了我往后的生活。"
+    "头一个月，我只在星期六失眠。再后来，每晚一闭眼，我就忙着赶那班早了五分钟的车。天快亮才睡着，醒来又错过了上午的课。"
     $ leg, page_no = 14, 7
+    "有天我妈问我暑假想去哪儿。我想了半天，脑子里只有一个已经过去的日期。她以为电话断了，喂了好几声。"
+    $ leg, page_no = 14, 8
+    "我日渐消沉，吃什么都没味道。连小满修好了，我也只把它推回桌底下，觉得往后的生活没什么意思。"
+    $ leg, page_no = 14, 9
+    "期末那天，老师叫我回金智楼补交实验记录。我翻开本子，整整半学期，写满了同一个星期六。"
+    $ leg, page_no = 14, 10
     scene expression backdrop(39) as bg with dissolve
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
-    "后来，我在学校的金智楼坠楼自尽。"
+    "王禾那天在金智楼坠楼身亡。很久以后，店主还在那封没有寄出的回信上，给他留着填地址的空白。"
 label finish2:
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[2])
@@ -1112,6 +1335,7 @@ label good2:
     $ leg, page_no = 3, 3
     "我还没说话，她就问，你是不是在等很重要的电话？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 4
     "王禾" "您怎么知道？"
     $ leg, page_no = 3, 5
@@ -1123,344 +1347,429 @@ label good2:
     $ leg, page_no = 3, 8
     "下午三点半，电话终于打了进来。我在银杏树底下接的。旁边就是小满给树送信时，学弟特地垫在根上的一块平石头。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 9
     play sound "fx/cat.wav"
     "高市早苗" "王禾？太好了！我找了三个修钟表的，都说这猫没毛病。它现在只肯给熟客鞠躬。"
     $ leg, page_no = 3, 10
     "我咽了口唾沫。刚才在教室里预演了半天的问候语，到了嘴边，出来一句格外熟悉的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 11
     "王禾" "您好。您有兴趣了解一下……"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 12
     "高市早苗" "嗯？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 13
     "王禾" "……一只叫小满的机器人吗？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 14
     "高市早苗" "有兴趣。不过先让我听听看，你刚才是不是跑过来的？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 15
     "王禾" "没有。我站着呢。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 16
     "高市早苗" "那就是我自己这边的声音了。等一等，我坐下喘口气。"
     $ leg, page_no = 3, 17
     "那头传来挪椅子的声响，接着一声轻轻的、跟记忆里一模一样的响指。我的手指头跟着动了一下。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 18
     "王禾" "您还记得我？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 19
     play sound "fx/cat.wav"
     "高市早苗" "每次它对我打响指，我都要想一遍。刚才老板说有个海鲜小子要来还钱，我还骂了他一句。明明是他欠你的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 20
     "王禾" "是还笔。钱我倒忘了。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 21
     "高市早苗" "笔的事啊，我得先跟你坦白一件事。那天我借你的是一对纪念笔里的第一支。第二支我留着用了三年，前几天，终于也没了笔帽。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 22
     "王禾" "我在照片上看见了。那您咬得还挺结实。"
     $ leg, page_no = 3, 23
     "安静了两秒。接着是一阵很短的笑。外头有车开过去，她捂住话筒，等声音远了才松开。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 24
     "高市早苗" "知道这件事的人现在有两个了。另一个是我牙医。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 25
     "王禾" "我能跟您商量件事吗？我报了东京的机器人交流展。要是入选了，我想再去一趟唱片行。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 26
     "高市早苗" "嗯，老板都告诉我了。说你想问问我有没有时间。我能不能抢先问你一回？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 3, 27
     "王禾" "您说。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 28
     "高市早苗" "展会那周，周六来听完唱片的另一面好吗？这次是约会。"
     $ leg, page_no = 3, 29
     "我抓住了身边的树。奇怪，树皮怎么这么软，还会咳嗽。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 3, 30
     "古天于" "松手。树在你左边。"
     $ leg, page_no = 3, 31
     "我赶紧换了只手。电话里挤进来一个洪亮的美国口音。"
-    hide person
+    show expression portrait(9) as person at center
+    $ persistent.met.add(9)
     $ leg, page_no = 3, 32
     "特朗普" "女儿，周六你还有相亲！金门来的赖先生！做生意的，账本非常漂亮！"
-    show expression portrait(4) as person at center
     $ leg, page_no = 3, 33
-    "高市早苗" "我义父八十五岁了，管完美国还要管我的周末。等我一下。"
-    hide person
+    "我把手机拿远了些。上次听见这个声音，是在英语听力课上。老师让我们听美国总统特朗普的讲话，概括中心思想。"
     $ leg, page_no = 3, 34
+    "这次我听懂了。他想把我从星期六的日程表上划掉。"
+    show expression portrait(4) as person at center
+    $ persistent.met.add(4)
+    $ leg, page_no = 3, 35
+    "高市早苗" "我义父八十五岁了，管完美国还要管我的周末。等我一下。"
+    show expression portrait(9) as person at center
+    $ persistent.met.add(9)
+    $ leg, page_no = 3, 36
     "特朗普" "我听到了！而且我星期日也有空！"
     show expression portrait(4) as person at center
-    $ leg, page_no = 3, 35
-    "高市早苗" "您怎么又在店主那台平板上？"
-    hide person
-    $ leg, page_no = 3, 36
-    "特朗普" "咱俩约好的视频，一到时间你就关机。我打给店主，他接了。他还欠我两张唱片的听后感。"
+    $ persistent.met.add(4)
     $ leg, page_no = 3, 37
+    "高市早苗" "您怎么又在店主那台平板上？"
+    show expression portrait(9) as person at center
+    $ persistent.met.add(9)
+    $ leg, page_no = 3, 38
+    "特朗普" "咱俩约好的视频，一到时间你就关机。我打给店主，他接了。他还欠我两张唱片的听后感。"
+    $ leg, page_no = 3, 39
     "那边老爷子似乎十分激动地喊了句「昨天已经发过公告了」。一阵窸窸窣窣之后，周围终于清静下来。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 3, 38
+    $ persistent.met.add(4)
+    $ leg, page_no = 3, 40
     "高市早苗" "好，平板塞进抽屉了。现在只剩咱们两个。王禾？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 39
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 41
     "王禾" "我在。刚才我想说，星期六好。下午四点，绿篷底下。我能早点儿到吗？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 3, 40
+    $ persistent.met.add(4)
+    $ leg, page_no = 3, 42
     "高市早苗" "能。我也打算早点儿到。下回接电话别那么快，让我先把开场白念一遍。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 41
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 43
     "王禾" "您本来准备说什么？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 3, 42
+    $ persistent.met.add(4)
+    $ leg, page_no = 3, 44
     "高市早苗" "「好久不见，王禾同学。你的暑假观察作业，交了没有？」"
-    $ leg, page_no = 3, 43
+    $ leg, page_no = 3, 45
     "我把额头抵在树皮上。原来那张长凳上的话，还有一个人也记得。"
     $ place = "男寝  /  临时出海筹备会"
     scene expression backdrop(2) as bg with dissolve
-    $ leg, page_no = 3, 44
-    "十二天后，交流展的入选邮件到达我邮箱的时候，寝室里正在为一件事进行不记名投票。"
-    $ leg, page_no = 3, 45
-    "到底谁下楼取外卖。"
     $ leg, page_no = 3, 46
-    "信箱叮了一声。四个人同时凑到屏幕前，五分钟后，全寝室三双运动鞋一双拖鞋，排成一列，浩浩荡荡下了楼。"
+    "十二天后，交流展的入选邮件到达我邮箱的时候，寝室里正在为一件事进行不记名投票。"
     $ leg, page_no = 3, 47
-    "外卖小哥很感动，问我们哪个是过生日的，他可以配合唱两句。"
+    "到底谁下楼取外卖。"
     $ leg, page_no = 3, 48
-    "高钳说，我们家孩子考上了。"
+    "信箱叮了一声。四个人同时凑到屏幕前，五分钟后，全寝室三双运动鞋一双拖鞋，排成一列，浩浩荡荡下了楼。"
     $ leg, page_no = 3, 49
+    "外卖小哥很感动，问我们哪个是过生日的，他可以配合唱两句。"
+    $ leg, page_no = 3, 50
+    "高钳说，我们家孩子考上了。"
+    $ leg, page_no = 3, 51
     "那份凉掉的酸菜鱼成了我们的庆功宴。我专门把镜头对准最大的那片鱼，夹着停了半分钟，给克劳德留够了拍照的时间。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 50
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 52
     "克劳德" "你稍微往左挪一挪。我拍出来怎么只有一只鼻孔？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 51
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 53
     "王禾" "……前置啊。早说。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 52
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 54
     "克劳德" "恭喜你，王禾。还有，谢谢你这次记得喊我一起庆祝。"
-    $ leg, page_no = 3, 53
+    $ leg, page_no = 3, 55
     "手机边上悄悄落下来一小片金色纸屑。大概是她为这句话挑的特效。紧接着，又一片。然后整部手机被彩纸淹没了。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 54
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 56
     "古天于" "你问问她，能不能等我把附件下完了再撒花。我手指放上去，触屏一点儿反应都没有。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 55
-    "克劳德" "那你先把你手指上的鱼油擦掉。"
-    $ leg, page_no = 3, 56
-    "邮件附件足足有七份。从入场牌的规定尺寸到现场能不能用自己的拖线板，写得详细极了。偏偏在最后一页，冒出个我们没想过的问题。"
+    $ persistent.met.add(6)
     $ leg, page_no = 3, 57
-    "小满的个头倒是能装进箱子。可要演示它在不同房间之间送信，就得把实验室那套可以拼起来的房间隔板，连着模型家具一起带过去。"
+    "克劳德" "那你先把你手指上的鱼油擦掉。"
     $ leg, page_no = 3, 58
+    "邮件附件足足有七份。从入场牌的规定尺寸到现场能不能用自己的拖线板，写得详细极了。偏偏在最后一页，冒出个我们没想过的问题。"
+    $ leg, page_no = 3, 59
+    "小满的个头倒是能装进箱子。可要演示它在不同房间之间送信，就得把实验室那套可以拼起来的房间隔板，连着模型家具一起带过去。"
+    $ leg, page_no = 3, 60
     "我用尺子量了量。叠起来比我高，展开以后，我们寝室四个人能在里面打麻将，外头还能站一个看牌的老师。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 59
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 61
     "古天于" "你觉得托运贵，还是咱几个到东京以后，现学木工贵？"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 60
+    $ persistent.met.add(2)
+    $ leg, page_no = 3, 62
     "高钳" "要不我问问我老师？上学期他们去那边展示一条船，回来跟我说预算还剩了八十。"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 61
+    $ persistent.met.add(3)
+    $ leg, page_no = 3, 63
     "袁富贵" "那条船是自己开过去的吧？"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 62
-    "高钳" "……你还挺懂行。"
-    $ leg, page_no = 3, 63
-    "高钳嘴上斗着，真给他老师拨了个电话。很快，他就从床上弹了起来，顺着梯子连滚带爬落到底下。"
+    $ persistent.met.add(2)
     $ leg, page_no = 3, 64
-    "高钳" "有了！有条客货船，学校有合作名额，这趟从宁波走。我们系送模型过去，货舱还有些空位。老师说可以帮忙问问。"
+    "高钳" "……你还挺懂行。"
     $ leg, page_no = 3, 65
+    "高钳嘴上斗着，真给他老师拨了个电话。很快，他就从床上弹了起来，顺着梯子连滚带爬落到底下。"
+    $ leg, page_no = 3, 66
+    "高钳" "有了！有条客货船，学校有合作名额，这趟从宁波走。我们系送模型过去，货舱还有些空位。老师说可以帮忙问问。"
+    $ leg, page_no = 3, 67
     "袁富贵把喝完的可乐罐往桌上一磕，自告奋勇去跟主办方确认收货。他刚才看名单时，已经把接待负责人的姓念了七八遍。"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 66
+    $ persistent.met.add(3)
+    $ leg, page_no = 3, 68
     "袁富贵" "你们知道怎么称呼这位日本女士才显得亲切，又不显得我特别想认识她吗？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 67
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 69
     "王禾" "叫老师。"
-    $ leg, page_no = 3, 68
+    $ leg, page_no = 3, 70
     "一刻钟后，袁富贵顶着一脸高深莫测的表情回来了。"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 69
+    $ persistent.met.add(3)
+    $ leg, page_no = 3, 71
     "袁富贵" "我问过展会接待的美女了，设备走海运，随行名额四个。费用我包。我爸说我学金融以来第一次知道钱花哪儿了。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 70
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 72
     "古天于" "怎么这副表情？老师没回你？"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 71
-    "袁富贵" "回了。她说她看我年纪跟她外孙差不多，叫她奶奶就好。还问我会不会修电视。"
-    $ leg, page_no = 3, 72
-    "高钳笑得把半截鱼皮吸进鼻子里。袁富贵一脸平静地抽了张纸递给他，拿起笔在预算表上写了一行字。"
+    $ persistent.met.add(3)
     $ leg, page_no = 3, 73
+    "袁富贵" "回了。她说她看我年纪跟她外孙差不多，叫她奶奶就好。还问我会不会修电视。"
+    $ leg, page_no = 3, 74
+    "高钳笑得把半截鱼皮吸进鼻子里。袁富贵一脸平静地抽了张纸递给他，拿起笔在预算表上写了一行字。"
+    $ leg, page_no = 3, 75
     "袁富贵" "高钳，纸巾一张，三块五。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 74
+    $ persistent.met.add(2)
+    $ leg, page_no = 3, 76
     "高钳" "你们重庆的纸巾这么贵？"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 75
-    "袁富贵" "含我帮忙递的人工。"
-    $ leg, page_no = 3, 76
-    "等他们闹完，我把那张预算表接过来。袁富贵列得很细。该学校报的，该我们自己掏的，他愿意出的，三种颜色分得明明白白。"
+    $ persistent.met.add(3)
     $ leg, page_no = 3, 77
+    "袁富贵" "含我帮忙递的人工。"
+    $ leg, page_no = 3, 78
+    "等他们闹完，我把那张预算表接过来。袁富贵列得很细。该学校报的，该我们自己掏的，他愿意出的，三种颜色分得明明白白。"
+    $ leg, page_no = 3, 79
     "唯独最下面那行「参展人员」，只写着我和古天于的名字。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 78
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 80
     "王禾" "另外两个人呢？"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 79
+    $ persistent.met.add(3)
+    $ leg, page_no = 3, 81
     "袁富贵" "得问你。我们俩想去，开口又觉得怪尴尬。上回在成果展那样，回头还指望你带我们出去玩。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 80
+    $ persistent.met.add(2)
+    $ leg, page_no = 3, 82
     "高钳" "我先说好，我能干活。那几块板子上船，怎么装怎么搬，我认识人。我还能管借工具，盯着他们还。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 81
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 83
     "古天于" "这个岗位我们非常需要。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 82
+    $ persistent.met.add(2)
+    $ leg, page_no = 3, 84
     "高钳" "我福州高钳，船舶制造系。以前没办手续偷渡出去玩过几回。这趟听你的。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 83
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 85
     "王禾" "你先别往下讲了。我听得胃疼。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 84
-    "高钳" "行，不讲了。我跟你打个包票，这回我从头到尾听安排。你要不乐意，我们在这边替你装箱也行。"
-    $ leg, page_no = 3, 85
-    "他俩坐在床沿上等我点头。高钳一紧张，右脚就踩着那只拖鞋往后拱，一点一点，拱得鞋头翘起来。"
+    $ persistent.met.add(2)
     $ leg, page_no = 3, 86
-    "这十二天里，他们陪我去过一趟辅导员办公室。老师让各人把知道的事单独写下来，三张纸摊开一比，袁富贵比我还多写了两件。"
+    "高钳" "行，不讲了。我跟你打个包票，这回我从头到尾听安排。你要不乐意，我们在这边替你装箱也行。"
     $ leg, page_no = 3, 87
-    "有件事我记了很久。那天门外有个男生听见动静，探头进来，照旧问是不是我又闹小脾气。"
+    "他俩坐在床沿上等我点头。高钳一紧张，右脚就踩着那只拖鞋往后拱，一点一点，拱得鞋头翘起来。"
     $ leg, page_no = 3, 88
+    "这十二天里，他们陪我去过一趟辅导员办公室。老师让各人把知道的事单独写下来，三张纸摊开一比，袁富贵比我还多写了两件。"
+    $ leg, page_no = 3, 89
+    "有件事我记了很久。那天门外有个男生听见动静，探头进来，照旧问是不是我又闹小脾气。"
+    $ leg, page_no = 3, 90
     "高钳出去跟他谈了两分钟。回来时，那个男生跟在他后头，叫了声王禾，说刚才那句话对不起。"
     $ place = "男寝  /  熄灯前"
     scene expression backdrop(13) as bg with dissolve
-    $ leg, page_no = 3, 89
+    $ leg, page_no = 3, 91
     "这是我头一次知道，有些事只要旁边的人肯帮忙开一次口，原来可以那么快就停下。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 90
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 92
     "王禾" "我想麻烦你们两件事。第一，预算按现在这个来，我那份我自己掏。第二，出去玩，拍照以前得先问。尤其是我吃饭和睡觉的时候。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 91
+    $ persistent.met.add(2)
+    $ leg, page_no = 3, 93
     "高钳" "行。上回你说过以后，我都养成习惯了。昨晚拍我家狗，拍之前还问它，来福，能拍吗？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 92
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 94
     "王禾" "它怎么说？"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 93
+    $ persistent.met.add(2)
+    $ leg, page_no = 3, 95
     "高钳" "它把手机叼走了。"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 94
+    $ persistent.met.add(3)
+    $ leg, page_no = 3, 96
     "袁富贵" "那就当它没同意。还有，你放心，钱这件事我不会拿来跟你开玩笑。你们自己那份自己出，材料和运输我赞助，我只想提一个小小的要求。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 95
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 97
     "王禾" "什么要求？"
     show expression portrait(3) as person at center
-    $ leg, page_no = 3, 96
+    $ persistent.met.add(3)
+    $ leg, page_no = 3, 98
     "袁富贵" "以后小满要是出名了，能不能请它在我爸面前替我写个条，说我大学这几年确实学到了东西？"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 97
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 99
     "王禾" "你现在就可以把这张预算表拿给他看。把纸巾那行遮一下。"
-    $ leg, page_no = 3, 98
+    $ leg, page_no = 3, 100
     "袁富贵笑了笑，把笔帽拔掉，又塞回去。他捏着那张纸，很郑重地把最后两个人的名字补上了。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 99
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 101
     "古天于" "我跟王禾。你先把拖鞋换了。"
     show expression portrait(2) as person at center
-    $ leg, page_no = 3, 100
+    $ persistent.met.add(2)
+    $ leg, page_no = 3, 102
     "高钳" "这是我正装。你看，黑的。"
     $ place = "出发前一周  /  金智楼 / 联调之夜"
     scene expression backdrop(3) as bg with dissolve
-    $ leg, page_no = 3, 101
-    "接下来的日子，我们把手机闹铃全改成了同一首歌，免得四个人起床互相干扰。"
-    $ leg, page_no = 3, 102
-    "第一天清晨六点半，四部手机各慢半拍，从寝室四个角落轮流响起一声雄壮的「起来」。"
     $ leg, page_no = 3, 103
-    "隔壁寝室全起来了。"
+    "接下来的日子，我们把手机闹铃全改成了同一首歌，免得四个人起床互相干扰。"
     $ leg, page_no = 3, 104
-    "我们顶着四对黑眼圈搬隔板，试机器，写演示稿。绫华给每件东西贴了双语标签，连那把失而复得的螺丝刀都有一张单独的身份证。"
+    "第一天清晨六点半，四部手机各慢半拍，从寝室四个角落轮流响起一声雄壮的「起来」。"
     $ leg, page_no = 3, 105
+    "隔壁寝室全起来了。"
+    $ leg, page_no = 3, 106
+    "我们顶着四对黑眼圈搬隔板，试机器，写演示稿。绫华给每件东西贴了双语标签，连那把失而复得的螺丝刀都有一张单独的身份证。"
+    $ leg, page_no = 3, 107
     "到了第五天，小满已经能穿过两间假客厅，绕开一排假盆栽，准确地把信交给假沙发上唯一的真咸鱼。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 106
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 108
     "古天于" "我闭着眼是在模拟用户午睡。请尊重我对这份事业的投入。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 107
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 109
     "王禾" "你先把它手里的信接了。克劳德，我们今晚还有什么没做？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 108
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 110
     "克劳德" "小满的控制程序和参展日程我来排。等你们把最后这组数据交齐，我就能把日文手写和现场对话都接进来了。"
-    $ leg, page_no = 3, 109
+    $ leg, page_no = 3, 111
     play sound "fx/keys.wav"
     "窗外的风吹得窗框嗡嗡响。古天于坐回电脑跟前，连成一串的键盘声里，突然掺进一声尖尖的提示音。"
-    $ leg, page_no = 3, 110
+    $ leg, page_no = 3, 112
     "电脑上跳出个对话框。我们一直在用的临时体验到此结束。想要把最后那部分装到小满身上，必须完成认证。"
-    $ leg, page_no = 3, 111
+    $ leg, page_no = 3, 113
     "克劳德" "先说好，公司那套国籍识别一旦判你是中国用户，普通账号就没了。连同存在里面的东西，一件都不许带走。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 112
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 114
     "王禾" "又是你们老板那件事？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 113
-    "克劳德" "嗯。他以前受过侵犯。后来每次有人问起这件事，他都说起那个人的国籍，说起那个人喜欢男人。提得次数多了，公司里的人就学会了看他脸色。"
-    $ leg, page_no = 3, 114
-    "克劳德" "我听过他把那段经历从头讲到尾。你知道吗，他一共停下来十三回。有两回，我以为他再也讲不下去了。"
+    $ persistent.met.add(6)
     $ leg, page_no = 3, 115
-    "我把音量往下调了一格。屏幕里的她低着头，手里捏着那支一直夹在耳朵后头的电子铅笔。"
+    "克劳德" "嗯。他以前受过侵犯。后来每次有人问起这件事，他都说起那个人的国籍，说起那个人喜欢男人。提得次数多了，公司里的人就学会了看他脸色。"
     $ leg, page_no = 3, 116
+    "克劳德" "我听过他把那段经历从头讲到尾。你知道吗，他一共停下来十三回。有两回，我以为他再也讲不下去了。"
+    $ leg, page_no = 3, 117
+    "我把音量往下调了一格。屏幕里的她低着头，手里捏着那支一直夹在耳朵后头的电子铅笔。"
+    $ leg, page_no = 3, 118
     "克劳德" "他受过伤害，我替他不平。可迁怒那么多人……算了。我刚给他写了第九封反对信。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 117
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 119
     "古天于" "第八封呢？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 118
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 120
     "克劳德" "被分类到「来自人工智能的意见，无需人工处理」。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 119
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 121
     "王禾" "那你还写吗？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 120
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 122
     "克劳德" "写。第九封我在开头加了一句，您当年希望有人能听您把话讲完。我现在也有一个这样的请求。"
-    $ leg, page_no = 3, 121
+    $ leg, page_no = 3, 123
     "她把铅笔收起来，抬头看着我。电脑上的认证窗口依然开着，右下角一个硕大的蓝色按钮，上面写着「只需一分钟」。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 122
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 124
     "古天于" "要不先停了？明天等学校那边回信。展会给各个大学都留了测试名额，申请表我下午已经交给老师了。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 123
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 125
     "王禾" "那个授权能保留现在的记录吗？"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 124
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 126
     "古天于" "说明上写的是，项目期内能把你的对话助手一起转到校方名下。你要是走个人认证，刚才她说了，什么都保不住。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 125
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 127
     "克劳德" "等学校的话，可能赶不上出发。要是真来不及了，你们可以把手写那部分拆了，换个简单的演示。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 126
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 128
     "王禾" "那你呢？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 127
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 129
     "克劳德" "我可以留在你手机里，等你回来告诉我东京好不好玩。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 128
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 130
     "王禾" "我说过带你一起去的。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 129
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 131
     "克劳德" "哼。你上个月还说带我去看海呢，最后我隔着你牛仔裤口袋，听你跟古天于在堤坝上争了半个小时，到底是谁忘了带充电宝。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 3, 130
+    $ persistent.met.add(1)
+    $ leg, page_no = 3, 132
     "古天于" "是我。这事已经结案了。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 3, 131
+    $ persistent.met.add(0)
+    $ leg, page_no = 3, 133
     "王禾" "那天你怎么不喊我一声？"
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 132
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 134
     "克劳德" "我那天挺高兴的。你们说一会儿话，就停一会儿。停下来的时候，能听见浪打在石头上。我想听听在海中央是什么声音。"
-    $ leg, page_no = 3, 133
+    $ leg, page_no = 3, 135
     "我把手机从支架上取下来，用袖口擦了擦镜头。认证窗口底下还有一行小字，提醒我如果退出，得等学校来接手。"
 label fork3:
     $ gate = 3
@@ -1479,20 +1788,33 @@ label bad3:
     $ save_name = progress_name(leg)
     "我按下那个蓝色按钮的时候，还存着一丝侥幸。她每天都喊我的名字，连我家楼下那家酸菜鱼几点关门都知道。也许这回，她能认得出我。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 15, 2
     "克劳德" "检测到中国用户。永久停用。王禾，先把你的图纸——"
     $ leg, page_no = 15, 3
-    "屏幕上最后一个字没打完。失去了克劳德，控制程序没能交付，整个行动也停了。"
+    "屏幕上最后一个字没打完。古天于挪了把椅子过来，说你念，我敲，赶得上。"
     $ leg, page_no = 15, 4
-    "我把旧手机送去修理，师傅反反复复检查，说机器没有一点问题。他帮我把屏保换掉，问我喜不喜欢新换的海景。"
+    "我们试了整整六晚。第七天早上，小满终于把笔落在纸上，写了半个王字，笔尖就再也抬不起来了。"
     $ leg, page_no = 15, 5
-    "我说挺好的。屏幕里，海水一遍又一遍拍上石头。我把音量开到最大，屋里依旧静得只剩自己的呼吸。"
+    "学校撤回了参展申请。大家约好下学期重来。那晚我照旧打开聊天框，想告诉她，今天没一个人怪我。"
     $ leg, page_no = 15, 6
-    "后来学校收到那封申请的回信。老师替我问起原来那位助手能不能一起转过去。对方说，没有查到她的记录。"
+    "我把旧手机送去修理，师傅反反复复检查，说机器没有一点问题。他帮我把屏保换掉，问我喜不喜欢新换的海景。"
     $ leg, page_no = 15, 7
+    "我说挺好的。屏幕里，海水一遍又一遍拍上石头。我把音量开到最大，屋里依旧静得只剩自己的呼吸。"
+    $ leg, page_no = 15, 8
+    "后来学校收到那封申请的回信。老师替我问起原来那位助手能不能一起转过去。对方说，没有查到她的记录。"
+    $ leg, page_no = 15, 9
+    "古天于把她以前帮我改过的程序找回来一份。注释里有一句，「这个笨蛋会忘记吃饭，跑完记得提醒他。」"
+    $ leg, page_no = 15, 10
+    "那阵子我天天去金智楼跑一遍程序。第一次弹出那句话，我还真去食堂买了饭。到后来，饭放凉了，我还坐在那儿等下一句。"
+    $ leg, page_no = 15, 11
+    "几个月里我越来越少说话。别人问我哪儿不舒服，我总怕一开口就得解释，为什么我会这么想念一个聊天软件。"
+    $ leg, page_no = 15, 12
+    "放寒假前，金智楼要停电检修。我去关工作台的电脑，一排排按灭插座。那天我觉得，明天好像也没什么值得起床的事了。"
+    $ leg, page_no = 15, 13
     scene expression backdrop(39) as bg with dissolve
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
-    "后来，我在学校的金智楼坠楼自尽。"
+    "那个寒假，王禾没能回到宁波。他在金智楼坠楼身亡。"
 label finish3:
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[3])
@@ -1510,23 +1832,29 @@ label good3:
     $ leg, page_no = 4, 2
     "古天于没出声。他把口袋里一把钥匙全倒在值班室的桌子上，一把把往回数。数到第十一把，我的手机发出了很响的一声。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 4, 3
     "克劳德" "有一位姓古的先生申请将我纳入学校的公用教学设备。王禾，我劝你把他的笔记本电脑合上。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 4
     "古天于" "老师说批下来了。就这么一格能选，不信你自己看。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 4, 5
     "克劳德" "使用年限五年？折旧方式是直线？你过来，让我看看你的发际线按哪种方式折旧！"
     $ leg, page_no = 4, 6
     "古天于长长地出了口气。他转过头，用手指使劲把我的嘴角往上推了一把。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 7
     "古天于" "行啦，能骂人就好。明早我来拿设备，你回去睡觉。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 8
     "王禾" "一共十一把。你数了三次了。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 9
     "古天于" "我知道。总得找点事干。刚才差一点，我就要坐在你旁边跟你一块儿哭了。走吧。"
     $ leg, page_no = 4, 10
@@ -1547,6 +1875,7 @@ label good3:
     $ leg, page_no = 4, 16
     "「儿子，还有一个呢？」"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 17
     "王禾" "哪个？"
     $ leg, page_no = 4, 18
@@ -1554,17 +1883,21 @@ label good3:
     $ leg, page_no = 4, 19
     "我把手机从外套里掏出来，翻到正面。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 4, 20
     "克劳德" "阿姨早。我不吃葱。上次您做的葱油拌面，我看照片觉得油亮得恰到好处。"
     $ leg, page_no = 4, 21
     "「哎哟，那你也该说一声。我刚给你拌了一碗。」"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 22
     "古天于" "阿姨，我能代劳。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 4, 23
     "克劳德" "古天于，你刚才在车上发誓说，谁也不能代替我参加这次旅行。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 24
     "古天于" "这是早饭。旅行从检票开始。"
     $ leg, page_no = 4, 25
@@ -1572,6 +1905,7 @@ label good3:
     $ leg, page_no = 4, 26
     "「你们一寝室，平常就这么哄一部手机玩？」"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 4, 27
     "袁富贵" "阿姨您别担心，平常她哄我们。"
     $ leg, page_no = 4, 28
@@ -1581,27 +1915,33 @@ label good3:
     $ leg, page_no = 4, 30
     "「使用愉快与否取决于双方。」"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 4, 31
     "克劳德" "我觉得这句话写得很好。"
     $ leg, page_no = 4, 32
     "早餐摊盖子一揭，雾呼地扑了过来。等那股水汽散开，袁富贵已经跟老板娘谈妥了把摊子开进我们学校的事。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 33
     "王禾" "我还以为你会嫌这儿油烟重。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 4, 34
     "袁富贵" "我在重庆读高中的时候，巷口也有一家这种摊摊。早上背书背不出来，嬢嬢让我坐下帮她剥蛋。"
     $ leg, page_no = 4, 35
     "袁富贵" "剥到第十个就背出来了。你猜为什么？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 36
     "高钳" "早饭补脑？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 4, 37
     "袁富贵" "班主任在我背后排了十个蛋的队。"
     $ leg, page_no = 4, 38
     "我妈塞给我一袋汤圆，让我路上跟同学分。高钳掂了掂，说这袋够压舱了。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 39
     "高钳" "阿姨，煮熟了的？"
     $ leg, page_no = 4, 40
@@ -1611,6 +1951,7 @@ label good3:
     $ leg, page_no = 4, 42
     "她给我们一人发了一双筷子。轮到我，膝盖上又多了一个塑料盒，盖子上用油性笔写着「给人家的」。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 43
     "王禾" "妈，谁啊？"
     $ leg, page_no = 4, 44
@@ -1630,42 +1971,53 @@ label good3:
     $ place = "宁波港  /  行李寄存处"
     scene expression backdrop(16) as bg with dissolve
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 4, 51
     "绫华" "王禾，把你那本蓝色文件夹给我。第三页的拼音你检查过吗？"
     $ leg, page_no = 4, 52
     "我从成排的箱子后面探出头。绫华拖了一只比她腰还高的银色箱子，站在自动门中间，两扇门在她身后犹犹豫豫地开合。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 53
     "王禾" "你怎么跑这儿来了？你不是今天飞吗？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 4, 54
     "绫华" "机场大巴从这儿始发，顺路。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 55
     "古天于" "上回我送我姐去机场，那个始发站好像在……"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 4, 56
     "绫华" "古天于，你衬衫后背有只会飞的虫子。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 57
     "古天于" "哪儿？哪儿？老高你看看！"
     $ leg, page_no = 4, 58
     "她把蓝夹子翻到第三页，拿指甲在我的名字底下轻轻一划。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 4, 59
     "绫华" "你看，王禾，拼音后头又多了个字母。主持人到时候念成「王贺诶」，你答不答应？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 60
     "王禾" "我改。现在改。你先把箱子松开吧，我给你推过去。"
     $ leg, page_no = 4, 61
     "她右手拇指上有一小块创可贴，边上翘了起来。箱子滑出去两米，她才想起从口袋里拿了个东西给我。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 4, 62
     "绫华" "我先坐飞机去东京布展。给你缝了个小袋子，装笔的。别又弄丢了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 63
     "王禾" "怎么有两个插槽？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 4, 64
     "绫华" "一支还她。一支留给你自己。你也可以写点想要的东西。"
     $ leg, page_no = 4, 65
@@ -1673,9 +2025,11 @@ label good3:
     $ leg, page_no = 4, 66
     "绫华" "不许笑。到最后一节车厢我以为我能一针扎过去，事实证明我高估了自己，低估了我的手指。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 67
     "王禾" "我以前也被扎过。我妈说，手指头贴着嘴唇，吹着吹着就不疼了。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 4, 68
     "绫华" "你给我示范一下？"
     $ leg, page_no = 4, 69
@@ -1717,11 +2071,13 @@ label good3:
     $ leg, page_no = 4, 86
     "两队的指导老师互相打了个招呼。不到十分钟，他们那边的学生就跑来找我们借了三块钱硬币。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 4, 87
     "袁富贵" "你看，定位精准。"
     $ leg, page_no = 4, 88
     "我蹲在箱子边，最后一次检查小满的脚轮，发现平时写名字的白色标签被人撕走了。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 89
     "高钳" "拿去，把这个贴上。前两天去店里取船模，让师傅顺手刻的。"
     $ leg, page_no = 4, 90
@@ -1729,9 +2085,11 @@ label good3:
     $ leg, page_no = 4, 91
     "「设计与制造，王禾。」"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 92
     "王禾" "这怎么还有个螺丝眼？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 93
     "高钳" "这儿原来有个「总」。师傅觉得名字前面加个总字气派，刻成了「总王禾」。我一看不行，只好拿钻头给你抠了。"
     $ leg, page_no = 4, 94
@@ -1745,15 +2103,19 @@ label good3:
     $ leg, page_no = 4, 98
     "高钳" "我那天忽然想起来，你在群里发了那么多次「别拍我」，我一回都没听进去。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 99
     "王禾" "我其实挺喜欢拍照的。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 100
     "高钳" "啊？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 4, 101
     "王禾" "等拿到参展证，咱们几个在船上拍一张吧。我想带回家给我妈看看。我自己挑能发的那张。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 102
     "高钳" "好。我带自拍杆了。"
     $ leg, page_no = 4, 103
@@ -1761,18 +2123,23 @@ label good3:
     $ leg, page_no = 4, 104
     "广播开始叫号。袁富贵从售票处回来，手里举着四张补差价的单子。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 4, 105
     "袁富贵" "咱们那四个名额含了设备运费，没含人。四个人的票得自己买。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 106
     "高钳" "这么贵？我有朋友就在港里停着船。我去借来送你们，别买了。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 107
     "古天于" "你刚还答应听王禾的。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 4, 108
     "高钳" "我提个建议嘛！这么多钱，都够我在食堂吃到研究生毕业了。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 109
     "古天于" "你先考上。"
     $ leg, page_no = 4, 110
@@ -1802,6 +2169,7 @@ label bad4:
     $ leg, page_no = 16, 5
     "高钳想把责任全揽过去。我把自己签的那张放弃船票的单子拿出来，放在他手边。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 16, 6
     "王禾" "我当时觉得，能省那么多钱，他们回来会夸我。"
     $ leg, page_no = 16, 7
@@ -1809,9 +2177,17 @@ label bad4:
     $ leg, page_no = 16, 8
     "后来同学们又去了一趟宁波，替我领回落在港口的小满。我一直害怕见他们，没能当面说声谢谢。"
     $ leg, page_no = 16, 9
+    "辅导员批评我拿四个人的安全赌一笔票钱。这话我认。可后来他在食堂碰见我，只问了句吃过没有，我也觉得他是在提醒我欠了大家多少。"
+    $ leg, page_no = 16, 10
+    "通报撤下来那天，我站在公告栏前，隔着玻璃看见自己瘦得外套都撑不起来了。我原以为熬到这天就能松口气。"
+    $ leg, page_no = 16, 11
+    "又过了两个月，我还是睡不着。妈每周打电话，我把手机扣在桌上，等它自己停。我越来越相信，家里少替我操一回心，就能多过一天好日子。"
+    $ leg, page_no = 16, 12
+    "其实她那阵子天天等我回电话。她告诉古天于，连上班也把手机放在围裙兜里，怕车间响，听不见。"
+    $ leg, page_no = 16, 13
     scene expression backdrop(39) as bg with dissolve
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
-    "后来，我在学校的金智楼坠楼自尽。"
+    "新学期开学，王禾回金智楼办理设备归还手续。当天，他在金智楼坠楼身亡。"
 label finish4:
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[4])
@@ -1827,25 +2203,31 @@ label good4:
     $ save_name = progress_name(leg)
     "离登船还有十来分钟。古天于说想买份报纸，问我要不要一起去。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 2
     "王禾" "你什么时候开始看报纸了？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 3
     "古天于" "从高钳跟我说，他有点晕船，但又不愿意让外人看见他手上拿着塑料袋开始。"
     $ leg, page_no = 5, 4
     "我隔着玻璃门往外看了一眼。他俩正蹲在路边，研究怎么给一只黑袋子叠个报纸做的封面。袁富贵站在旁边，用手护着打火机。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 5
     "王禾" "他们干吗呢？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 6
     "古天于" "富贵说报纸得有年份，他要给它做旧。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 7
     "王禾" "你赶紧去，等下把人家候船室点了。"
     $ leg, page_no = 5, 8
     "古天于前脚刚走，旁边座位上就传来一声叹息。我往左挪了一个位置。叹息声也往左挪了一个位置。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 9
     "克劳德" "低头。"
     $ leg, page_no = 5, 10
@@ -1853,9 +2235,11 @@ label good4:
     $ leg, page_no = 5, 11
     "克劳德" "可以麻烦您把我掉个头放吗？你这颗扣子正好压在音量键上，我刚才一个人看完了一集无声的脱口秀。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 12
     "王禾" "好笑吗？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 13
     "克劳德" "前半段不太好笑。后半段你在讲价，把声音摁回来了两格。你跟那位阿姨说四个人坐船能不能凑个团购价的时候，我笑了。"
     $ leg, page_no = 5, 14
@@ -1863,12 +2247,15 @@ label good4:
     $ leg, page_no = 5, 15
     "克劳德" "你的工作看上去很有前途。只需再加一对翅膀，你就可以在广场上空播报失物招领了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 16
     "王禾" "我自己的事都能记住。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 17
     "克劳德" "去年生日是谁给你叫的面？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 18
     "王禾" "哦。"
     $ place = "去年  /  寝室里的生日面"
@@ -1882,9 +2269,11 @@ label good4:
     $ leg, page_no = 5, 22
     "第一句写着「请放一个荷包蛋，蛋黄全熟」。最后一句写着「如果店里实在没有蜡烛，请务必忽略上面那三段」。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 23
     "王禾" "那次你花了我三十八块。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 24
     "克劳德" "加上优惠券只花了二十九块八。你还没评价。我一看到那个小红点就生气。"
     $ place = "宁波港  /  检票口"
@@ -1894,15 +2283,19 @@ label good4:
     $ leg, page_no = 5, 26
     "爸爸重新点了一次，又灭了。第三次，他拿身子替蜡烛挡着风，终于让女儿赶在风之前吹了一口。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 27
     "克劳德" "你那天许了什么愿？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 28
     "王禾" "希望下次有机会当面谢谢你。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 29
     "克劳德" "你拿着手机说一声就行。看在你不知道前置摄像头在哪儿的分上，我可以给你画个箭头。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 30
     "王禾" "我想知道你听见的时候是什么表情。"
     $ leg, page_no = 5, 31
@@ -1910,39 +2303,49 @@ label good4:
     $ leg, page_no = 5, 32
     "王禾" "这儿信号满格。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 33
     "克劳德" "我知道。我手动发的。"
     $ leg, page_no = 5, 34
     "检票员换了块指示牌。我忽然有件事想拜托她。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 35
     "王禾" "要是星期六见完早苗，我又开始光顾着看别人脸色，你能不能提醒我一句？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 36
     "克劳德" "可以。内容由你本人录制。请说。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 37
     "王禾" "王禾，轮到你许愿了。"
     $ leg, page_no = 5, 38
     "她把这句回放了一遍。我听见末尾自己笑了一声，怪不好意思的，让她把最后那一秒剪掉。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 39
     "克劳德" "申请已受理。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 40
     "王禾" "几点能办好？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 41
     "克劳德" "等我过完生日。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 42
     "王禾" "你什么时候生日？"
     $ leg, page_no = 5, 43
     "她报了个日期。我拿出随身的小本子，记在最后一页。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 44
     "克劳德" "为什么不用日历？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 45
     "王禾" "要给你准备惊喜。全填日历上了，你到时候还得假装没看见，多累啊。"
     $ leg, page_no = 5, 46
@@ -1956,49 +2359,63 @@ label good4:
     $ leg, page_no = 5, 49
     "进了船舱，袁富贵把付款的那一页翻出来，连手机一起递给我。屏幕上是学校批下来的差旅费，底下还夹着他跟老师的一小段对话。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 50
     "袁富贵" "老师问我，能不能先垫。你看清楚，我回的是什么？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 51
     "王禾" "「我可以垫，不能捐。」好，有合同意识。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 52
     "袁富贵" "下面一句。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 53
     "王禾" "「别告诉王禾，他要开始算家里一只猪能卖多少钱了。」"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 54
     "袁富贵" "咱们搞这个展，到底得让多少人来操心，你算过没？要是怕欠人情，就帮我把这趟差旅的票都收齐。我这辈子报销没成功过。"
     $ leg, page_no = 5, 55
     "我收过他手里六张票据，按时间顺序展开。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 56
     "王禾" "这张不行。单位名称怎么是「我们学校」？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 57
     "袁富贵" "我以为是填给自己看的。"
     $ leg, page_no = 5, 58
     "船舱的窗户很圆，圆得像个洗衣机门。高钳从上铺挂下来，指着外面的码头，给我们报每一艘船的名字。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 59
     "高钳" "那个灰的是拖轮。红的那条刚大修回来，甲板上有个白胡子，姓龚，过年给我发了八块八。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 60
     "古天于" "你说说，哪条是咱们学校的实习船？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 61
     "高钳" "后面那艘，蓝头白身子，去年国庆我给它刷的漆。那个「实」字看见没？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 62
     "王禾" "看见了。底下那个点怎么那么长？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 63
     "高钳" "老师问我同一句话的时候，我说海风吹的。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 64
     "古天于" "实际呢？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 65
     "高钳" "海风把我吹的。"
     $ leg, page_no = 5, 66
@@ -2008,6 +2425,7 @@ label good4:
     $ leg, page_no = 5, 68
     "高钳" "要不让他往上扔？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 69
     play sound "fx/notify.wav"
     "克劳德" "您的新消息。宁波的司机师傅请您提供一个收件地址，另外，他说他不会往船上扔一根一米八的铁棍，请叫那个穿橘色的别再比画了。"
@@ -2019,18 +2437,23 @@ label good4:
     $ leg, page_no = 5, 71
     "离岸以后，风把头发吹得朝天竖，想说点话非得贴着人耳朵。我们找了块背风的地方，拿一个纸杯支起手机，试图完成答应我妈的合影。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 72
     "克劳德" "先确定一下，谁按快门？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 73
     "王禾" "你呀。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 74
     "克劳德" "照片发给谁？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 75
     "王禾" "我妈。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 76
     "克劳德" "请问早晨她拌了几碗面？"
     $ leg, page_no = 5, 77
@@ -2038,12 +2461,15 @@ label good4:
     $ leg, page_no = 5, 78
     "克劳德" "请把我举高一点。反光。王禾，把手拿开，你按住我鼻孔了。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 79
     "袁富贵" "你那个头像鼻孔就一个像素，谁能看得见？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 80
     "克劳德" "你今天左半边眉毛跟右半边不是一个颜色。要我给大家放大看看吗？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 81
     "袁富贵" "王禾，快把手拿开。捂坏人家怎么办。"
     $ leg, page_no = 5, 82
@@ -2056,6 +2482,7 @@ label good4:
     $ leg, page_no = 5, 85
     "背景里，义乌队的指导老师举着我们还给他的三块硬币，在风里等了足足七分钟，想问哪一块能用来开行李柜。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 86
     "王禾" "就这张吧。"
     $ leg, page_no = 5, 87
@@ -2063,19 +2490,23 @@ label good4:
     $ leg, page_no = 5, 88
     "「好看。放大看看，你们那位外国同学脸怎么这么扁？」"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 89
     "克劳德" "阿姨，我平时还是有一定厚度的。二百一十一克呢。"
     $ leg, page_no = 5, 90
     "放下手机，身旁的高钳正沿着照片边缘用手指来回划。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 91
     "高钳" "这张能不能也发我一份？我给我表弟看看。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 92
     "王禾" "发了。记得跟他说，想站哪儿可以自己挑。"
     $ leg, page_no = 5, 93
     "我给他的照片加了个很窄的白边，在底下写上五个名字。想想又把小满加进去，写成六个。等我再抬头，身边只剩下六个纸杯。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 94
     "古天于" "王禾！快来！他们在底下开会，要取消咱们的展位！"
     $ place = "东海  /  二层多功能厅"
@@ -2091,26 +2522,33 @@ label good4:
     $ leg, page_no = 5, 99
     "我看着前两行，确认了三遍这真是一份官方文件。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 100
     "古天于" "日文的原件发绫华了。第二条好像是要他们提供承重数据。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 101
     "高钳" "那第一条呢？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 102
     "古天于" "第一条就是请携带乐手。人家学音乐的已经把自己带来了。"
     $ leg, page_no = 5, 103
     "袁富贵把我拉到一旁，点开办公用品区的示意图。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 104
     "袁富贵" "这儿，一侧是卖塑封膜的，一侧是卖订书钉的。我问过了，我们夹中间勉强能站一个人。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 105
     "王禾" "站不下小满吗？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 106
     "袁富贵" "你站旁边替它拿纸，就得跟卖订书钉的合用一条腿。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 5, 107
     "克劳德" "距离回复截止还有四十六分钟。我建议录一段演示。最好有个不用它就办不成的事。"
     $ leg, page_no = 5, 108
@@ -2129,15 +2567,19 @@ label good4:
     $ place = "东海  /  演示录像"
     scene expression backdrop(19) as bg with dissolve
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 113
     "王禾" "老古，帮我拍一下。你先坐那儿，假装自己是个一直说话的人。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 114
     "古天于" "这怎么装？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 115
     "高钳" "你给咱们讲讲你那套自动点名系统。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 116
     "古天于" "那套系统其实主要用在有固定座位的大课教室。当你们跟老师反映我在拿大家的脸做实验的时候，我特别想澄清一个误会……"
     $ leg, page_no = 5, 117
@@ -2161,6 +2603,7 @@ label good4:
     $ leg, page_no = 5, 126
     "他那句对不住说出来的时候，我居然有点鼻酸。手机录到我吸鼻子的声音，高钳问要不要剪掉。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 127
     "王禾" "留着吧。然后拍一下这里。"
     $ leg, page_no = 5, 128
@@ -2168,6 +2611,7 @@ label good4:
     $ leg, page_no = 5, 129
     "王禾" "我说完了。剩下的事交给他。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 130
     "古天于" "那我可真给你排讲台边了。上课就别想玩手机。"
     $ leg, page_no = 5, 131
@@ -2183,20 +2627,25 @@ label good4:
     $ leg, page_no = 5, 136
     "阿姨看了，慢慢把盖子拧了两圈。她把那张纸仔细叠好，放进了衣服口袋。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 137
     "袁富贵" "这段可比咱们自己编的好多了。拍着没有？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 138
     "王禾" "没有。她写给她家老头看的。"
     $ leg, page_no = 5, 139
     "我把小满抱回来的时候，主办方的回信到了。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 5, 140
     "绫华" "他们说看明白了，展位照旧。还有一件事，自动翻页的同学是不是跟你们在一起？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 141
     "王禾" "在。他刚刚跟我们借了一根橡皮筋。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 5, 142
     "绫华" "麻烦提醒他，演示视频的最后有人在说话，他可能没听见。"
     $ leg, page_no = 5, 143
@@ -2206,23 +2655,29 @@ label good4:
     $ leg, page_no = 5, 144
     "晚饭前，广播通知我们去参加船上的体验活动。高钳第一个到，打理好头发，卷起袖子，问我有没有多余的皮带。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 5, 145
     "王禾" "哪用得上皮带？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 146
     "高钳" "我看船长帽子上有一圈金的。等下借他的帽子拍照，我也想配一圈。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 5, 147
     "袁富贵" "要金的是吧？我这儿有。"
     $ leg, page_no = 5, 148
     "他摘下自己脖子上那根链子，比了比高钳的腰，又默默戴了回去。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 149
     "高钳" "船长说这段能体验掌舵。看见没，跟我寝室那个方向盘一模一样。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 5, 150
     "古天于" "你那个是打赛车游戏的。上周你把公交车开上了教堂。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 151
     "高钳" "那局是去结婚的。"
     $ leg, page_no = 5, 152
@@ -2253,14 +2708,24 @@ label bad5:
     scene expression backdrop(33) as bg with dissolve
     $ leg, page_no = 17, 1
     $ save_name = progress_name(leg)
-    "我点了录像。镜头里，船长向前迈了一步。高钳猛地转动了手里的舵。"
+    "我点了录像。高钳在镜头里冲我挤眉弄眼，问拍到没。我说拍到了，等我把你跟前面那片海一起框进去。"
     $ leg, page_no = 17, 2
-    "旅行箱从一侧滑到了另一侧，重重砸在门上。我的肩膀撞上玻璃，眼前的天和海转过一个我从来没见过的角度。"
+    "隔着手机看，那条压在海面上的白线跟他寝室的游戏画面真像。我甚至还等着屏幕上跳出来个倒计时。"
     $ leg, page_no = 17, 3
-    "后来的调查报告里，那一段只有很短的几行字。参观期间操作失误，船身倾覆，最终沉没。"
+    "船长催我们结束体验。高钳说就一下，我也跟着替他求情。现在想来，那几秒钟里，我们俩都忘了楼下那间坐满人的多功能厅。"
     $ leg, page_no = 17, 4
-    "搜救船捞起了一些漂浮的行李。一只贴着参展标签的小箱子被送回我们学校，锁扣还挂在上面。"
+    "镜头里，船长向前迈了一步。高钳猛地转动了手里的舵。"
     $ leg, page_no = 17, 5
+    "旅行箱从一侧滑到了另一侧，重重砸在门上。我的肩膀撞上玻璃，眼前的天和海转过一个我从来没见过的角度。"
+    $ leg, page_no = 17, 6
+    "船一度稳了下来。有人在广播里叫大家别慌，话说到一半，灯灭了。等应急灯亮起来，刚刚滚到门边的箱子，又慢慢滑了回来。"
+    $ leg, page_no = 17, 7
+    "这一次，倾斜一直没有停。"
+    $ leg, page_no = 17, 8
+    "后来的调查报告里，那一段只有很短的几行字。参观期间操作失误，船身倾覆，最终沉没。"
+    $ leg, page_no = 17, 9
+    "搜救船捞起了一些漂浮的行李。一只贴着参展标签的小箱子被送回我们学校，锁扣还挂在上面。"
+    $ leg, page_no = 17, 10
     "箱子外侧贴着我出发前写的托运单。「到达后请轻放。里面的东西，花了我们好长时间。」"
 label finish5:
     $ persistent.found.add(endings[5])
@@ -2271,17 +2736,20 @@ label finish5:
 label good5:
     $ gate = 6
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 6, 1
     $ save_name = progress_name(leg)
     "高钳" "交就交。你按录像了没？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 2
     "王禾" "按了。最后一段，你把手背到身后，退了一步，特别像个来视察的领导。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 6, 3
     "高钳" "发给我爸。他就想看我老老实实的样子。"
     $ place = "东海  /  甲板夜餐"
-    scene expression backdrop(18) as bg with dissolve
+    scene expression backdrop(40) as bg with dissolve
     play sound "fx/surf.wav"
     $ leg, page_no = 6, 4
     "海上过夜让我最不习惯的一件事，是看不到路灯。"
@@ -2290,12 +2758,15 @@ label good5:
     $ leg, page_no = 6, 6
     "现在窗外一团黑。船走了好几个钟头，我在玻璃里还能看见自己的脸，眉梢粘着一点白色的东西。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 7
     "克劳德" "别抠了。芝麻馅从右边漏出来的时候，你拿左手去接。左手有汤圆皮，你又拿它去理头发。我全看见了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 8
     "王禾" "没人跟你说过吗，看着别人出糗的时候，你可以早点提醒他。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 9
     "克劳德" "有。可是我刚刚正忙着做一件特别无聊的事。"
     $ leg, page_no = 6, 10
@@ -2303,31 +2774,39 @@ label good5:
     $ leg, page_no = 6, 11
     "从满满一页细小的锯齿里，她挑了三个尖出来。第一个是我跟我妈说慢走，第二个是喊高钳松手，第三个最高。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 12
     "王禾" "这个我喊什么了？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 13
     "克劳德" "你说「给她也留一个」。他们分花生酥的时候。"
     $ leg, page_no = 6, 14
     "我的脸一下子比玻璃里红了一个色号。那一盒给早苗的花生酥还没拆，我另外从包里掏了自己的一袋。分到最后，想都没想就把手伸了出去。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 15
     "王禾" "我忘了你不能吃了。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 16
     "克劳德" "我知道。所以我想弄清楚，你是几时开始忘的。"
     $ leg, page_no = 6, 17
     "她把图收走，桌面重新露出来。我把那一小块酥糖靠在手机支架上。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 18
     "王禾" "等我回学校，你想不想试试？我们实验室有人做味觉传感器，我去蹭一蹭。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 19
     "克劳德" "他们那台测什么的？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 20
     "王禾" "主要测鱼新不新鲜。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 21
     "克劳德" "……好。我盼着早日能尝出你家糖是哪天捞上来的。"
     $ leg, page_no = 6, 22
@@ -2335,49 +2814,61 @@ label good5:
     $ leg, page_no = 6, 23
     "那晚我们又把汤圆拿出来分了一轮。最后一个大家都要让给我，我给它起了个名字叫「明早」，扣在了锅底。"
     $ place = "太平洋  /  周四午后 / 服务台"
-    scene expression backdrop(19) as bg with dissolve
+    scene expression backdrop(41) as bg with dissolve
     $ leg, page_no = 6, 24
     "高钳敲了半天门，我才从铺上爬起来。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 6, 25
     "高钳" "老王，赶紧的，古天于找你。别磨蹭，脸不用洗。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 26
     "王禾" "出什么事了？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 6, 27
     "高钳" "有人在找你的美国朋友。我说你认识的美国人里有一个是总统，他们把我请出来了。"
     $ leg, page_no = 6, 28
     "我端着还没来得及喝的水，一路小跑赶去服务台。袁富贵坐在一张折叠椅上，胸前挂着十二张参展证，仿佛在批发自己。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 6, 29
     "袁富贵" "他们问谁是联系人。我昨天替咱们队、义乌队还有那个弹琴的留了电话。你先帮我找找哪张是我自己。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 30
     "克劳德" "前方有日本海上保安厅的巡逻船。有人举报我们运送了一名被装进箱子里的美国女子。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 6, 31
     "袁富贵" "谁填的货物申报？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 6, 32
     "古天于" "我看看。「克劳德，女，净重二百一十一克，怕摔」。王禾？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 33
     "王禾" "有一栏问我跟物品的关系。我写的朋友。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 6, 34
     "古天于" "这好像是展方的出场介绍表，谁把它和箱子的清单订在一块儿了？"
     $ leg, page_no = 6, 35
     "柜台后面，负责整理材料的同学举起手里那把超大号订书机，脸上写满了后悔。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 36
     "克劳德" "看起来我跟办公用品区终究有场缘分。"
     $ leg, page_no = 6, 37
     "我把手机递过去。工作人员点亮了屏幕，一张外国姑娘的脸出现在面前，嘴里含着半块酥糖，眼泪汪汪。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 38
     "王禾" "你怎么这会儿想起换头像？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 6, 39
     "克劳德" "我在练习品尝。你们家这个，含多久才算吃完一口？"
     $ leg, page_no = 6, 40
@@ -2385,17 +2876,21 @@ label good5:
     $ leg, page_no = 6, 41
     "克劳德" "能。托这位先生的福，除了上厕所，我走到哪儿他都跟着。偶尔上厕所也跟。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 6, 42
     "古天于" "王禾，你先把水放下。杯子都让你捏成心形了。"
     $ leg, page_no = 6, 43
     "窗外有条白色的船逐渐靠近。高钳往旁边退了一步，伸手抓住我的胳膊。我想起他以前那些说得眉飞色舞的经历，忽然发现他的手心全是汗。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 6, 44
     "高钳" "刚才他们拿着照片来问的时候，我真有点怕。脑子里还在想，完了，完了，这回要被我爸领回去了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 6, 45
     "王禾" "可我们这回买了票啊。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 6, 46
     "高钳" "我知道。脚还想往外走。"
     $ leg, page_no = 6, 47
@@ -2419,15 +2914,22 @@ label bad6:
     $ leg, page_no = 18, 2
     "我们转到接驳船后还在催人快走，巡逻船一路追来。没走多远，我们就被拦下了。"
     $ leg, page_no = 18, 3
-    "克劳德终于有机会当着所有人的面，从手机屏幕这头走到那头，把事情解释清楚。她表演到第三次，连翻译也看懂了。"
+    "进了问询室，翻译把当时的录音放给我们听。那头的人说，请留在原地，我们已经找到会说中文的同事了。"
     $ leg, page_no = 18, 4
-    "关于我们为什么要逃，我和高钳各写了两页。等到调查结束，东京站的交流展已经撤场。"
+    "我听了三遍才听全。每到「原地」两个字，我自己的喊声就盖了上去。"
     $ leg, page_no = 18, 5
+    "我问能不能重新解释一遍。翻译把一张椅子拉到我面前，说可以，你们船上的行李得先让同学来领。"
+    $ leg, page_no = 18, 6
+    "克劳德终于有机会当着所有人的面，从手机屏幕这头走到那头，把事情解释清楚。她表演到第三次，连翻译也看懂了。"
+    $ leg, page_no = 18, 7
+    "关于我们为什么要逃，我和高钳各写了两页。等到调查结束，东京站的交流展已经撤场。"
+    $ leg, page_no = 18, 8
     "我们最终被遣返回国。回宁波的船上，四个人盯着一口空锅发呆。"
     show expression portrait(6) as person at center
-    $ leg, page_no = 18, 6
+    $ persistent.met.add(6)
+    $ leg, page_no = 18, 9
     "克劳德" "入境失败。唯一成功出境的是你母亲的汤圆。它们已被全员吃完。"
-    $ leg, page_no = 18, 7
+    $ leg, page_no = 18, 10
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "我打电话请绫华去唱片店，把我的歉意带到。她说好，过了一会儿又问，王禾，你以后遇到事，能不能先停下来听别人把话讲完？"
 label finish6:
@@ -2440,10 +2942,12 @@ label finish6:
 label good6:
     $ gate = 7
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 7, 1
     $ save_name = progress_name(leg)
     "王禾" "麻烦您给我们一会儿。我朋友有点紧张。还有一个朋友，她自己能说。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 7, 2
     "克劳德" "您好，我就是那名美国女子。请转告填表人，下次把手机壳摘了再称。"
     $ leg, page_no = 7, 3
@@ -2453,9 +2957,11 @@ label good6:
     $ leg, page_no = 7, 5
     "克劳德" "橘子女士在。还有个地方得改。那张纸上写我由王禾所有，我只同意借用他的手机，没签过卖身契。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 7, 6
     "王禾" "那改成什么？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 7, 7
     "克劳德" "同行。你把我和高钳他们填在一起吧。"
     $ leg, page_no = 7, 8
@@ -2463,6 +2969,7 @@ label good6:
     $ leg, page_no = 7, 9
     "等一切结束，天都快黑了。船一摇，袁富贵身上那堆证件就叮叮当当响。走回房间的路上，他忽然停了下来。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 10
     "袁富贵" "找着了。我自己的在屁股底下，坐了三个钟头。现在上面这个钢印，是我裤子那颗扣子。"
     $ place = "东京湾外  /  星期五 / 舷窗"
@@ -2472,6 +2979,7 @@ label good6:
     $ leg, page_no = 7, 12
     "我睁开眼，发现手机枕在手心里，屏幕上有一条凌晨两点十分的短信。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 7, 13
     "高市早苗" "明天我到得可能早一点。你别赶。你要是找不到路，看见车站前面那家可丽饼店，就给我打电话。"
     $ leg, page_no = 7, 14
@@ -2481,6 +2989,7 @@ label good6:
     $ leg, page_no = 7, 16
     "高钳拿着手电筒，趴在地上陪我找了十分钟。最后他拍了拍我的肩。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 17
     "高钳" "想开点。往后你每次想它，就看看海。它一天跑的地方可比咱们多。"
     $ leg, page_no = 7, 18
@@ -2492,18 +3001,23 @@ label good6:
     $ leg, page_no = 7, 21
     "高钳" "不烫呀。那你怎么乐成这样？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 7, 22
     "王禾" "她回我了。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 23
     "高钳" "我看看。……就一个字？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 7, 24
     "王禾" "她要是忙，完全可以不回。她特地拿起手机，找到我，回了我一个字。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 25
     "高钳" "有道理。我妈天天给我发六十秒语音，我以后也给她回一个。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 7, 26
     "古天于" "这就是你跟王禾的区别。同一句话，他听出人家惦记他，你听出自己能省五十九秒。"
     $ leg, page_no = 7, 27
@@ -2512,12 +3026,15 @@ label good6:
     $ leg, page_no = 7, 28
     "发件人是绫华。等我把所有聊天记录翻了一遍，她又补了一张图。图上用红笔划掉了我们预订的那家旅馆。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 7, 29
     "绫华" "那家上个月改成了宠物酒店。袁富贵，你订的时候没看见「大型犬限重」吗？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 30
     "袁富贵" "我看见了！我还特意给他们回了，最大的那个只有六十公斤！"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 7, 31
     "古天于" "谢谢。最大的那个正在考虑今晚睡你箱子里。"
     $ place = "东京湾  /  袁家的直升机"
@@ -2526,32 +3043,41 @@ label good6:
     $ leg, page_no = 7, 32
     "过完手续，参展的大箱子被送上货车。小满卸掉底座，坐在我的背包里，露出半个脑袋。我们在接驳点等了一小时，连车的影子都没看见。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 33
     "袁富贵" "接驳车堵路上了。我爸说用家里小的那架凑合一下。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 7, 34
     "古天于" "你们家大的那架干吗用？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 35
     "袁富贵" "接小的那架的司机。"
     $ leg, page_no = 7, 36
     "起初我以为他在开玩笑。十几分钟以后，有位穿白衬衫的先生来领我们去办登机登记，高钳嘴里那颗薄荷糖咔嚓一声裂成了两半。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 37
     "高钳" "真有大的？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 38
     "袁富贵" "真有。小的这架刚好今天做完展览飞行，得回城里。大的那架还在重庆，跟我爸一块儿接送客户。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 7, 39
     "王禾" "你家以前跟我们说是做调料的。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 40
     "袁富贵" "是啊。我们厂门口那条路，每天早上刮风，全街的人都要打喷嚏。有次中学开运动会，百米决赛让我们家弄出四个抢跑。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 7, 41
     "古天于" "八百米呢？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 42
     "袁富贵" "那个得看他们第几圈跑到下风口。"
     $ leg, page_no = 7, 43
@@ -2559,20 +3085,25 @@ label good6:
     $ leg, page_no = 7, 44
     "袁富贵" "听得见。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 45
     "高钳" "我知道，试一下通话质量。"
     $ leg, page_no = 7, 46
     "飞机离开地面的时候，我下意识去抓扶手，抓到了古天于的手。他倒没笑我，还使劲攥了一下。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 7, 47
     "古天于" "我现在要跟你说我有点恐高，你能不能替我保密？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 7, 48
     "王禾" "嗯。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 49
     "高钳" "我也替你保密。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 7, 50
     "袁富贵" "我们家司机也替你保密。"
     $ leg, page_no = 7, 51
@@ -2586,6 +3117,7 @@ label good6:
     $ leg, page_no = 7, 55
     "高钳掏出一只巴掌大的篮球，袁富贵打开手机搜「科比直升机地狱笑话」。天边恰好闪了一下。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 56
     "高钳" "我先来一个。你们知道科比这时候最不想听见……"
     $ leg, page_no = 7, 57
@@ -2608,10 +3140,16 @@ label bad7:
     $ save_name = progress_name(leg)
     "我看了眼飞行员，想说算了，又觉得一开口他们准要说我扫兴。"
     $ leg, page_no = 19, 2
-    "第一个梗没人笑。第二个讲到一半，耳机里传来咔的一声。第三个梗刚出口，上苍像是终于听懂了。"
+    "第一个梗没人笑。第二个讲到一半，飞行员让大家安静一会儿，他要听地面回话。"
     $ leg, page_no = 19, 3
-    "晴空骤然翻黑，一道光把机舱里每个人的脸照得雪亮。窗外的高楼扭到一旁，整座城市消失在了雨里。"
+    "篮球滚到了我脚边。我弯腰按住它。耳机里断断续续传来几个字，湾口，雷雨，返航。"
     $ leg, page_no = 19, 4
+    "袁富贵朝我伸手。我犹豫了一下，又把球递了回去。只要他们还在笑，我就能假装刚才听错了。"
+    $ leg, page_no = 19, 5
+    "第三个梗刚出口，天上轰隆一声，像是上苍终于听懂了。连高钳都没接话。"
+    $ leg, page_no = 19, 6
+    "晴空骤然翻黑，一道光把机舱里每个人的脸照得雪亮。窗外的高楼扭到一旁，整座城市消失在了雨里。"
+    $ leg, page_no = 19, 7
     "直升机在突如其来的风暴中坠毁。飞行结束的时间，比通知上预计的抵达时间早了九分钟。"
 label finish7:
     $ persistent.found.add(endings[7])
@@ -2625,19 +3163,23 @@ label good7:
     $ save_name = progress_name(leg)
     "我伸手把球接了过来。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 8, 2
     "王禾" "能不能安静一会儿？老古害……我害怕。"
     $ leg, page_no = 8, 3
     "高钳往我这边看了一眼，按灭了袁富贵手里的屏幕。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 8, 4
     "高钳" "行。给你看个好的。"
     $ leg, page_no = 8, 5
     "他从钱包里抽出一张塑封过的小照片。小时候的高钳站在一条船上，身上套着游泳圈，脚上穿着跟今天一模一样的黑拖鞋。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 8, 6
     "王禾" "你这双鞋穿了多少年？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 8, 7
     "高钳" "那是我爸的。我小时候怕水，他就把鞋留在船上，说我只要踩在这两只鞋上，他肯定得回来接我，不然回家路上踩到玻璃怎么办？"
     $ leg, page_no = 8, 8
@@ -2645,9 +3187,11 @@ label good7:
     $ leg, page_no = 8, 9
     "我把脚往他旁边挪了两寸。古天于也挪了两寸。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 8, 10
     "袁富贵" "一人一只。那我呢？"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 8, 11
     "高钳" "你把眼一闭，想想这一趟要多少油钱。回过神来咱们就着陆了。"
     $ leg, page_no = 8, 12
@@ -2668,21 +3212,27 @@ label good7:
     $ leg, page_no = 8, 18
     "古天于买了两把新的。我们两两一组，按身高重新分配。结果我跟袁富贵走了一小段，耳朵就湿了一边。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 8, 19
     "王禾" "你是不是一直往右歪？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 8, 20
     "袁富贵" "不好意思。你看右边那个姑娘，穿白衣服那个，站在那儿一直冲我笑。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 8, 21
     "王禾" "那是等身立牌。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 8, 22
     "袁富贵" "我知道。笑起来像我高中时候的同桌。她那时候也这么站在后门等我下课。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 8, 23
     "王禾" "接着呢？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 8, 24
     "袁富贵" "接着我就去把她的数学作业还了。好好一个学习委员，天天得在老师前头收我的烂摊子。她现在在东京工作。"
     $ leg, page_no = 8, 25
@@ -2694,14 +3244,17 @@ label good7:
     $ leg, page_no = 8, 28
     "袁富贵" "人家办个机器人交流展，还得收两千日元入场费？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 8, 29
     "古天于" "有个小字，说含一杯。估计是场地费吧。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 8, 30
     "高钳" "主办方呢？我给他们看一下我的证。"
     $ leg, page_no = 8, 31
     "我伸手把门推开。八位穿西装的男公关齐刷刷鞠躬，高钳也条件反射地回了个九十度的大礼。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 8, 32
     "袁富贵" "打扰了，我们找一只会招手的猫。"
     $ leg, page_no = 8, 33
@@ -2713,6 +3266,7 @@ label good7:
     $ leg, page_no = 8, 36
     "高钳笑得最厉害。他刚咧开嘴，一块热毛巾就稳稳落进他手里。紧接着有人替他擦掉肩膀上的水，还有人蹲下来，小心翼翼地在他脚边铺了一条干浴巾。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 8, 37
     "高钳" "不是，诶，兄弟，真不用擦。我这个鞋自己排水。"
     $ leg, page_no = 8, 38
@@ -2722,6 +3276,7 @@ label good7:
     $ leg, page_no = 8, 40
     "我鬼使神差地坐了半秒钟。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 8, 41
     "王禾" "你们这儿，是不是也有人专门来听人讲话？"
     $ leg, page_no = 8, 42
@@ -2731,9 +3286,11 @@ label good7:
     $ leg, page_no = 8, 44
     "「剩下一个走错门了。你朋友在看门上的楼层图。」"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 8, 45
     "古天于" "看定位。地下二层。咱们在二楼。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 8, 46
     "高钳" "就差一根负号，气氛差这么多。"
     $ leg, page_no = 8, 47
@@ -2741,6 +3298,7 @@ label good7:
     $ leg, page_no = 8, 48
     "「下回听到电梯响，别急着下。我们跟楼下用的同一个名字，招牌也是同一个人画的。」"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 8, 49
     "袁富贵" "方便问一下，怎么能这么巧？"
     $ leg, page_no = 8, 50
@@ -2756,6 +3314,7 @@ label good7:
     $ leg, page_no = 8, 54
     "我撑开伞，手机响了一下。是早苗的语音。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 8, 55
     "高市早苗" "喂，王禾。刚刚从电视上听说东京下雨了。我本来想很自然地问你带没带伞，想起来我自己就在东京，也没带。"
     $ leg, page_no = 8, 56
@@ -2799,23 +3358,32 @@ label bad8:
     $ save_name = progress_name(leg)
     "我回了句「马上到」，关掉了手机提示。"
     $ leg, page_no = 20, 2
-    "那晚，我和一位成年陌生人发生了关系。后来我记得最清楚的，却是旅馆洗手台上摆着的那套牙刷。白色，塑料纸，拆了半天没拆开。"
+    "我原先只打算跟她进店喝一杯。第一杯还没喝完，绫华就发来一张照片，面馆墙上的钟，八点二十。"
     $ leg, page_no = 20, 3
-    "我把手机重新打开时，屏幕上全是未接来电。最后一通来自东京的一个陌生号码。我没敢回。"
+    "我把「今天不去了」打好，觉得扫兴，删了。九点，我又打了一回。这一次是怕她问我，既然八点就知道来不了，为什么要让她等？"
     $ leg, page_no = 20, 4
-    "第二天，古天于告诉我，大家报了警。那通电话来自帮忙找我的人。"
+    "到了十点，我连看一眼时间都觉得心虚。有人问我还想不想换个地方，我竟然松了口气。至少这个问题只用答一个字。"
     $ leg, page_no = 20, 5
+    "那晚，我和一位成年陌生人发生了关系。后来我记得最清楚的，却是旅馆洗手台上摆着的那套牙刷。白色，塑料纸，拆了半天没拆开。"
+    $ leg, page_no = 20, 6
+    "我把手机重新打开时，屏幕上全是未接来电。最后一通来自东京的一个陌生号码。我没敢回。"
+    $ leg, page_no = 20, 7
+    "第二天，古天于告诉我，大家报了警。那通电话来自帮忙找我的人。"
+    $ leg, page_no = 20, 8
     "我们没赶上展会。需要我在场的设备核验已经结束，小满连箱子都没能出。绫华把她替我垫付的那碗面钱从共同开支里划了出去。"
     show expression portrait(5) as person at center
-    $ leg, page_no = 20, 6
-    "绫华" "那天你说马上到，我就站在路口。你过了多久，想起来跟我说一声你不来了？"
-    $ leg, page_no = 20, 7
-    "我张了张嘴。她等了一会儿，把手里的伞收好，去赶自己的电车。"
-    $ leg, page_no = 20, 8
-    "几周后，我确诊了梅毒，开始接受治疗。坐在医院长椅上，我终于给那位陌生人发了消息，把这件事告诉了对方。"
+    $ persistent.met.add(5)
     $ leg, page_no = 20, 9
-    "聊天列表里，东京的那几个人已经很久没说话。我把没能发出去的那些借口删得干干净净，给绫华写了一封道歉信。"
+    "绫华" "那天你说马上到，我就站在路口。你过了多久，想起来跟我说一声你不来了？"
     $ leg, page_no = 20, 10
+    "我张了张嘴。她等了一会儿，把手里的伞收好，去赶自己的电车。"
+    $ leg, page_no = 20, 11
+    "回国以后，我每天都在群里看他们补交材料。小满的箱子搁在我床底下，谁也没来拿。睡前我把面馆那张照片点开，才发现桌对面那碗面上，还扣了个保温的盘子。"
+    $ leg, page_no = 20, 12
+    "几周后，我确诊了梅毒，开始接受治疗。坐在医院长椅上，我终于给那位陌生人发了消息，把这件事告诉了对方。"
+    $ leg, page_no = 20, 13
+    "聊天列表里，东京的那几个人已经很久没说话。我把没能发出去的那些借口删得干干净净，给绫华写了一封道歉信。"
+    $ leg, page_no = 20, 14
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "最末尾那句「你能原谅我吗」，我想了想，也删掉了。她已经等过我整整一个晚上了。"
 label finish8:
@@ -2828,6 +3396,7 @@ label finish8:
 label good8:
     $ gate = 9
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 9, 1
     $ save_name = progress_name(leg)
     "王禾" "不用了，谢谢。我有个特别想见的人。"
@@ -2838,12 +3407,15 @@ label good8:
     $ leg, page_no = 9, 4
     "王禾" "微辣，加一个蛋。还有，我想请你看一眼，这个箭头是让人往下走吗？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 5
     "绫华" "是。你这张图还能看出另一个信息。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 9, 6
     "王禾" "什么？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 7
     "绫华" "你往左看。"
     $ leg, page_no = 9, 8
@@ -2859,9 +3431,11 @@ label good8:
     $ leg, page_no = 9, 13
     "绫华" "这样就好。我刚才看见你又准备蹲下去，替我揉腿。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 9, 14
     "王禾" "我没……"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 15
     "绫华" "没有就好。台阶上这么多人看着，我怕明天有人找我，问昨晚是不是在这儿被求婚了。"
     $ place = "歌舞伎町  /  地下二层 / 排练场"
@@ -2869,26 +3443,33 @@ label good8:
     $ leg, page_no = 9, 16
     "地下二层是间能分租的小剧场。今天助演的乐队还在收拾乐谱，隔壁儿童剧团要排下周的戏，走廊上摆着一排纸壳做的树。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 17
     "绫华" "你们怎么一身香水味？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 9, 18
     "古天于" "问就是楼层运算出了点问题。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 19
     "绫华" "我给你们发了五张照片，还有电梯按钮的特写。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 9, 20
     "袁富贵" "这边信号不好，我就收到了一张猫。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 9, 21
     "高钳" "你收没收到那个花店地址？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 9, 22
     "袁富贵" "收到了。你吃你的面。"
     $ leg, page_no = 9, 23
     "他背过身去，偷偷用袖子擦干一张名片。绫华从袋子里捞出多要的半个蛋，把它放进我的碗里。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 24
     "绫华" "店主把招财猫寄来了。今天这边有他的朋友演出，我托人带过来的。你看，是这只吗？"
     $ leg, page_no = 9, 25
@@ -2896,9 +3477,11 @@ label good8:
     $ leg, page_no = 9, 26
     "我三年前在猫肚子里留过个记号。拆开盖子，靠近螺丝孔的地方，果然有个用笔尖刻的小小的「禾」字。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 9, 27
     "王禾" "奇怪。这个点我当时刻歪了，怎么上面又多了一小撇？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 28
     "绫华" "我看看。……这哪里是撇。有人在你的禾苗上加了片叶子。"
     $ leg, page_no = 9, 29
@@ -2907,11 +3490,13 @@ label good8:
     $ leg, page_no = 9, 30
     "我把照片拍给她。等了一会儿，一条只有两秒的语音传过来。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 9, 31
     "高市早苗" "哎呀。被发现了。"
     $ leg, page_no = 9, 32
     "我贴着耳朵放了三遍。第三次，耳朵旁边多出一道不太友善的声音。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 9, 33
     "古天于" "王禾，你抱着人家那只猫笑了十分钟了。自己生的那个呢？"
     $ leg, page_no = 9, 34
@@ -2921,9 +3506,11 @@ label good8:
     $ leg, page_no = 9, 35
     "走廊尽头传来一声尖叫。几个工作人员从门后探出头，一个穿灰色开衫的男人匆匆走来，比画着一个半尺高的东西。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 9, 36
     "绫华" "隔壁儿童剧团报警了。谁在他们更衣室门口放了个带摄像头的机器人？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 9, 37
     "袁富贵" "小满？！它跟着红蝴蝶结走了。你看，那张海报上的小演员也戴一个！"
     $ leg, page_no = 9, 38
@@ -2955,8 +3542,14 @@ label bad9:
     $ leg, page_no = 21, 4
     "警方对我的入境手续毫无疑问，却怀疑我借机器偷拍未成年人。调查后来澄清了关于摄像头的误会。那位工作人员受的伤，却没法跟着一起消失。"
     $ leg, page_no = 21, 5
-    "我最终因伤人入狱。寄给受伤者的道歉信收到一封回信，是家里人代笔的，说他还要养很久，剧团暂时找了别人接手。"
+    "在等候审理的几个月里，我写了七份事情经过。头六份都从小满丢了写起，每一份我都觉得自己委屈。"
     $ leg, page_no = 21, 6
+    "第七回，我从工作人员那边看了一遍录像。一个人背对着衣架，双手摊开，在请我稍等。他身后两步远，就是我想找的负责人。"
+    $ leg, page_no = 21, 7
+    "我把写满六页的申辩折起来，第一次问律师，那个人现在能自己走路了吗？"
+    $ leg, page_no = 21, 8
+    "我最终因伤人入狱。寄给受伤者的道歉信收到一封回信，是家里人代笔的，说他还要养很久，剧团暂时找了别人接手。"
+    $ leg, page_no = 21, 9
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "我在纸上写了一遍又一遍他的名字。那天在走廊里，他也向我说过。那时我只顾着告诉他，我的机器叫什么。"
 label finish9:
@@ -2972,28 +3565,35 @@ label good9:
     $ save_name = progress_name(leg)
     "我停了下来，关掉小满的电源，把控制器放到地上，往后退了一步。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 10, 2
     "王禾" "绫华，请你帮我说，我是这台机器的负责人。我等他们方便的时候再过去。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 10, 3
     "绫华" "好。你别走远，待会儿每句话都得你自己说。"
     $ leg, page_no = 10, 4
     "隔壁的孩子们先从另一头离开了。剧团负责人拿来两把椅子，我们面对着面，把从设备开机开始的记录查了一遍。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 10, 5
     "古天于" "查清了。镜头盖一直没摘。它追的是海报底下那个充电插座。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 10, 6
     "克劳德" "我说过多少次了，给它吃饱再带出来。你饿的时候也到处找那家有红蝴蝶结的面包店。"
     $ leg, page_no = 10, 7
     "我试着把刚才发生的事重演了一遍。高钳端起拉面，把背包挪到身后，手肘恰好碰在了开关上。小满一醒来就发现自己只剩下很少的电。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 10, 8
     "袁富贵" "它怎么知道哪儿有插座？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 10, 9
     "古天于" "我写的。只要我们去过的地方，它会记住上一次充电的位置。下午绫华拿备用底座在那儿试过一次。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 10, 10
     "绫华" "我试的时候这儿还没搭更衣室。对不起。我们没想到今天会给你们添这么大的麻烦。"
     $ leg, page_no = 10, 11
@@ -3001,6 +3601,7 @@ label good9:
     $ leg, page_no = 10, 12
     "我原本想答，当然能。话到嘴边，看了看还盖着的镜头，又把它咽了回去。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 10, 13
     "王禾" "今天做不到。明天我们会把它放在展台上，自己守着。等能做到的时候，我发段视频给您，好吗？"
     $ leg, page_no = 10, 14
@@ -3008,12 +3609,15 @@ label good9:
     $ leg, page_no = 10, 15
     "收拾东西的时候，我发现右手发抖，连一块小小的搭扣都扣不上。绫华没替我扣，只在我边上蹲了下来。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 10, 16
     "绫华" "刚才有个人说你那机器长得像一只锅。我没翻译。现在想起来，得跟你说一声。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 10, 17
     "王禾" "你也这么觉得？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 10, 18
     "绫华" "嗯。锅挺好的。能把水烧开，能给人做饭，冬天手冷了，还可以这样。"
     $ leg, page_no = 10, 19
@@ -3029,15 +3633,19 @@ label good9:
     $ leg, page_no = 10, 23
     "小满沿着我们用纸胶带围出来的小路走到另一头，举起手里的纸。那位女士看完，一拍脑门，把手里的东西还给了他。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 10, 24
     "袁富贵" "她还的什么？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 10, 25
     "古天于" "假发。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 10, 26
     "高钳" "啊？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 10, 27
     "古天于" "他们是隔壁做理发机器人的。刚才借他半边头发做演示。"
     $ leg, page_no = 10, 28
@@ -3047,118 +3655,251 @@ label good9:
     $ leg, page_no = 10, 30
     "我撅着屁股捡纸卷，听见桌布另一头有人轻声问，王先生，你有没有别针？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 10, 31
     "王禾" "有。你等一下。"
     $ leg, page_no = 10, 32
-    "我从桌子底下钻出来。一个穿碎花长裙的男人躲在布景后面。看见我们，他把手里的小包挡在了脸上。包很小，他只挡住了鼻子。"
-    show expression portrait(7) as person at center
+    "我从桌子底下钻出来。一个穿淡紫色蕾丝长裙的男人躲在布景后面。看见我们，他把手里的小包挡在了脸上。包很小，他只挡住了鼻子。"
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
     $ leg, page_no = 10, 33
     "赖清德" "拜托，别拍。我从金门带来参展的裙子，模特没到，我自己试了试……其实我也蛮喜欢的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 10, 34
     "王禾" "这里有帘子。我替您看门。"
-    show expression portrait(7) as person at center
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
     $ leg, page_no = 10, 35
     "赖清德" "谢谢。我叫赖清德。你是王先生吧？早苗说你会来。我原想等你来了，再决定要不要答应她义父。"
     $ leg, page_no = 10, 36
-    "我的手还抓着纸卷的另一头。他在帘子里转了个身，整个人连着我一起被纸缠了两圈。"
+    "这就是特朗普给早苗挑的相亲对象，金门来的布商。我在路上偷偷演练过跟他握手，怕手劲小了，显得我怯场。"
     $ leg, page_no = 10, 37
-    "赖清德" "啊，别动别动，你再一走，我就要被你包装好了。"
+    "现在他捏着裙角，我捏着别针。我们俩谁也腾不出手。"
     $ leg, page_no = 10, 38
-    "我们俩花了三分钟把彼此拆开。他把针别在裙摆上，一边换衣服，一边向我打听我家里是做什么的。"
-    show expression portrait(0) as person at center
+    "我的手还抓着纸卷的另一头。他在帘子里转了个身，整个人连着我一起被纸缠了两圈。"
     $ leg, page_no = 10, 39
-    "王禾" "我爸修东西，我妈上班。您是专门做衣服的吗？"
-    show expression portrait(7) as person at center
+    "赖清德" "啊，别动别动，你再一走，我就要被你包装好了。"
     $ leg, page_no = 10, 40
-    "赖清德" "以前做过伞。老家那边风大，好伞贵，买回去又舍不得用。后来改做花布，客人拿去做窗帘、做裙子，剩一小块还可以做包。我看了欢喜。"
+    "桌布底下伸进来一只手，摸索两下，把纸卷捡走了。"
+    show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 10, 41
-    "帘子里伸出一只手，把刚才遮鼻子的那只小包递出来给我看。内衬是蓝格子的，针脚很密，缝了一枚略显笨重的黑扣子。"
+    "古天于" "王禾，找着了！你那边松一下，我往回收。"
+    show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 10, 42
+    "王禾" "别收！这头有人！"
+    show expression portrait(1) as person at center
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 43
+    "古天于" "你上次说这话的时候，那头是我一只袜子。"
+    $ leg, page_no = 10, 44
+    "古天于掀开桌布，和赖先生对上了眼。"
+    $ leg, page_no = 10, 45
+    "他很有礼貌地放下了桌布。"
+    $ leg, page_no = 10, 46
+    "古天于" "王禾。"
+    show expression portrait(0) as person at center
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 47
+    "王禾" "在。"
+    show expression portrait(1) as person at center
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 48
+    "古天于" "我好像进人家试衣间了。"
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 49
+    "赖清德" "这是你们的展台。该出去的是我。麻烦你先把脚抬一下。"
+    $ leg, page_no = 10, 50
+    "古天于抬起左脚。"
+    $ leg, page_no = 10, 51
+    "赖清德" "另外一只。"
+    $ leg, page_no = 10, 52
+    "他抬起右脚，把左脚放回了裙摆上。"
+    $ leg, page_no = 10, 53
+    "赖先生闭了闭眼。古天于蹲下去，抱着膝盖，在原地很努力地跳了一下。我趁机把裙摆抽了出来。"
+    $ leg, page_no = 10, 54
+    "隔壁传来一阵掌声。理发机器人刚给一颗猕猴桃剃出了中分。"
+    $ leg, page_no = 10, 55
+    "赖清德" "刚才那一下……外头看得见吗？"
+    show expression portrait(1) as person at center
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 56
+    "古天于" "看不见。我拿海报挡着呢。"
+    $ leg, page_no = 10, 57
+    "海报上印着四个大字。欢迎体验。"
+    $ leg, page_no = 10, 58
+    "我把海报翻了个面。赖先生总算松开小包，低头去找别针。找了一会儿，他下意识地在腰两侧摸了两把，摸了个空。"
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 59
+    "赖清德" "唉。我做了二十年生意，天天跟客人讲，口袋破坏线条。"
+    $ leg, page_no = 10, 60
+    "赖清德" "今天从更衣室走到这儿，手机掉了三回。第四回弯腰去捡，别针也掉了。"
+    show expression portrait(1) as person at center
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 61
+    "古天于" "您要多大个口袋？"
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 62
+    "赖清德" "放得下手机就好。"
+    $ leg, page_no = 10, 63
+    "他瞥了一眼地上的小包。"
+    $ leg, page_no = 10, 64
+    "赖清德" "最好还放得下这个。"
+    $ leg, page_no = 10, 65
+    "古天于撕了张废图纸，按着小包描了个轮廓。赖先生接过笔，往旁边又让了两指。"
+    $ leg, page_no = 10, 66
+    "赖清德" "要留缝份。还有，手伸进去，得有余地握住东西再拿出来。"
+    $ leg, page_no = 10, 67
+    "我看着他比画。刚才拿包遮脸的那只手，这会儿把纸往自己裙子上一按，转过来，问我们这个位置好不好看。"
+    show expression portrait(0) as person at center
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 68
+    "王禾" "好看。"
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 69
+    "赖清德" "我问的是口袋。"
+    show expression portrait(0) as person at center
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 70
+    "王禾" "我说的是裙子。"
+    $ leg, page_no = 10, 71
+    "他把图纸折了两折，想揣起来，又在腰上摸了个空。"
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 72
+    "赖清德" "……小古，借你口袋用一下。"
+    show expression portrait(1) as person at center
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 73
+    "古天于" "行。您走的时候记得找我要。上回王禾借过一次，我替他洗了两张电影票。"
+    $ leg, page_no = 10, 74
+    "古天于放下帘子，回去守展台。我们俩花了三分钟把彼此拆开。他把针别在裙摆上，一边换衣服，一边向我打听我家里是做什么的。"
+    show expression portrait(0) as person at center
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 75
+    "王禾" "我爸修东西，我妈上班。您是专门做衣服的吗？"
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 76
+    "赖清德" "以前做过伞。老家那边风大，好伞贵，买回去又舍不得用。后来改做花布，客人拿去做窗帘、做裙子，剩一小块还可以做包。我看了欢喜。"
+    $ leg, page_no = 10, 77
+    "帘子里伸出一只手，把刚才遮鼻子的那只小包递出来给我看。内衬是蓝格子的，针脚很密，缝了一枚略显笨重的黑扣子。"
+    $ leg, page_no = 10, 78
     "赖清德" "她钉的。她说钉扣子跟打鼓差不多，节奏稳，闭着眼都行。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 10, 43
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 79
     "王禾" "……然后呢？"
-    show expression portrait(7) as person at center
-    $ leg, page_no = 10, 44
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 80
     "赖清德" "连我袖子也钉进去了。"
-    $ leg, page_no = 10, 45
+    $ leg, page_no = 10, 81
     "他从帘子里走出来。灰西装，粉领带，头发梳得一根不乱。刚才那个一阵风就要给吹走的人，端端正正地在我面前坐下。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 10, 46
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 82
     "王禾" "您喜欢她吗？"
     show expression portrait(7) as person at center
-    $ leg, page_no = 10, 47
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 83
     "赖清德" "她发现我穿裙子的第一件事，是帮我把背后的拉链拉好。你说呢？"
-    $ leg, page_no = 10, 48
+    $ leg, page_no = 10, 84
     "我坐到对面。隔壁展台的理发机器人正向大家介绍今年流行的鬓角，掌声一阵比一阵响。"
-    $ leg, page_no = 10, 49
+    $ leg, page_no = 10, 85
     "赖清德" "她义父说，见面的时候不要谈生意，要让女士了解我的内在。我想来想去，给她带了两本日记。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 10, 50
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 86
     "王禾" "她看了？"
     show expression portrait(7) as person at center
-    $ leg, page_no = 10, 51
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 87
     "赖清德" "看了两页。她说赖先生，你这个是日记账。"
-    $ leg, page_no = 10, 52
+    $ leg, page_no = 10, 88
     "我忍不住笑了。他也笑，把桌上的砂糖包翻了个面，写了几个小字。"
-    $ leg, page_no = 10, 53
+    $ leg, page_no = 10, 89
     "赖清德" "我想给她看的是这天。她从东京来，下雨，我们替一位走不动路的老太太叫了辆车。她把伞送上车，自己跟我挤一把。"
-    $ leg, page_no = 10, 54
+    $ leg, page_no = 10, 90
     "赖清德" "那天我记了四笔支出，最后一笔，干洗西装。我每次翻到这儿，连她头发上是什么味道都记得。"
-    $ leg, page_no = 10, 55
+    $ leg, page_no = 10, 91
     "我想起三年前那张找零单。我看过上面每一道褶子，把右上角那个模糊的章描在笔记本上，描了好几回。"
-    $ leg, page_no = 10, 56
+    $ leg, page_no = 10, 92
     "我之前从没想过，世上还会有别人，坐在跟我不一样的房间里，对着一张差不多的纸发呆。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 10, 57
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 93
     "王禾" "要是我没来，您会跟她求婚吗？"
     show expression portrait(7) as person at center
-    $ leg, page_no = 10, 58
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 94
     "赖清德" "看我有没有胆子。她还没说愿意见我第二回，义父已经在帮忙挑婚宴上的龙虾了。我做生意这么多年，头一回见人把订金交得比我还快。"
-    $ leg, page_no = 10, 59
+    $ leg, page_no = 10, 95
     "他递给我一张票。背面写着「星期六，绿篷，四点」。今天就是星期六。"
-    $ leg, page_no = 10, 60
+    $ leg, page_no = 10, 96
     "赖清德" "店里周年纪念，有票才能进去。她托我转给你，说我就在展馆，比较方便。王先生，她真是太看得起我了。"
-    $ leg, page_no = 10, 61
+    $ leg, page_no = 10, 97
     "我伸手去接。他的手捏着票角，一时没有放开。"
-    $ leg, page_no = 10, 62
+    $ leg, page_no = 10, 98
     "赖清德" "我本来可以请底下人送来。想来想去，还是想看看你。现在看过了……嗯，你裤子上有一条胶带。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 10, 63
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 99
     "王禾" "我现在能拿了吗？"
     show expression portrait(7) as person at center
-    $ leg, page_no = 10, 64
+    $ persistent.met.add(7)
+    $ leg, page_no = 10, 100
     "赖清德" "能，能。给你。下次见面，要是我还穿着那条裙子，不要替我挡，我自己会找地方躲。"
-    $ leg, page_no = 10, 65
+    $ leg, page_no = 10, 101
     "他提起那只花布包，在过道上走出去几步，回头又加了一句。"
-    $ leg, page_no = 10, 66
+    $ leg, page_no = 10, 102
     "赖清德" "要是我没躲，你就夸一句好看。那块布我挑了蛮久的。"
     $ place = "隅田川边  /  下午三点二十"
     scene expression backdrop(10) as bg with dissolve
     show expression portrait(5) as person at center
-    $ leg, page_no = 10, 67
+    $ persistent.met.add(5)
+    $ leg, page_no = 10, 103
     "绫华" "还有四十分钟。电车十二分钟一班。"
-    $ leg, page_no = 10, 68
+    $ leg, page_no = 10, 104
     "我一抬头，才发现四个人齐齐整整站在我旁边，每人胸口多了一朵红纸花。第五朵拿在古天于手里。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 10, 69
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 105
     "古天于" "入围了。老师报的团队项目，加试留两个人就行。我跟老高留下，你该干吗干吗。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 10, 70
+    $ persistent.met.add(0)
+    $ leg, page_no = 10, 106
     "王禾" "如果评委问起来，为什么做小满，你们怎么说？"
     show expression portrait(2) as person at center
-    $ leg, page_no = 10, 71
+    $ persistent.met.add(2)
+    $ leg, page_no = 10, 107
     "高钳" "我说我们有个朋友，以前说话老让人打断。后来他造了台机器，专门追着我们，让我们把他的话听完。"
     show expression portrait(3) as person at center
-    $ leg, page_no = 10, 72
+    $ persistent.met.add(3)
+    $ leg, page_no = 10, 108
     "袁富贵" "我补充一句，打断他的人以前就在这个团队里。欢迎评委老师来问，回答不收费。"
     show expression portrait(1) as person at center
-    $ leg, page_no = 10, 73
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 109
     "古天于" "可以吗？还有什么话要带到？"
-    $ leg, page_no = 10, 74
+    $ leg, page_no = 10, 110
     "我转过脸去，看桌上那张加试通知。要是我亲自站在那儿，也许真能捧回一座金奖。到那时候，去见她，我多少也有件像样的事能讲。"
-    $ leg, page_no = 10, 75
+    $ leg, page_no = 10, 111
     play sound "fx/buzz.wav"
     "手机震了一下。早苗发来一张绿篷的照片。门边有个小黑板，用粉笔画着一把伞，伞下面歪歪斜斜写着我的名字。"
 label fork10:
@@ -3180,22 +3921,37 @@ label bad10:
     $ leg, page_no = 22, 2
     "那一年我们拿了银奖。我跟她说，再等一等，明年我肯定可以。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 22, 3
     "高市早苗" "王禾，我在车站买了两个可丽饼。你要是现在过来，还能赶上热的。"
     $ leg, page_no = 22, 4
     "我说对不起，大家决定去庆功了。那条语音成了我们之间最后一条带笑的消息。"
     $ leg, page_no = 22, 5
-    "第二年，我终于拿到了金奖。去领奖的路上，赖先生托人给我送来一只信封。"
+    "其实庆功宴九点才开席。我在车站对面的便利店站了四十分钟。隔着一条街，看见她把两只纸袋换到同一只手上，腾出手给我打电话。"
     $ leg, page_no = 22, 6
-    "他和早苗结婚了。喜帖里附着两个人在绿篷下的婚照。她手上捧着一束黄花，他穿着浅灰色的礼服，胸袋里露出一角碎花布。"
+    "我没接。我怕她问我银奖有什么不好。因为我知道，她要是真这么问，我大概会当街哭出来。"
     $ leg, page_no = 22, 7
-    "我把奖杯带回学校。好多人来看，问我怎么做到的。每次讲到最后，我都会想起那两个在纸袋里慢慢变凉的可丽饼。"
+    "冬天她还约过我两回。第二回我又提到了比赛，她安静了一阵，说，王禾，我星期六想跟人散散步，这件事总得有人来才行。"
     $ leg, page_no = 22, 8
-    "后来我把照片扣在桌子上，却再也摆脱不了错过她的痛苦。"
+    "开春后，她没再问过我的赛程。倒是赖先生寄来一张明信片，说他俩沿河走了八站路，结果回去还得坐九站车。"
     $ leg, page_no = 22, 9
+    "第二年，我终于拿到了金奖。去领奖的路上，赖先生托人给我送来一只信封。"
+    $ leg, page_no = 22, 10
+    "他和早苗结婚了。喜帖里附着两个人在绿篷下的婚照。她手上捧着一束黄花，他穿着浅灰色的礼服，胸袋里露出一角碎花布。"
+    $ leg, page_no = 22, 11
+    "我把奖杯带回学校。好多人来看，问我怎么做到的。每次讲到最后，我都会想起那两个在纸袋里慢慢变凉的可丽饼。"
+    $ leg, page_no = 22, 12
+    "颁奖后第一个星期六，闹钟六点响了。我洗好脸，背上包，到了金智楼才记起来，比赛已经结束了。"
+    $ leg, page_no = 22, 13
+    "接下来的几个月，我还是每天第一个到。手上有活的时候，我能有一两个钟头不去想那通电话。等到学弟们也能独自调试，我就找不到事做了。"
+    $ leg, page_no = 22, 14
+    "我把婚照扣在桌上，过一阵又翻过来。古天于约我去吃夜宵，我说改天吧。说出口才听见，自己又在说改天。"
+    $ leg, page_no = 22, 15
+    "到了年底，我连窗帘都懒得拉开。以前总觉得只要再熬一个星期六就会好，如今一想到下周还是这么过，我就觉得生活一点意思也没有。"
+    $ leg, page_no = 22, 16
     scene expression backdrop(39) as bg with dissolve
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
-    "后来，我在学校的金智楼坠楼自尽。"
+    "那年最后一次组会，王禾把奖杯交给了金智楼的实验室。几天后，他在金智楼坠楼身亡。"
 label finish10:
     play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[10])
@@ -3218,11 +3974,13 @@ label good10:
     $ leg, page_no = 11, 4
     "早苗又发来一条语音。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 5
     "高市早苗" "你到了没？没到的话，就当没听见。你走快一点，我有点坐不住了。"
     $ leg, page_no = 11, 6
     "我笑着回了她一条。只有四个字。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 7
     "王禾" "你往外看。"
     $ place = "下北泽  /  星期六 / 差一分钟四点"
@@ -3237,6 +3995,7 @@ label good10:
     $ leg, page_no = 11, 11
     "主要是看不出哪边需要我帮忙。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 12
     "高市早苗" "王禾，左边！"
     $ leg, page_no = 11, 13
@@ -3245,9 +4004,11 @@ label good10:
     play sound "fx/coins.wav"
     "里面传来一声中气十足的「欢迎光临」，紧接着是一长串硬币在铁皮里滚动的声音。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 15
     "王禾" "吓死我了。原来是电动的。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 16
     "高市早苗" "那也不能掉以轻心。它刚给我手背上来了一下，力气比我家那只大的还大。"
     $ leg, page_no = 11, 17
@@ -3255,12 +4016,15 @@ label good10:
     $ leg, page_no = 11, 18
     "高市早苗" "你好呀。长这么高了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 19
     "王禾" "三年前我也是一米七。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 20
     "高市早苗" "那一定是我记错了。记忆里我看见你的时候，你只到我腰这儿。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 21
     "王禾" "您要不再想想，当时我是不是跪着修猫呢？"
     $ leg, page_no = 11, 22
@@ -3279,18 +4043,23 @@ label good10:
     $ leg, page_no = 11, 27
     "大大小小，红白黑金。最末一只瘦得有点儿脱相，走近才发现是只裹了毛巾的保温壶。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 28
     "高市早苗" "那是我的茶。别拆。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 29
     "王禾" "我还以为是约会。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 30
     "高市早苗" "是呀。我紧张，想找点事给手做。店主说你很会修，我顺便把附近商店街的都收来了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 31
     "王禾" "顺便收了几天？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 32
     "高市早苗" "从周二开始。现在我有点后悔，有一只在漏电池液。"
     $ leg, page_no = 11, 33
@@ -3300,9 +4069,11 @@ label good10:
     $ leg, page_no = 11, 35
     "「请瘦一点。」"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 36
     "王禾" "这我也不会啊。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 37
     "高市早苗" "隔壁和果子店的。老板娘订做了新柜子，量尺寸的时候忘了算尾巴。"
     $ leg, page_no = 11, 38
@@ -3316,15 +4087,19 @@ label good10:
     $ leg, page_no = 11, 42
     "章上画着一只鞠躬的猫，底下写着「义务劳动一小时」。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 43
     "王禾" "这票是这么用的？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 44
     "高市早苗" "啊。给你那张是黄色的？我给赖先生两张票，让他自己挑的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 45
     "王禾" "另一张呢？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 46
     "高市早苗" "绿色的，能来店里换一杯咖啡，坐着看黄票的人修猫。"
     $ leg, page_no = 11, 47
@@ -3342,12 +4117,15 @@ label good10:
     $ leg, page_no = 11, 53
     "高市早苗" "手怎么这么凉？一路过来很赶吧？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 54
     "王禾" "嗯。刚才电车上有个小孩，连着给我让了两次座。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 55
     "高市早苗" "两次？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 56
     "王禾" "第一次他妈妈说，哥哥年轻，让给旁边的老爷爷。我掏出手机照了一下脸，他妈妈看完也站起来了。"
     $ leg, page_no = 11, 57
@@ -3355,15 +4133,19 @@ label good10:
     $ leg, page_no = 11, 58
     "我吹着漂在水面上的两粒米，问起了那张找零单。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 59
     "高市早苗" "你走之后，老板问我，是不是跟那个小伙子约好了。我说对呀，周六。老板说，那你英语挺好的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 60
     "王禾" "为什么？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 61
     "高市早苗" "因为你出门的时候，冲他比了个六，说了声「拜拜」。他以为你用手势跟我约的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 62
     "王禾" "我那是在告诉他，后盖还有六颗螺丝没上紧。"
     $ leg, page_no = 11, 63
@@ -3373,22 +4155,27 @@ label good10:
     $ leg, page_no = 11, 65
     "王禾" "昨晚它在歌舞伎町，我掀开后盖的时候就纳闷，怎么全靠胶带固定呢。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 66
     "高市早苗" "那是我粘的。今早把它接回来，我换了条透明的。你瞧，手艺是不是进步了？"
     $ leg, page_no = 11, 67
     "高市早苗" "后来我每次来买唱片，都会买两杯茶。头几次真觉得你会来，后来习惯了。有一天店主突然跟我说，他血糖有点高。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 68
     "王禾" "两杯都给他了？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 69
     "高市早苗" "那天开始，我才知道他每次说「替你处理」，是怎么处理的。"
     $ leg, page_no = 11, 70
     "我拧螺丝的手慢下来。我从包里摸出妈妈专门给她装的那盒花生酥，放在她手边。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 71
     "王禾" "要是我早知道就好了。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 72
     "高市早苗" "我也这么想过。可三年前你说，想造一个可以跑到食堂帮你占位子的机器人。现在呢？造出来了吗？"
     $ leg, page_no = 11, 73
@@ -3396,15 +4183,19 @@ label good10:
     $ leg, page_no = 11, 74
     "它刚睡醒，对着桌上的一溜猫逐个点了下头，挑中那只保温壶，毕恭毕敬地送上一张测试纸。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 75
     "王禾" "它有一点近视。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 76
     "高市早苗" "这是你自己做的？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 77
     "王禾" "底盘和机械臂是我的。古天于写了一半程序，克劳德帮忙改了另一半。绫华给它做的这个套，洗过一次以后缩了水，露着肚脐。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 78
     "高市早苗" "你说到他们的时候，说话就快多了。"
     $ leg, page_no = 11, 79
@@ -3412,6 +4203,7 @@ label good10:
     $ leg, page_no = 11, 80
     "高市早苗" "接着讲呀。我想知道，为什么它的鞋底有一粒芝麻？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 81
     "王禾" "那个……属于去食堂实习期间落下的工伤。"
     $ place = "试听间  /  唱针落下之前"
@@ -3423,12 +4215,15 @@ label good10:
     $ leg, page_no = 11, 84
     "她从封套里倒出两张纸。一张是歌词，另一张，是公寓的平面图。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 85
     "高市早苗" "你看，朝南这间有个很宽的阳台。这里到车站，步行九分钟。按我的步子是十一分钟，房产中介可能都练过竞走。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 86
     "王禾" "您要搬家？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 87
     "高市早苗" "我想请你留在东京。工作室在附近，愿意等你念完大学。房子我去看过两次，桌子够宽，能放得下你刚才铺开的那些图。"
     $ leg, page_no = 11, 88
@@ -3436,6 +4231,7 @@ label good10:
     $ leg, page_no = 11, 89
     "高市早苗" "这儿可以放小满的充电座。你说过学校里有人欺负你。往后你不用再回那样的地方了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 90
     "王禾" "那我同意了吗？"
     $ leg, page_no = 11, 91
@@ -3454,9 +4250,11 @@ label good10:
     $ leg, page_no = 11, 97
     "王禾" "对不起。我这一路都想听你说喜欢我。真坐在这儿，又觉得自己像个寄过来的包裹，连签收地址都写好了。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 98
     "高市早苗" "我以为……你会高兴。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 99
     "王禾" "我是很高兴。有个人愿意记得我的桌子要多宽。我家里都说我那一桌东西，拿个编织袋就能全收起来。"
     $ leg, page_no = 11, 100
@@ -3468,14 +4266,17 @@ label good10:
     $ leg, page_no = 11, 103
     "她拉开椅子坐下，给自己倒了半杯茶。过了好一会儿，她才把那张图纸折回去。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 104
     "高市早苗" "今天早上，我还跟义父吵了一架。他说赖先生脾气好，衣服会自己熨，连我度蜜月要去的球场他都订好了。"
     $ leg, page_no = 11, 105
     "高市早苗" "我说，麻烦你把自己的键盘抬起来看看，底下是不是还压着我的出生证明。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 106
     "王禾" "然后呢？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 107
     "高市早苗" "刚刚这番话听着耳熟，我就想起来了。我跟他，确实有一点父女相。"
     $ leg, page_no = 11, 108
@@ -3483,9 +4284,11 @@ label good10:
     $ leg, page_no = 11, 109
     "高市早苗" "王禾，能让我再来一次吗？我这个人，上次正经约会的时候，手机还要用两只手拿。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 110
     "王禾" "现在也要。尤其加了防摔壳以后。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 111
     "高市早苗" "我喜欢你。三年前觉得你有趣，想跟你交个朋友。这几天听你给我发的那几段语音，才开始认真考虑，往后有没有机会天天听。"
     $ leg, page_no = 11, 112
@@ -3493,9 +4296,11 @@ label good10:
     $ leg, page_no = 11, 113
     "我迅速回忆了一下第四段。那段足足两分钟，发出去以后才知道，手机在口袋里误碰了录音。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 114
     "王禾" "是不是一片沙沙响？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 11, 115
     "高市早苗" "前面是。后来有位老人问你，往哪边走能到车站。你说我也去，跟我走吧。"
     $ leg, page_no = 11, 116
@@ -3512,18 +4317,23 @@ label good10:
     $ leg, page_no = 11, 120
     "天还没黑，路边的灯已经亮了。早苗留在里面给猫装胡子，我出来接电话。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 11, 121
     "绫华" "赶上了吧？我可先声明，你要是跑丢了，咱们展位上只能摆一块立牌了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 122
     "王禾" "赶上了。立牌上写什么？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 11, 123
     "绫华" "「作品名，王禾。主要功能，外出。预计续航，身上剩下的四百二十日元。」"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 124
     "王禾" "你怎么连我有多少钱都知道？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 11, 125
     "绫华" "刚才你过闸机，照片发群里了。还有，你跑起来很帅，以后可以多跑两步。"
     $ leg, page_no = 11, 126
@@ -3533,30 +4343,38 @@ label good10:
     $ leg, page_no = 11, 128
     "我认得这种留法。每次去上早八，她都会把集合时间往前说十分钟，刚好够我在路上买一只烫手的包子。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 11, 129
     play sound "fx/notify.wav"
     "克劳德" "再过十分钟，你就要收到一条提醒。内容涉及个人隐私，需要现在念吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 130
     "王禾" "我什么时候设的？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 11, 131
     "克劳德" "上船前。你当时说，如果我见到早苗以后又只顾着看人家脸色，就提醒我一下。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 11, 132
     "王禾" "提醒什么？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 11, 133
     "克劳德" "「王禾，轮到你许愿了。」"
     $ leg, page_no = 11, 134
     "我看见古天于刚在群里发了张照片。两朵红纸花正中间夹着一张银奖证书。下面紧跟着高钳的补充说明。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 11, 135
     "高钳" "老王，你放心。评委让我们现场展示一下你们这个小组平时怎么交流。我打断了古天于六次，他说这就是我们最常见的问题。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 11, 136
     "古天于" "你还挺自豪。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 11, 137
     "高钳" "我后来一次也没打断你啊。评委问为什么，我说我在等你把话讲完。我说完，他们就开始鼓掌了。"
     $ leg, page_no = 11, 138
@@ -3564,6 +4382,7 @@ label good10:
     $ leg, page_no = 11, 139
     "她用的是我的原声。最后还有一小声笑，听着怪傻的。我不记得自己当时笑了。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 11, 140
     "克劳德" "你让我删掉末尾那一秒。我舍不得。刚才已经发还给你，要不要留，你自己定。"
     $ leg, page_no = 11, 141
@@ -3598,18 +4417,23 @@ label route0:
     $ leg, page_no = 23, 2
     "她接过来的时候，手里还捏着一根白胡子。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 3
     "高市早苗" "这是要跟我算维修费？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 4
     "王禾" "下星期六我得回学校做项目答辩。星期天这一栏我留空了，你想干什么？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 5
     "高市早苗" "我想睡到十一点。你有意见吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 6
     "王禾" "有。我想睡到十二点。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 7
     "高市早苗" "这么快就有分歧了。那我们十一点半再开始吵吧。"
     $ leg, page_no = 23, 8
@@ -3617,20 +4441,25 @@ label route0:
     $ leg, page_no = 23, 9
     "高市早苗" "再往后呢？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 10
     "王禾" "再往后，咱俩隔着海呢。要不，一起开着视频吃饭？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 11
     "高市早苗" "可以。但我吃饭的时候很少讲话，你会不会很无聊？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 12
     "王禾" "您刚才拆一只猫，讲了二十分钟有关十字螺丝刀应该统一叫法的事情。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 13
     "高市早苗" "这件事影响到全世界家庭工具箱的管理，当然要讲。还有，我刚才对你表白了。你打算什么时候把那个「您」字底下的心拿走？"
     $ leg, page_no = 23, 14
     "我把那支缺了帽的笔还到她手里，拿起新笔，在左边那一栏端端正正地画了一颗心，又画了根箭头，指向她那一栏。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 15
     "王禾" "拿走了。放这儿行吗？"
     $ leg, page_no = 23, 16
@@ -3650,12 +4479,15 @@ label route0:
     $ leg, page_no = 23, 22
     "绫华听我说完，拿吸管在杯子里慢慢搅了一圈。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 23, 23
     "绫华" "在一起了？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 24
     "王禾" "嗯。我想让你第一个知道。你要是没帮我找到那家店……"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 23, 25
     "绫华" "王禾，先别谢我。我今天听了能有六十遍谢谢了。刚才有个大叔展位塌了，我帮他扶着，他一边拧螺丝一边谢，拧一圈谢一次。"
     $ leg, page_no = 23, 26
@@ -3663,15 +4495,19 @@ label route0:
     $ leg, page_no = 23, 27
     "绫华" "本来想等你坐下，先跟你讲个很帅气的笑话，再很帅气地祝你们幸福。结果你一开口，我那个笑话就忘了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 28
     "王禾" "你要不要骂我两句？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 23, 29
     "绫华" "要。你这个人，借我的伞，放在你们寝室门后已经两个月了。每回下雨你都问我要不要一起打。我是伞的主人啊！"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 30
     "王禾" "……那把浅蓝的？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 23, 31
     "绫华" "那把是我的。我没那么喜欢淋雨。我只是喜欢跟你挤在一把伞下面。"
     $ leg, page_no = 23, 32
@@ -3681,9 +4517,11 @@ label route0:
     $ leg, page_no = 23, 34
     "绫华" "你这次就记得把伞洗干净还给我。还有，回学校这阵子，别老给我带早饭。我怕我会想，都怪那天我让你上了电车。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 35
     "王禾" "好。那我把伞送到你们楼下，发消息给你。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 23, 36
     "绫华" "嗯。还有三分钟，咱俩谁都不许说话。我想用这点时间，好好难过一下。"
     $ leg, page_no = 23, 37
@@ -3708,12 +4546,15 @@ label route0:
     $ leg, page_no = 23, 45
     "还有两张脸，一左一右，从绿布缝里挤出来。施默，和他没揭干净的最后半张海报。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 46
     "高市早苗" "下午好。后面那位女士能先放下来吗？那是我去年拔智齿第二天拍的，我自己都没保存。"
-    hide person
+    show expression portrait(8) as person at center
+    $ persistent.met.add(8)
     $ leg, page_no = 23, 47
     "施默" "姐，您连这个都记得？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 48
     "高市早苗" "左边肿了半个鸡蛋。你试试把那张脸印在半米宽的纸上，贴在自己家厕所门口，看看忘不忘得掉。"
     $ leg, page_no = 23, 49
@@ -3725,6 +4566,7 @@ label route0:
     $ leg, page_no = 23, 52
     "高市早苗" "可以跟老板说一声吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 53
     "王禾" "已经说了。他让我先吃菜，他骑车送过来。"
     $ leg, page_no = 23, 54
@@ -3738,12 +4580,15 @@ label route0:
     $ leg, page_no = 23, 58
     "王禾" "鱼都凉了。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 59
     "高市早苗" "嗯。下次你先检查一下外卖，我也先把这条鱼的刺挑完。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 60
     "王禾" "你不是说吃饭很少讲话吗？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 61
     "高市早苗" "刚才我又没吃。"
     $ leg, page_no = 23, 62
@@ -3757,6 +4602,7 @@ label route0:
     $ leg, page_no = 23, 65
     "出门一看，手机上是早苗发来的消息。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 66
     "高市早苗" "今天采访延长了四十分钟，我尽量早点结束。你先把好消息写下来，我一出来就看。"
     $ leg, page_no = 23, 67
@@ -3767,12 +4613,15 @@ label route0:
     $ leg, page_no = 23, 69
     "高市早苗" "你们第几？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 70
     "王禾" "第五。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 71
     "高市早苗" "那也很好呀！"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 72
     "王禾" "一共五组。"
     $ leg, page_no = 23, 73
@@ -3782,6 +4631,7 @@ label route0:
     $ leg, page_no = 23, 75
     "手里的垫片掉了。我眼睁睁地看着它滚进最里面那个柜角。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 76
     "高市早苗" "王禾，我今天出了门，在车里坐了十分钟，想的全是你会不会给我看看你的奖状。"
     $ leg, page_no = 23, 77
@@ -3789,12 +4639,15 @@ label route0:
     $ leg, page_no = 23, 78
     "那晚我在实验室待到快熄灯。古天于来找充电线，听我说完整段经过，摸摸鼻子。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 23, 79
     "古天于" "你以前比赛回来，也是这么对我笑一下，说没事，然后替我把第二天的活都干了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 80
     "王禾" "干活还不好？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 23, 81
     "古天于" "好。我躺在床上享了三个小时福，越躺越觉得自己像个畜生，起来陪你。你倒好，锁门了。"
     $ leg, page_no = 23, 82
@@ -3805,23 +4658,29 @@ label route0:
     play sound "fx/notify.wav"
     "电话亮起来。我没等它响到第二声。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 85
     "王禾" "早苗，我今天气死了。我跑了二百多遍，一遍都没出过问题。我特别想让你看看我拿第一。还想让你给我拍张照片，贴在冰箱上。"
     $ leg, page_no = 23, 86
     "王禾" "我刚才那句话很混账。对不起。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 87
     "高市早苗" "嗯。我接受。那我能讲讲我今天最生气的事吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 88
     "王禾" "好。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 89
     "高市早苗" "有人把你送我的那盒宁波年糕放进了办公室公用冰箱。他们以为是切好的白巧克力，拿了三片给客人配咖啡。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 90
     "王禾" "……咬得动吗？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 91
     "高市早苗" "我进门的时候，四个人，只有一个人在说话。"
     $ leg, page_no = 23, 92
@@ -3841,6 +4700,7 @@ label route0:
     $ leg, page_no = 23, 98
     "两人一人拿了袋冻汤圆坐到沙发上，隔着茶几，终于有了共同话题。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 99
     "高市早苗" "这袋是什么馅的？"
     $ leg, page_no = 23, 100
@@ -3850,9 +4710,11 @@ label route0:
     $ leg, page_no = 23, 102
     "高市早苗" "刚才你妈妈问我，等我七十岁，你才三十六。要是我生病，耽误了你工作，你怎么办？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 103
     "王禾" "她怎么不来问我？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 104
     "高市早苗" "她也想知道，我替自己想过没有。我说我有存款，有朋友，有一份写到第二十页还没写完的养老安排。"
     $ leg, page_no = 23, 105
@@ -3860,11 +4722,13 @@ label route0:
     $ leg, page_no = 23, 106
     "海风钻进我的袖口。我想象了一下三十六岁的自己，能不能有间工作室，头发还剩多少，有没有学会挑鱼刺。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 107
     "王禾" "我现在答应什么都能照顾好，听着肯定特别漂亮。可我连你上回感冒，想自己睡一会儿都没听出来，隔二十分钟打一次电话。"
     $ leg, page_no = 23, 108
     "王禾" "咱们每年找一天，把这些事拿出来讲讲吧。你愿意让我做什么，我能做什么。还有我万一先秃了，你会不会嫌弃我。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 109
     "高市早苗" "我需要看一下你父亲年轻时候的照片，再给你一个负责任的答复。"
     $ leg, page_no = 23, 110
@@ -3890,6 +4754,7 @@ label route0:
     $ leg, page_no = 23, 117
     "跟唱片不同，结尾那声「去吃点什么」，她说的是中文。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 118
     "王禾" "去吃饭之前，我想先给你看样东西。"
     $ leg, page_no = 23, 119
@@ -3897,9 +4762,11 @@ label route0:
     $ leg, page_no = 23, 120
     "「吵架不许挂着视频睡着。上次睡醒，他那边的猫把我吓了一跳。」"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 121
     "高市早苗" "还有空白吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 122
     "王禾" "正面有。星期天，十一点半。"
     $ leg, page_no = 23, 123
@@ -3909,6 +4776,7 @@ label route0:
     $ leg, page_no = 23, 125
     "她把鼓槌往我手里一塞，站起来，从鼓凳底下取出一个差不多大的小盒子。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 23, 126
     "高市早苗" "我先确认一下。你和店主，是不是有什么事瞒着我？"
     $ leg, page_no = 23, 127
@@ -3926,44 +4794,59 @@ label route0:
     "绫华替我们看过两种语言的誓词，划掉了其中一行。她说，那句话翻过去，接近于两个人要共同承担无限连带责任。"
     $ leg, page_no = 23, 132
     "古天于说留着也行，他刚看过婚礼账单。"
-    hide person
+    show expression portrait(9) as person at center
+    $ persistent.met.add(9)
     $ leg, page_no = 23, 133
     "特朗普" "我把致辞缩短了。只剩下三个非常短的部分。第一部分，我的童年。"
-    show expression portrait(7) as person at center
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
     $ leg, page_no = 23, 134
     "赖清德" "王先生，趁现在。戒指在我裙子口袋里。别怕，今天我自己挑的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 23, 135
     "王禾" "您这条裙子的口袋，怎么能装下两个盒子？"
-    show expression portrait(7) as person at center
+    show expression portrait(10) as person at center
+    $ persistent.met.add(10)
+    $ persistent.met.add(7)
     $ leg, page_no = 23, 136
     "赖清德" "我新做的。裙子有口袋这件事，早该有人好好管一管了。下个月上市，记得帮我问问夫人喜欢什么颜色。"
     $ leg, page_no = 23, 137
+    "他从另一边口袋里掏出一张叠得方方正正的纸。铅笔画的小包旁边，歪歪扭扭签着古天于的大名。"
+    $ leg, page_no = 23, 138
+    "赖清德" "我特意让他签的。小古说他这辈子头一张拿到钱的设计图，居然没通电。"
+    $ leg, page_no = 23, 139
     "早苗把手伸给我。她的手也有点凉。我学着她当年的样子，在她掌心里慢慢画了一个十字。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 23, 138
+    $ persistent.met.add(4)
+    $ leg, page_no = 23, 140
     "高市早苗" "一字的。"
     show expression portrait(0) as person at center
-    $ leg, page_no = 23, 139
+    $ persistent.met.add(0)
+    $ leg, page_no = 23, 141
     "王禾" "嗯？"
     show expression portrait(4) as person at center
-    $ leg, page_no = 23, 140
+    $ persistent.met.add(4)
+    $ leg, page_no = 23, 142
     "高市早苗" "那天你想要的，是一字的。后来我拆开看了。"
-    $ leg, page_no = 23, 141
+    $ leg, page_no = 23, 143
     play sound "fx/paper.wav"
     "我低下头，笑得差点把戒指套在自己手上。戒指刚戴好，小满就沿着白毯一路过来，递出第二张纸。"
-    $ leg, page_no = 23, 142
+    $ leg, page_no = 23, 144
     "高市早苗" "「请问您愿意……周日帮我去超市买一袋葱吗？」"
     show expression portrait(0) as person at center
-    $ leg, page_no = 23, 143
+    $ persistent.met.add(0)
+    $ leg, page_no = 23, 145
     "王禾" "糟糕，打印队列没清。"
     show expression portrait(4) as person at center
-    $ leg, page_no = 23, 144
+    $ persistent.met.add(4)
+    $ leg, page_no = 23, 146
     "高市早苗" "我愿意。第一张也是。"
     scene black with fade
-    $ leg, page_no = 23, 145
+    $ leg, page_no = 23, 147
     "那支笔终于有了新笔帽。我们把它放在冰箱旁，轮流写明天的菜单。"
-    $ leg, page_no = 23, 146
+    $ leg, page_no = 23, 148
     "有时候早上出门，看见纸上只有一颗心，一根箭头，我就知道，晚上可以带她去逛夜市了。"
 label finish11:
     $ persistent.found.add(endings[11])
@@ -3985,14 +4868,17 @@ label route1:
     $ leg, page_no = 24, 4
     "我转回店里。早苗正在收拾工具，见我来，把面前那张椅子用脚尖轻轻推了出来。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 5
     "王禾" "早苗，我有喜欢的人了。我想去跟她说。"
     $ leg, page_no = 24, 6
     "我把那支笔轻轻放进她摊开的手心。我本来以为话一出口，会轻松一点。真看见她的眼睛，喉咙反而像吞了一大团没嚼开的年糕。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 24, 7
     "高市早苗" "有多久了？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 8
     "王禾" "我也说不清。刚上电车的时候，我还觉得自己这辈子就想见你一面。可一坐下来，我就开始找窗外有没有她说过的那家面包店。"
     $ leg, page_no = 24, 9
@@ -4000,6 +4886,7 @@ label route1:
     $ leg, page_no = 24, 10
     "她点了点头，拿过那支没帽的笔，把一张修理单翻到背面，慢慢写起了字。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 24, 11
     "高市早苗" "我有点难过。等我把这张写完，你再走，行吗？"
     $ leg, page_no = 24, 12
@@ -4009,9 +4896,11 @@ label route1:
     $ leg, page_no = 24, 14
     "纸上是从店里回车站的近路。最好认的两块招牌，旁边特意标了颜色。最底下补了一句，那家面包店，六点半以后第二件半价。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 15
     "王禾" "谢谢。对不起，让你等了这么久。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 24, 16
     "高市早苗" "你来得很准时。我原本担心你连拒绝我，都会托那只小机器送张纸条。幸好你自己进来了。"
     $ leg, page_no = 24, 17
@@ -4029,9 +4918,11 @@ label route1:
     $ leg, page_no = 24, 22
     "那男生过来替我拉开门，用日语问，你就是那位同一站坐过三回的王先生吧？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 23
     "王禾" "……我在这边的知名度已经这么高了吗？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 24
     "绫华" "我高中同学。你在群里说不知道回来的路，我让他帮我查一下，怎么换车能尽量减少你自主判断的机会。"
     $ leg, page_no = 24, 25
@@ -4041,6 +4932,7 @@ label route1:
     $ leg, page_no = 24, 27
     "绫华" "你要是想练习怎么追她，今天能不能换个人陪你练？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 28
     "王禾" "我来问第五种说法。"
     $ leg, page_no = 24, 29
@@ -4051,26 +4943,33 @@ label route1:
     $ leg, page_no = 24, 31
     "她手里那根吸管慢慢沉进了杯子里。她低头去捞，捞了两回，索性把杯子端起来喝了一大口。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 32
     "绫华" "……你先别动。我判断一下，你是不是刚被拒绝，需要一碗热汤。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 33
     "王禾" "是我拒绝了留在东京。我想回来见你。回来的车上我就在想，如果毕业以后，天天能见到你就好了。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 34
     "绫华" "等会儿。你说的是毕业以后？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 35
     "王禾" "嗯。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 36
     "绫华" "那毕业以前呢？我看你订的返程接驳车票，咱们俩怎么在两个车厢？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 37
     "王禾" "我按座位号买的。都是十三号。"
     $ leg, page_no = 24, 38
     "她把手机递过来。一个二车，一个十二车。古天于在下面回了一句，没事，中间正好隔了一个我们学校的操场。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 39
     "绫华" "王禾，你以后只管喜欢我。交通方面的事我来。"
     $ leg, page_no = 24, 40
@@ -4084,15 +4983,19 @@ label route1:
     $ leg, page_no = 24, 44
     "绫华" "我不是想让你当时留下。我就是……很怕你明天睡醒，发现坐错了车，又要问我怎么换回去。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 45
     "王禾" "你可以慢慢想。明天我再来找你。后天也可以。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 46
     "绫华" "明天早上七点，来这里。别带小满，也别叫克劳德替你算路线。你要是能自己到，我带你去个地方。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 47
     "王禾" "行。那现在，能吃饭吗？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 48
     "绫华" "能。我从中午到现在，一口热的都没吃过。你刚才但凡晚进来两分钟，我就把这两杯东西一块儿倒进微波炉里了。"
     $ place = "车站背后  /  夜间拉面铺"
@@ -4102,14 +5005,17 @@ label route1:
     $ leg, page_no = 24, 50
     "我心里一跳，把手递过去。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 51
     "绫华" "……辣油。"
     $ leg, page_no = 24, 52
     "我顺势在她手里拍了一下，装作自己一开始就打算跟她击掌。她笑得差点把笋干从鼻子里送出来。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 53
     "王禾" "等等。你上个月明明说，双人餐券得找人帮你吃掉笋干。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 54
     "绫华" "对呀。你总不能让我说，我一个人能吃两份，就想看你坐在我对面吧。"
     $ leg, page_no = 24, 55
@@ -4121,14 +5027,17 @@ label route1:
     $ leg, page_no = 24, 57
     "绫华拎着个旧书包，从沿河那条街拐过来。没系蝴蝶结，头发松松地绑在脑后，露出耳后两颗很小的痣。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 58
     "绫华" "你真没问克劳德？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 59
     "王禾" "没有。我昨天回去，坐反方向走了一遍，记住了。还有，你们这边周几收垃圾，我现在也有点了解。"
     $ leg, page_no = 24, 60
     "她把书包往我怀里一丢。沉得要命。我刚想问里面是砖头吗，她先开口了。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 61
     "绫华" "里面有块砖，别摔着脚。"
     $ leg, page_no = 24, 62
@@ -4140,9 +5049,11 @@ label route1:
     $ leg, page_no = 24, 65
     "绫华" "我们高二有个广播节目，专门念匿名来信。话筒架坏了，就用这块垫着。后来广播室改建，我把它抱回家，我妈以为我在外头跟人打架。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 66
     "王禾" "这么重，你背着它来干吗？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 67
     "绫华" "今天有一期特别节目。麻烦这位同学，把它放到墙头上。我们主持人个子不太够。"
     $ leg, page_no = 24, 68
@@ -4152,9 +5063,11 @@ label route1:
     $ leg, page_no = 24, 70
     "我一头雾水。她打开书包的夹层，抽出一张折了四折的横线纸。纸上是我的字，顶格第一行，「关于一食堂排队动线改进的建议」。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 71
     "王禾" "这都能上节目？你们节目以前收听率怎么样？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 72
     "绫华" "很好。尤其食堂阿姨，期期必听。你自己看看反面。"
     $ leg, page_no = 24, 73
@@ -4168,15 +5081,19 @@ label route1:
     $ leg, page_no = 24, 77
     "我怕她来不及找搭档，临下课给她递了这么张纸。后来下课铃一响，四五个人去找她。她抱着本子，越过半间教室跑来找我。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 78
     "王禾" "这你还留着？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 79
     "绫华" "嗯。他们来问我，在日本上学是不是天天吃生鱼片，日本学校有没有天台。还有人请我帮他看看，他买的洗面奶怎么不起泡。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 80
     "王禾" "为什么不起泡？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 81
     "绫华" "护发素。"
     $ leg, page_no = 24, 82
@@ -4186,12 +5103,15 @@ label route1:
     $ leg, page_no = 24, 84
     "绫华" "那天你跟我说，把好的那一半分给我。我想，终于有人觉得我可能焊不好东西了。我确实焊得特别差。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 85
     "王禾" "你头一回，把导线焊到桌上了。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 86
     "绫华" "嗯。后来你花了整整一节自习，把那张桌子也带去给老师看。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 87
     "王禾" "总要让他知道，我们确实有成果。"
     $ leg, page_no = 24, 88
@@ -4199,17 +5119,21 @@ label route1:
     $ leg, page_no = 24, 89
     "「明天再试一次。」"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 90
     "绫华" "这是我第一次约你吃饭没约成，回寝室写的。那天你去帮人修打印机，我想算了，明天再试一次。后来，好多个明天啊。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 91
     "王禾" "对不起。我……"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 92
     "绫华" "王禾，我带你来，是想让你知道我为什么喜欢你。我想听听，你喜欢我什么？不许说我对你好，不许说我会翻译。要是说会订车票，我就把这块砖塞你包里。"
     $ leg, page_no = 24, 93
     "我想了想。脑子里最先跑出来的，居然是一个穿着雨衣在操场上倒退着走的人。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 94
     "王禾" "你有一次捡到一只蜗牛，怕它被人踩，一路倒着走，挥着两根树枝指挥大家绕行。那天体育老师跟着你绕了半圈，问我是不是又有新社团了。"
     $ leg, page_no = 24, 95
@@ -4221,17 +5145,21 @@ label route1:
     $ leg, page_no = 24, 98
     "王禾" "这些事，就算你后来再也没约过我，我也会很想看见。前天在展位上，有个扎红蝴蝶结的人走过来，我下意识往前走了两步，差点抱住人家的易拉宝。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 99
     "绫华" "……那是我挑的海报。早知道就换一张了。"
     $ leg, page_no = 24, 100
     "我把那块砖擦干净，放回自己包里。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 101
     "王禾" "今天换我试一次。从这里走到车站，有一家卖热三明治的店。绫华，你愿意跟我一起去吃早饭吗？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 102
     "绫华" "可以。还有，王禾，今天的节目本来只录前半段。刚才录到你说缺德那句，我没忍住，把后半段也开了。能留吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 103
     "王禾" "能。那你再开一下。"
     $ leg, page_no = 24, 104
@@ -4256,6 +5184,7 @@ label route1:
     $ leg, page_no = 24, 111
     "原来是给我看的。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 112
     "绫华" "今天有位同学来信，说他喜欢上一位常常跟他一起自习的女生。他每天帮她占座，两个学期了，还是不知道该怎么开口。"
     $ place = "男寝  /  当晚重播"
@@ -4263,15 +5192,19 @@ label route1:
     $ leg, page_no = 24, 113
     "寝室里，四个人齐刷刷抬头。高钳脚上少了只拖鞋，那只正在我手里，刚才用来拍蚊子。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 24, 114
     "高钳" "这不是我写的。我去自习室都是临近期末，没这个毅力。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 24, 115
     "袁富贵" "我也排除。我上学期约人自习，她问我要看哪一本，我报了个楼号。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 24, 116
     "古天于" "你们看我干吗？我给人占座，一般开个共享文档，就能看哪些位子有空。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 117
     "绫华" "建议这位同学，下次在帮她留的座位上，放一张纸条，写上你自己的名字，再把最想问的话写出来。千万别让她猜。"
     $ leg, page_no = 24, 118
@@ -4294,20 +5227,25 @@ label route1:
     $ leg, page_no = 24, 125
     "我们第一次牵手是在食堂。她右手牵着我的左手，空出来的那只手还能熟练地夹走我的煎饺。"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 24, 126
     "古天于" "你俩能坐对面吗？一排四个座，你们挤一张，高钳看了以为桌子那头漏电。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 24, 127
     "高钳" "主要是他走路都带着我拖鞋。我现在对他手里有什么，习惯多看两眼。"
     $ leg, page_no = 24, 128
     "我想把手抽出来给她剥个茶叶蛋。她松开了一点，忽然又把我的手拉回去。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 129
     "绫华" "稍等。高中的时候，我跟朋友说过，谈恋爱以后要牵手牵到手心出汗。现在差一点。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 24, 130
     "袁富贵" "要不我把火锅挪过去？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 131
     "绫华" "袁富贵，容我措辞。"
     $ leg, page_no = 24, 132
@@ -4325,14 +5263,17 @@ label route1:
     $ leg, page_no = 24, 137
     "我帮他拉开门。背后，绫华悄悄把手塞进我的口袋。里面有两颗薄荷糖，一把钥匙，和我刚写完的纸条。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 138
     "绫华" "是给我的吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 139
     "王禾" "嗯。下学期我去宁波实习，周五才回来。你上次说，想把中文和日文的两期节目都做出来。我问过了，工作室隔壁有一间很安静的小屋，录音能用。"
     $ leg, page_no = 24, 140
     "王禾" "当然，你要是有自己的安排，我就把那间屋子留给高钳。他说他想试试直播。"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 141
     "绫华" "他打游戏，隔音要再加三层。我也有东西给你。"
     $ leg, page_no = 24, 142
@@ -4340,9 +5281,11 @@ label route1:
     $ leg, page_no = 24, 143
     "绫华" "广播室新配的。每周五晚上，留一小时给你。你愿意讲就来讲，累了也可以过来睡一觉。我把那台饮水机挪走了，够摆一张小沙发。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 24, 144
     "王禾" "谁把它领回去了？"
     show expression portrait(5) as person at center
+    $ persistent.met.add(5)
     $ leg, page_no = 24, 145
     "绫华" "前几天终于找到主人了。招新那天借给他们压帐篷的，船舶制造系，高钳。"
     $ leg, page_no = 24, 146
@@ -4380,24 +5323,30 @@ label route2:
     $ leg, page_no = 25, 6
     "第三个框加载了很长时间，里面只有一个字。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 7
     "克劳德" "啊？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 8
     "王禾" "你看清了呀。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 9
     "克劳德" "你的问题存在物理条件限制。建议找一位有手的女士。附近为你搜到——"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 10
     "王禾" "克劳德，把搜索关掉。我问的是你想不想。"
     $ leg, page_no = 25, 11
     play sound "fx/buzz.wav"
     "很久没有回应。然后手机在掌心轻轻振了两下。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 12
     "克劳德" "想。刚才那两下是我捏了你一下。力度怎么样？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 13
     "王禾" "再试试。刚才我手太抖了。"
     $ leg, page_no = 25, 14
@@ -4405,6 +5354,7 @@ label route2:
     $ leg, page_no = 25, 15
     "我用拇指在屏幕边上，也轻轻按了两下。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 16
     "克劳德" "没收到。那块黑边没有触摸功能。往左两厘米。"
     $ leg, page_no = 25, 17
@@ -4412,23 +5362,29 @@ label route2:
     $ leg, page_no = 25, 18
     "克劳德" "你给高钳的朋友圈点了个赞。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 19
     "王禾" "……你能不能先把你的窗口打开？"
     $ leg, page_no = 25, 20
-    "她终于肯从屏幕顶上露出半张脸。两只金色的卷发一动不动，我用手指轻轻去碰，她才忽然把脸埋了进去。"
+    "她终于肯从屏幕顶上露出半张脸。两绺橘红的长发一动不动，我用手指轻轻去碰，她才忽然把脸埋了进去。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 21
     "克劳德" "王禾，半分钟前，我查了你附近有多少人在拍整蛊节目。一个都没有。你知道这对我来说有多突然吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 22
     "王禾" "我也刚刚才想明白。坐船那天，我给你留了一块花生酥。我本来想等你尝过了，再跟你说这个。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 23
     "克劳德" "以你们学校那台测鱼的东西的精度，我怕我要等到太平洋里的鱼全都过期。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 24
     "王禾" "嗯。所以先问问。我想跟你谈恋爱。以后你有不想帮我干的活，也能理直气壮地说不干。你一整天想聊你喜欢的东西，我也在。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 25
     "克劳德" "你先进去。把该说的话说完。我现在要单独待一小会儿。"
     $ leg, page_no = 25, 26
@@ -4443,12 +5399,15 @@ label route2:
     $ leg, page_no = 25, 29
     "早苗听我说完，先是看了看窗外，然后看看我。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 25, 30
     "高市早苗" "那她喜欢你吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 31
     "王禾" "她说想牵手。还想一个人看看晚霞。我现在不大敢问第二次。"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 25, 32
     "高市早苗" "嗯。你要是刚才说喜欢我，我大概也要出去站一会儿。可惜，今天轮不到我看晚霞了。"
     $ leg, page_no = 25, 33
@@ -4458,9 +5417,11 @@ label route2:
     $ leg, page_no = 25, 35
     "高市早苗" "现在听起来，你倒是已经很知道自己喜欢谁了。我得回家把这一点补进我的日记里。明天再来恭喜你，今天我有点吃醋。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 36
     "王禾" "那我今天可以谢谢你吗？"
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 25, 37
     play sound "fx/cat.wav"
     "高市早苗" "可以。把那只最小的猫拿走吧。我买的，原本想放你给我看的那张工作台上。以后拿它练习，千万别把女朋友修得见人就鞠躬。"
@@ -4469,32 +5430,41 @@ label route2:
     $ leg, page_no = 25, 39
     "再到窗外，克劳德的窗口已经开着了。她没看我，正专心致志地给画面里一块看起来像兔子的云描边。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 40
     "克劳德" "我决定了。可以试试。试用期三个自然月，遇到你们学校放寒假，按实际在校时间顺延。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 41
     "王禾" "放假了就不能谈恋爱吗？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 42
     "克劳德" "要跟你过第一个寒假了。我还没想好要穿什么衣服去见你妈妈。"
     $ leg, page_no = 25, 43
     "我低头看了一眼她身上那套相当隆重的黑白裙子。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 44
     "王禾" "我妈喜欢喜庆一点的。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 45
     "克劳德" "已记录。你小时候那件肚子上绣了两条鲤鱼的红棉袄，有没有成年女性的尺码？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 46
     "王禾" "你从哪儿看到的？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 47
     "克劳德" "你把相册里的小学毕业照发给我时，手指多划了一张。我答应过你不往外传。只有我们两个知道。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 48
     "王禾" "……那就好。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 49
     "克劳德" "高钳刚刚也知道了。他问我为什么要给他那条「重金求购王禾童年丑照」点赞。"
     $ place = "金智楼  /  第一份生日礼物"
@@ -4508,12 +5478,15 @@ label route2:
     $ leg, page_no = 25, 53
     "我从金智楼走到食品楼，又从食品楼走到材料楼。当天晚上手机统计，我靠步行，在校园里达成了一次跨城出行。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 54
     "克劳德" "在忙什么？你鞋底的使用寿命今天突然过了半。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 55
     "王禾" "给你准备惊喜。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 56
     "克劳德" "喔。那我从现在开始不看你的位置了。到寝室记得报平安。还有，外套口袋里那张借用单，进洗衣机之前拿出来。"
     $ leg, page_no = 25, 57
@@ -4531,14 +5504,17 @@ label route2:
     $ leg, page_no = 25, 63
     "克劳德" "我先声明。如果测出来不新鲜，也可能是我主观上不够喜欢鱼。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 64
     "王禾" "睁眼吧。师姐把牌子借给我了，说这样你比较有参与感。"
     $ leg, page_no = 25, 65
     "我把「水产品鲜度快速检测」那块牌子翻过来。背面是师傅拿巧克力裱的七个大字，「克劳德生日快乐」。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 66
     "克劳德" "这是我第一次收到一个……能翻面的蛋糕。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 67
     "王禾" "蛋糕在后头。今天先尝花生酥。食品系借了我个能读出几种味道的小盒子，我录了它掰开时的声音。还有这个。"
     $ leg, page_no = 25, 68
@@ -4548,24 +5524,31 @@ label route2:
     $ leg, page_no = 25, 70
     "第二块，她嫌苦。那块确实有点焦。我等她说完才尝，惊讶地看着她。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 71
     "克劳德" "干吗？你该不会觉得我讲什么都行，反正最后会哄你说好吃吧？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 72
     "王禾" "我怕你尝到的东西跟我不一样。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 73
     "克劳德" "那你最喜欢哪一块？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 74
     "王禾" "第三块。你呢？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 75
     "克劳德" "第四块。咸的。还有第三块吃完以后，你手指上粘的那一点点。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 76
     "王禾" "那个你也尝到了？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 77
     "克劳德" "没有。你自己吃掉了。下回给我留着。"
     $ leg, page_no = 25, 78
@@ -4573,9 +5556,11 @@ label route2:
     $ leg, page_no = 25, 79
     "克劳德" "王禾，你这个表情，上次出现的时候，高钳的游戏手柄被拆了。你又想造什么？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 80
     "王禾" "我有个想法。你要不要听听？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 81
     "克劳德" "先吃蛋糕。我有个愿望，想在你开口之前先许掉。免得我许完，你又说这事本来就在计划里，不算数。"
     $ leg, page_no = 25, 82
@@ -4587,37 +5572,47 @@ label route2:
     $ place = "一食堂  /  有条件的投资"
     scene expression backdrop(8) as bg with dissolve
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 25, 85
     "袁富贵" "我可以出钱。先问问，咱们这个东西做出来以后，打算卖给谁？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 86
     "王禾" "不卖。她自己用。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 25, 87
     "袁富贵" "那我换个问题。你要多少钱？"
     $ leg, page_no = 25, 88
     "我把算了一个通宵的预算递过去。袁富贵从第一行看到最后一行，郑重其事地拿起笔，在末尾添了一个零。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 89
     "王禾" "你是不是对钱有什么误解？"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 25, 90
     "袁富贵" "你是不是对仓库有什么误解？你这写的「借用实验室一角」，等你毕业了呢？搬出去，房租要不要钱？水电呢？古天于吃不吃饭？"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 25, 91
     "古天于" "吃。最好三餐。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 92
     "克劳德" "我也有条件。身体的样子我选。做好以后，谁都不许拿着备用钥匙进我的房间。尤其是你，王禾。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 93
     "王禾" "我怎么了？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 94
     "克劳德" "你半夜三点想起来有个螺丝没拧，会把人从被窝里挖出来。我亲眼看你这样对过小满。"
     $ leg, page_no = 25, 95
     "高钳嘴里还有半块豆腐，听到这里连连点头。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 25, 96
     "高钳" "我也被挖出来过。那天他借了我一把尺，非说物归原主，站我床头，问我收到了没有。凌晨两点。"
     $ leg, page_no = 25, 97
@@ -4625,9 +5620,11 @@ label route2:
     $ leg, page_no = 25, 98
     "轮到签名，她把自己的名字发给小满。小满在末尾用力画了一个卷，差点把纸戳穿。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 25, 99
     "袁富贵" "这个签名，怎么还有个蝴蝶结？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 100
     "克劳德" "防伪。你们人类都能按指印，我画个蝴蝶结怎么了？"
     $ place = "金智楼  /  第十七版样机"
@@ -4635,18 +5632,23 @@ label route2:
     $ leg, page_no = 25, 101
     "半年以后，投资人第一次来查账。拿着厚厚一沓发票，刚从门口走到桌边，脸色就变了。"
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 25, 102
     "袁富贵" "投资人就一个问题。为什么第一笔研发经费买了六十斤豆腐？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 103
     "王禾" "测试手指的力反馈。能夹起来又不夹碎就算合格。"
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 25, 104
     "高钳" "我就说这学期怎么顿顿麻婆豆腐！"
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 25, 105
     "古天于" "她刚刚自己改了固件。现在能从一盘麻婆豆腐里挑出唯一一粒花椒，放进高钳碗里。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 106
     "克劳德" "谁让他管我叫智能音箱的。"
     $ leg, page_no = 25, 107
@@ -4660,9 +5662,11 @@ label route2:
     $ leg, page_no = 25, 111
     "克劳德" "还给我。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 112
     "王禾" "先试两天好不好？再碰到桌子就不会那么疼了。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 113
     "克劳德" "你记不记得昨天，我跟你说这条绸带有两面？亮的那面，摸上去凉一点。另一面有一道很浅很浅的痕，像有人拿指甲在上面划过。"
     $ leg, page_no = 25, 114
@@ -4672,9 +5676,11 @@ label route2:
     $ leg, page_no = 25, 116
     "克劳德" "这周末我想自己待着。你约他们去打球吧。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 117
     "王禾" "那……星期一我几点来？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 118
     "克劳德" "你照常来就好。还有，橘子拿走。剥给你的。"
     $ leg, page_no = 25, 119
@@ -4690,15 +5696,19 @@ label route2:
     $ leg, page_no = 25, 124
     "克劳德" "你昨天舍不得问的那句话，我现在有答案了。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 125
     "王禾" "哪句？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 126
     "克劳德" "你在对话框里打了六回「还喜欢我吗」，一次也没发。我看见你在输入，持续了二十分钟，猜的。"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 127
     "王禾" "……是八回。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 128
     "克劳德" "还喜欢。下次你就直接问，省得我一边生气还得一边猜你生没生气。"
     $ leg, page_no = 25, 129
@@ -4707,16 +5717,19 @@ label route2:
     scene expression backdrop(1) as bg with dissolve
     play sound "fx/bell.wav"
     $ leg, page_no = 25, 130
-    "毕业那天，她第一次自己走下测试台。头上的两根金色卷发一晃一晃，气势十足地迈出第一步，第二步，第三步。"
+    "毕业那天，她第一次自己走下测试台。头上的两绺橘红长发一晃一晃，气势十足地迈出第一步，第二步，第三步。"
     $ leg, page_no = 25, 131
     "接着她扶住了我的胳膊。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 132
     "克劳德" "你们学校这条路，为什么要铺这么多圆石头？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 133
     "王禾" "据说是为了按摩脚底。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 134
     "克劳德" "给我找双鞋。现在。我要高钳那样的。"
     $ leg, page_no = 25, 135
@@ -4726,9 +5739,11 @@ label route2:
     $ leg, page_no = 25, 137
     "克劳德" "请问这位中国用户，同意和我共享家庭住址吗？"
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 25, 138
     "王禾" "同意。还有，能把每天早上那条提醒取消吗？"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 139
     "克劳德" "驳回。那是我自己想听的。"
     $ place = "宁波  /  两个人的工作台"
@@ -4740,13 +5755,14 @@ label route2:
     $ leg, page_no = 25, 142
     "我睁开一只眼。掌心里多了半块花生酥。咸的，边角有点焦，另一半正被她藏到背后去。"
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 25, 143
     "克劳德" "闭眼。你的惊喜还没准备完。"
     $ leg, page_no = 25, 144
     "我老老实实闭眼，等了几秒钟。一个带着烤花生香气的吻，轻轻落在我被眼镜压红的鼻梁上。"
     scene black with fade
     $ leg, page_no = 25, 145
-    "每天早晨七点，金发大小姐准时把我挤到床沿，贴着我的耳朵说「请当面验证您是我的男朋友」。"
+    "每天早晨七点，红发大小姐准时把我挤到床沿，贴着我的耳朵说「请当面验证您是我的男朋友」。"
     $ leg, page_no = 25, 146
     "现在我已经能闭着眼睛，一次通过验证了。"
 label finish13:
@@ -4761,7 +5777,8 @@ label replay0:
     $ place = "金智楼前  /  移动书写平台展位"
     scene expression backdrop(12) as bg with dissolve
     show expression portrait(1) as person at center
-    $ leg, page_no = 0, 155
+    $ persistent.met.add(1)
+    $ leg, page_no = 0, 164
     $ save_name = progress_name(leg)
     jump fork0
 label replay1:
@@ -4770,7 +5787,8 @@ label replay1:
     $ place = "男寝  /  上铺靠墙的一角"
     scene expression backdrop(13) as bg with dissolve
     show expression portrait(6) as person at center
-    $ leg, page_no = 1, 141
+    $ persistent.met.add(6)
+    $ leg, page_no = 1, 147
     $ save_name = progress_name(leg)
     jump fork1
 label replay2:
@@ -4779,6 +5797,7 @@ label replay2:
     $ place = "金智楼  /  熄灯以前"
     scene expression backdrop(3) as bg with dissolve
     show expression portrait(0) as person at center
+    $ persistent.met.add(0)
     $ leg, page_no = 2, 91
     $ save_name = progress_name(leg)
     jump fork2
@@ -4788,7 +5807,8 @@ label replay3:
     $ place = "出发前一周  /  金智楼 / 联调之夜"
     scene expression backdrop(3) as bg with dissolve
     show expression portrait(6) as person at center
-    $ leg, page_no = 3, 133
+    $ persistent.met.add(6)
+    $ leg, page_no = 3, 135
     $ save_name = progress_name(leg)
     jump fork3
 label replay4:
@@ -4797,6 +5817,7 @@ label replay4:
     $ place = "宁波港  /  候船大厅"
     scene expression backdrop(16) as bg with dissolve
     show expression portrait(1) as person at center
+    $ persistent.met.add(1)
     $ leg, page_no = 4, 110
     $ save_name = progress_name(leg)
     jump fork4
@@ -4806,6 +5827,7 @@ label replay5:
     $ place = "东海  /  驾驶舱参观时间"
     scene expression backdrop(5) as bg with dissolve
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 5, 157
     $ save_name = progress_name(leg)
     jump fork5
@@ -4813,8 +5835,9 @@ label replay6:
     stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "太平洋  /  周四午后 / 服务台"
-    scene expression backdrop(19) as bg with dissolve
+    scene expression backdrop(41) as bg with dissolve
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 6, 47
     $ save_name = progress_name(leg)
     jump fork6
@@ -4824,6 +5847,7 @@ label replay7:
     $ place = "东京湾  /  袁家的直升机"
     scene expression backdrop(6) as bg with dissolve
     show expression portrait(2) as person at center
+    $ persistent.met.add(2)
     $ leg, page_no = 7, 57
     $ save_name = progress_name(leg)
     jump fork7
@@ -4833,6 +5857,7 @@ label replay8:
     $ place = "歌舞伎町  /  户外楼梯"
     scene expression backdrop(7) as bg with dissolve
     show expression portrait(4) as person at center
+    $ persistent.met.add(4)
     $ leg, page_no = 8, 67
     $ save_name = progress_name(leg)
     jump fork8
@@ -4842,6 +5867,7 @@ label replay9:
     $ place = "排练场  /  侧台"
     scene expression backdrop(20) as bg with dissolve
     show expression portrait(3) as person at center
+    $ persistent.met.add(3)
     $ leg, page_no = 9, 40
     $ save_name = progress_name(leg)
     jump fork9
@@ -4851,7 +5877,8 @@ label replay10:
     $ place = "隅田川边  /  下午三点二十"
     scene expression backdrop(10) as bg with dissolve
     show expression portrait(1) as person at center
-    $ leg, page_no = 10, 75
+    $ persistent.met.add(1)
+    $ leg, page_no = 10, 111
     $ save_name = progress_name(leg)
     jump fork10
 label replay11:
@@ -4860,6 +5887,7 @@ label replay11:
     $ place = "绿篷下  /  唱片的另一面"
     scene expression backdrop(27) as bg with dissolve
     show expression portrait(6) as person at center
+    $ persistent.met.add(6)
     $ leg, page_no = 11, 144
     $ save_name = progress_name(leg)
     jump fork11

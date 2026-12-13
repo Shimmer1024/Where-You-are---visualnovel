@@ -8,11 +8,19 @@ source = (root/'story.txt').read_text('utf-8-sig').replace('·',' / ')
 lines = [s.strip() for s in source.splitlines() if s.strip()]
 names = '王禾 古天于 高钳 袁富贵 高市早苗 绫华 克劳德 赖清德 施默 特朗普'.split()
 keys = '禾古钳贵苗绫克赖默普'
+portraits = 'wang gu gao yuan sanae ayaka claude lai shimo trump'.split()
+assert len(names)==len(keys)==len(portraits)
+portraits.append('lai_dress')
+keys += '裙'
+names.append('赖清德')
+for stem in portraits:
+    if not (root/'game/art/portraits'/(stem+'.png')).is_file():
+        raise FileNotFoundError(stem+'.png')
 ends = [s[1:] for s in lines if s[0]=='!']
 assert len(set(ends)) == len(ends) == lines.count('~') == 14
 options = [s[1:].split('|') for s in lines if s[0] in '?+']
 assert list(map(len,options)) == [2]*11+[3]
-out = ['define endings = '+repr(ends),'define paths = '+repr(options),'label start:']
+out = ['define cast_names = '+repr(names[:-1]),'define portrait_files = '+repr(portraits),'define endings = '+repr(ends),'define paths = '+repr(options),'label start:']
 def emit(s):
     out.append('    '+s)
 def quote(s):
@@ -36,6 +44,11 @@ def sound(name):
     emit('play sound "fx/%s.wav"'%name)
     sounds[name]+=1
     last=len(text)
+def show_actor(i):
+    emit('show expression portrait(%d) as person at center'%i)
+    emit('$ persistent.met.add(%d)'%i)
+    if i == 10:
+        emit('$ persistent.met.add(7)')
 def dialogue(s):
     global actor
     who=''
@@ -44,7 +57,7 @@ def dialogue(s):
         s=s[2:].strip()
         who=quote(names[i])+' '
         if actor!=i:
-            emit('show expression portrait(%d) as person at center'%i if i<8 else 'hide person')
+            show_actor(i)
             actor=i
     assert 0<len(s)<=102,(len(s),s)
     text.append(s)
@@ -75,9 +88,9 @@ for s in lines:
     a,b=s[0],s[1:]
     if a=='@':
         n,title=b.split(' ',1)
-        assert 0<=int(n)<28
+        assert 0<=int(n)<28 or int(n) in (40,41)
         scene(n,title)
-        cue={'0':'rain','1':'bell','4':'port','18':'surf','22':'bell','27':'rain','6':'rotor','7':'rain','9':'vinyl','11':'bell'}.get(n)
+        cue={'0':'rain','1':'bell','4':'port','18':'surf','40':'surf','22':'bell','27':'rain','6':'rotor','7':'rain','9':'vinyl','11':'bell'}.get(n)
         if prev!=n and cue and (len(text)-last>=6 or not sounds[cue]) and (segment<12 or segment>=23):
             sound(cue)
         prev=n
@@ -108,10 +121,8 @@ for s in lines:
             emit('scene black with fade')
         actor=None
     elif a=='~':
-        if idx in (0,2,3,4,10):
-            dialogue('后来，我在学校的金智楼坠楼自尽。')
         if idx < 11 and not early_theme:
-            # The last say may be appended above. Cue it before the player reads it.
+            # Cue the music before the final line written in story.txt.
             final_line = out.pop()
             assert final_line.startswith('    "')
             if idx in (0,2,3,4,10):
@@ -148,8 +159,8 @@ for i,(n,title,person) in enumerate(replays):
     emit('stop badtheme fadeout 0.0')
     emit('$ ending_id = -1')
     scene(n,title)
-    if person is not None and person<8:
-        emit('show expression portrait(%d) as person at center'%person)
+    if person is not None:
+        show_actor(person)
     emit('$ leg, page_no = %d, %d'%(i,counts[i]))
     emit('$ save_name = progress_name(leg)')
     emit('jump fork%d'%i)

@@ -85,24 +85,30 @@ $sdk = Join-Path $PWD 'renpy-8.3.7-sdk'
 **当前结构固定为 12 个选择点、11 个坏结局、3 个好结局。** 在 `story.txt` 中插入普通对白会自动更新进度。新增选择点、交换选项顺序或移动结局时，还要同步检查以下位置。
 
 - `build.py` 开头校验选项和结局数量。`forkN` 是选择点，`goodN` 继续主线，`badN` 进入坏结局，`routeN` 进入个人线，`finishN` 处理结局收集，`replayN` 恢复选择时的场景和立绘。编号从 0 开始。
-- `build.py` 对第 0、2、3、4、10 号坏结局另补一句收尾旁白。「海难」和「坠机」按结局名称选择音乐，改名时要一并修改匹配条件。
+- `build.py` 对第 0、2、3、4、10 号坏结局在末句切换到金智楼背景，收尾旁白写在 story.txt 中。「海难」和「坠机」按结局名称选择音乐，改名时要一并修改匹配条件。
 - `ui.rpy` 的 `nodes`、`flow_short`、`routes` 控制节点名称、短标题和路线名。`RouteLines.render()` 绘制连线，`screen branches` 放置节点、展示去向和重玩入口。`screen choice` 的坏结局提示依赖前 11 个选择点的第二项通向坏结局这一约定。
 - `leg` 表示当前剧情段，0 至 11 是主线，12 至 22 是坏结局，23 至 25 是个人线。`page_no` 和生成的 `leg_sizes` 决定阅读进度。`screen say` 的快进、`screen finale` 的重新选择也依赖这些编号。
 
 ## 图片放在哪里，怎样换图
 
-[art](Here/game/art/) 里的每个 PNG 都是多张图拼成的图集。`ui.rpy` 用 `Transform` 在运行时裁切。现有图集尺寸为 1672 × 941，替换时保留原尺寸、分栏和透明背景，能直接沿用现有坐标。
-
 ### 人物立绘
 
-`portrait(i)` 按下表从左到右取图。每个人的裁切起点和宽度单独保存在 `x,w` 列表里，立绘缩放为 `0.765`。
+[portraits/](Here/game/art/portraits/) 里每个造型各用一张透明 PNG，赖清德的长裙用简称「裙」调用 lai_dress.png。替换立绘时直接覆盖同名文件，保留头顶空白和透明边缘。`ui.rpy` 的 `portrait(i)` 根据图片高度等比缩放到游戏画面高度，人物居中显示。
 
-| 文件 | 索引 | 从左到右的角色与剧本简称 |
-| --- | --- | --- |
-| [0.png](Here/game/art/0.png) | 0–3 | 王禾（禾）、古天于（古）、高钳（钳）、袁富贵（贵） |
-| [1.png](Here/game/art/1.png) | 4–7 | 高市早苗（苗）、绫华（绫）、克劳德（克）、赖清德（赖） |
+| 索引 | 角色 | 简称 | 立绘 |
+| --- | --- | --- | --- |
+| 0 | 王禾 | 禾 | [wang.png](Here/game/art/portraits/wang.png) |
+| 1 | 古天于 | 古 | [gu.png](Here/game/art/portraits/gu.png) |
+| 2 | 高钳 | 钳 | [gao.png](Here/game/art/portraits/gao.png) |
+| 3 | 袁富贵 | 贵 | [yuan.png](Here/game/art/portraits/yuan.png) |
+| 4 | 高市早苗 | 苗 | [sanae.png](Here/game/art/portraits/sanae.png) |
+| 5 | 绫华 | 绫 | [ayaka.png](Here/game/art/portraits/ayaka.png) |
+| 6 | 克劳德 | 克 | [claude.png](Here/game/art/portraits/claude.png) |
+| 7 | 赖清德 | 赖 | [lai.png](Here/game/art/portraits/lai.png) |
+| 8 | 施默 | 默 | [shimo.png](Here/game/art/portraits/shimo.png) |
+| 9 | 特朗普 | 普 | [trump.png](Here/game/art/portraits/trump.png) |
 
-施默用 `默`，特朗普用 `普`。这两人当前只有姓名和对白，说话时隐藏上一名角色的立绘。给新角色加图时，同时修改 `build.py` 的 `keys`、`names`、`dialogue()` 和重玩时恢复立绘的判断，以及 `ui.rpy` 的 `portrait()`。现有 `2.png` 已用于背景。
+新增角色时同步扩展 `Here/build.py` 的 `names`、`keys` 和 `portraits`，按同一顺序分别填写姓名、单字简称和不带扩展名的文件名。运行 `python Here/build.py` 重新生成脚本，正常对白和分支重玩都会使用新立绘。
 
 ### 背景与结局插画
 
@@ -121,7 +127,7 @@ $sdk = Join-Path $PWD 'renpy-8.3.7-sdk'
 | [10.png](Here/game/art/10.png) | 32 劝返 | 33 海难 | 34 遣返 | 35 坠机 |
 | [11.png](Here/game/art/11.png) | 36 梅逝 | 37 入狱 | 38 败犬上位 | 39 部分坏结局共用的走廊收尾图 |
 
-普通 `@` 场景的编号校验目前只允许 0 至 27。28 至 39 由结局逻辑使用。若新增同规格的 `12.png`，它对应 40 至 43，记得在 `build.py` 里放行这些新编号，再在正文使用 `@40` 等标记。主菜单、剧情树和结局页另有直接调用 `backdrop()` 的地方，替换共用图集时也要检查这些界面。
+普通场景允许 0 至 27 和 40、41。28 至 39 用于结局。船景优先使用 ui.rpy 的 ferry_views 映射。art/ferry.png 对应 4 早餐摊、16 候船厅、5 驾驶舱、40 夜间甲板。art/ferry_inside.png 对应 17 四人舱、18 白天甲板、19 多功能厅、41 服务台。主菜单、剧情树和结局页另有直接调用 `backdrop()` 的地方，替换共用图集时也要检查这些界面。
 
 ## 音效和结局音乐
 
@@ -150,7 +156,7 @@ python Here/sounds.py
 
 - `screen main_menu`、`pause_menu`、`settings`、`confirm` 管理主菜单、暂停、设置和确认弹窗。`say`、`hud`、`choice`、`spoiler_toggle` 分别负责对白、进度、选项和坏结局提示。
 - `save`、`load` 共用 `slots`。`persistent.unlocked` 记录到达的选择点，`persistent.picked` 记录选过的选项，`persistent.found` 记录结局名称，`persistent.show_bad` 记录提示开关。重命名结局或调整顺序时，旧记录可能与新剧情对不上。
-- `Here/game/saves/` 和 Windows 用户目录下的 `%APPDATA%\RenPy\WhereYouAre-261213-v2` 可能包含本地存档。`cache/`、`*.rpyc`、`log.txt`、`traceback.txt` 是缓存、编译产物或运行日志。`testdata/`、`cleancheck/` 用于本地测试。
+- `Here/game/saves/` 和 Windows 用户目录下的 `%APPDATA%\RenPy\WhereYouAre-261213-v2` 可能包含调试存档。发行版使用独立的 `%APPDATA%\RenPy\WhereYouAre-Release`。`cache/`、`*.rpyc`、`log.txt`、`traceback.txt` 是缓存、编译产物或运行日志。`testdata/`、`cleancheck/` 用于本地测试。
 - 改完分支后，建议依次检查正常阅读、快进、选项提示、坏结局重新选择、返回主菜单和读档。测试「海难」或「坠机」时，确认第一张图就有音乐，重选后立即停止。再选一个普通坏结局对照最后一句的播放时机。
 
 ## 重新打包 Windows 版

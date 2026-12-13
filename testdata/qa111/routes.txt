@@ -1,0 +1,64 @@
+start
+sprite 高市早苗
+sprite 王禾
+sprite 古天于
+sprite 高钳
+sprite 袁富贵
+sprite 施默
+gate0 opt0
+sprite 克劳德
+sprite 绫华
+gate1 opt0
+gate2 opt0
+sprite 特朗普
+gate3 opt0
+gate4 opt0
+gate5 opt0
+gate6 opt0
+gate7 opt0
+gate8 opt0
+gate9 opt0
+sprite 赖清德
+gate10 opt0
+gate11 opt0
+END 11 终成眷属
+replay0
+gate0 opt1
+END 0 关系破裂
+replay1
+gate1 opt1
+END 1 原神
+replay2
+gate2 opt1
+END 2 思念过度
+replay3
+gate3 opt1
+END 3 封号
+replay4
+gate4 opt1
+END 4 劝返
+replay5
+gate5 opt1
+END 5 海难
+replay6
+gate6 opt1
+END 6 遣返
+replay7
+gate7 opt1
+END 7 坠机
+replay8
+gate8 opt1
+END 8 梅逝
+replay9
+gate9 opt1
+END 9 入狱
+replay10
+gate10 opt1
+END 10 败犬上位
+replay11
+gate11 opt1
+END 12 暗恋的果实
+replay11
+gate11 opt2
+END 13 AI爆发
+DONE 14 endings 12 seen 25 choices

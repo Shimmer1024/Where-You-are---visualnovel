@@ -3,13 +3,14 @@ define config.thumbnail_height = 151
 define config.name = "有你的地方"
 define config.screen_width = 1280
 define config.screen_height = 720
-define config.save_directory = "WhereYouAre-261213-v2"
+define config.save_directory = "WhereYouAre-Release" if "archive" in config.archives else "WhereYouAre-261213-v2"
 define config.window = "hide"
 define config.has_sound = True
 define config.has_music = False
 define config.has_voice = False
 define config.game_menu_action = ShowMenu("pause_menu")
 define config.rollback_enabled = True
+default persistent.met = set()
 default persistent.found = set()
 default place = ""
 style default:
@@ -30,14 +31,28 @@ style button_text:
     xalign 0.5
 init python:
     renpy.music.register_channel("badtheme", mixer="sfx", loop=True, stop_on_mute=False)
+    ferry_views = {4:("ferry",0),16:("ferry",1),5:("ferry",2),40:("ferry",3),
+                   17:("ferry_inside",0),18:("ferry_inside",1),19:("ferry_inside",2),41:("ferry_inside",3)}
     def backdrop(i):
+        if i in ferry_views:
+            sheet, pane = ferry_views[i]
+            return Transform("art/"+sheet+".png", crop=(836*(pane%2)+6,470*(pane//2)+5,824,460), size=(1280,720))
         j = i % 4
         return Transform("art/%d.png" % (2+i//4), crop=(836*(j%2)+6,470*(j//2)+5,824,460), size=(1280,720))
     def portrait(i):
-        x,w = [(0,409),(416,413),(838,415),(1265,407),(0,414),(421,381),(811,456),(1275,397)][i]
-        return Transform("art/%d.png" % (i//4),crop=(x,0,w,941),zoom=.765)
+        path = "art/portraits/" + portrait_files[i] + ".png"
+        width, height = renpy.image_size(path)
+        return Transform(path, zoom=float(config.screen_height)/height)
 
-define config.version = "1.1.0"
+define config.version = "1.1.2"
+define config.default_afm_time = 17
+define config.default_afm_enable = False
+init python:
+    # Route keyboard shortcuts through the same confirmation as the dialogue bar.
+    config.keymap["story_skip"] = config.keymap["skip"] + config.keymap["toggle_skip"] + config.keymap["fast_skip"]
+    for skip_key in ("skip","toggle_skip","fast_skip"):
+        config.keymap[skip_key] = []
+
 define config.confirm_screen = True
 define config.quit_action = Quit(confirm=True)
 define config.check_conflicting_properties = True
@@ -59,6 +74,7 @@ init python:
     def confirmation_text(message):
         return {layout.QUIT:"确定要退出游戏吗？",layout.MAIN_MENU:"要回到主菜单吗？未保存的进度会丢失。",
                 layout.LOADING:"读取存档会替换当前进度，确定继续吗？",
+                layout.DELETE_SAVE:"确定删除这个存档吗？删除后无法恢复。图鉴和结局收集会保留。",
                 layout.OVERWRITE_SAVE:"这个位置已有存档，确定覆盖吗？",
                 layout.FAST_SKIP_UNSEEN:"要跳过尚未读过的对白吗？"}.get(message,message)
 
@@ -74,9 +90,9 @@ screen main_menu():
     text "下北泽   /   SIDE B" pos (64,87) size 21 color "#f6bc80"
     text "有你的地方" pos (60,126) size 73
     vbox:
-        pos (64,257)
+        pos (64,207)
         spacing 8
-        for caption,act in [("开始旅程",Start()),("继续上次",Continue()),("读取存档",ShowMenu("load")),("剧情分支",ShowMenu("branches")),("游戏设置",ShowMenu("settings")),("退出游戏",Quit(confirm=True))]:
+        for caption,act in [("开始旅程",Start()),("继续上次",Confirm("确定载入最近的存档吗？",Continue(confirm=False),confirm_selected=True)),("读取存档",ShowMenu("load")),("剧情分支",ShowMenu("branches")),("角色图鉴",ShowMenu("gallery")),("游戏设置",ShowMenu("settings")),("退出游戏",Quit(confirm=True))]:
             textbutton caption action act xsize 350 ysize 48 background "#244157" hover_background "#a84434" text_size 23
     $ collected = len(persistent.found)
     text "结局收集    [collected]  /  14" pos (64,607) color "#ffc995" size 20
@@ -115,7 +131,7 @@ screen pause_menu():
     vbox:
         pos (78,155)
         spacing 13
-        for caption,act in [("继续阅读",Return()),("保存进度",ShowMenu("save")),("读取存档",ShowMenu("load")),("剧情分支",ShowMenu("branches")),("游戏设置",ShowMenu("settings")),("返回主菜单",MainMenu()),("退出游戏",Quit(confirm=True))]:
+        for caption,act in [("继续阅读",Return()),("保存进度",ShowMenu("save")),("读取存档",ShowMenu("load")),("剧情分支",ShowMenu("branches")),("角色图鉴",ShowMenu("gallery")),("游戏设置",ShowMenu("settings")),("返回主菜单",MainMenu()),("退出游戏",Quit(confirm=True))]:
             textbutton caption action act xsize 355 background "#23465e" hover_background "#aa4739"
     add backdrop(0) pos (527,170) xysize (640,360)
     text progress_name(leg) pos (527,548) color "#ffca96"
@@ -265,16 +281,20 @@ screen slots(saving):
         pos (72,151)
         spacing 21
         for i in range(1,7):
-            button:
+            fixed:
                 xysize (362,222)
-                background "#214459"
-                hover_background "#a34838"
-                action (FileSave(i) if saving else FileLoad(i))
-                vbox:
-                    spacing 5
-                    add FileScreenshot(i) xysize (240,135)
-                    text FileTime(i,format="%m/%d   %H:%M",empty="空白") size 19
-                    text FileSaveName(i) size 16 color "#ffca96"
+                button:
+                    xysize (362,222)
+                    background "#214459"
+                    hover_background "#a34838"
+                    action (FileSave(i, confirm=True) if saving else Confirm("确定载入这个存档吗？未保存的进度会丢失。",FileLoad(i,confirm=False),confirm_selected=True))
+                    vbox:
+                        spacing 5
+                        add FileScreenshot(i) xysize (240,135)
+                        text FileTime(i,format="%m/%d   %H:%M",empty="空白") size 19
+                        text FileSaveName(i) size 16 color "#ffca96"
+                if FileLoadable(i):
+                    textbutton "删除" action FileDelete(i, confirm=True) pos (277,143) padding (12,7) text_size 18 background "#763d3c" hover_background "#bb493b"
     hbox:
         pos (72,630)
         spacing 12
@@ -319,12 +339,15 @@ screen say(who,what):
         add Solid("#f6b77b") xysize (76,4) xpos 72
         text (who or "王禾  /  独白") id "who" pos (72,18) color "#ffc18a" size 25
         text what id "what" pos (72,66) xmaximum 1136 size 27 line_spacing 4
+    $ skip_target = "replay%d" % leg if leg < 12 else "finish%d" % (leg-12)
+    $ skip_prompt = "确定快进到下一个选择点吗？" if leg < 12 else "确定快进到本分支的结局画面吗？"
+    $ skip_action = Confirm(skip_prompt,[Preference("auto-forward","disable"),Stop("sound"),Jump(skip_target)],confirm_selected=True)
+    key "story_skip" action skip_action
     hbox:
-        pos (614,516)
+        pos (538,516)
         spacing 3
-        $ skip_target = "replay%d" % leg if leg < 12 else "finish%d" % (leg-12)
-        for caption,act in [("回退",Rollback()),("快进",[Stop("sound"),Jump(skip_target)]),("存档",ShowMenu("save")),("读档",ShowMenu("load")),("分支",ShowMenu("branches")),("菜单",ShowMenu("pause_menu"))]:
-            button id caption action act xsize 98 padding (5,9):
+        for caption,act in [("回退",Rollback()),("暂停自动" if preferences.afm_enable else "自动播放",[Preference("auto-forward time",17),Preference("auto-forward","toggle")]),("快进",skip_action),("存档",ShowMenu("save")),("读档",ShowMenu("load")),("分支",ShowMenu("branches")),("菜单",ShowMenu("pause_menu"))]:
+            button id caption action act xsize 98 padding (5,9) background ("#a34838" if caption=="暂停自动" else "#10273bef") hover_background "#ab493a":
                 text caption size 18 xalign .5 insensitive_color "#8897a3"
 screen spoiler_toggle(px,py):
     textbutton ("坏结局提示    开" if persistent.show_bad else "坏结局提示    关") action ToggleField(persistent,"show_bad") pos (px,py) xsize 240 text_size 21 background ("#93403b" if persistent.show_bad else "#26455a") hover_background "#a54e3c"
@@ -362,3 +385,53 @@ screen finale(idx):
 
 
 
+
+define biographies = (
+    "宁波来的机器人工程学生。擅长把坏掉的东西修好，轮到自己开口，常常要先在心里排练三遍。随身带着一台叫小满的道歉机。",
+    "王禾的室友，自动化专业。能在一堆报错里一眼找到问题，也能在朋友说没事的时候，听出那句没说完的话。",
+    "来自福州，学的是船舶制造。脚上那双拖鞋的出勤率比他本人还高。爱打游戏，对船也颇有研究。",
+    "重庆来的金融系同学。习惯用预算解决问题。跟他一起出门，最难回答的往往是他那句，够不够？",
+    "王禾在下北泽认识的鼓手，如今成了日本首相。日程排得很满，敲起鼓来，还是当年那股不肯让拍子的劲儿。",
+    "中日混血，在日本读完高中，来中国上大学，成了王禾的同学。能在两种语言之间来回切换，偏偏有些话用哪一种都难开口。",
+    "住在王禾手机里的人工智能。写程序、排行程都很在行。嘴上总嫌用户麻烦，回消息却比谁都快。",
+    "来自金门的布商，做过伞，也懂裁缝。出门随身带账本。要想知道他哪天过得开心，得看那天的支出明细。",
+    "王禾的同学，消息灵通，热心帮忙。托他找一个人，他能从打印店抱回整整一摞。",
+    "早苗的义父，美国总统。热衷给女儿安排相亲，自认非常懂得控制发言时间，尤其擅长把童年讲成一个独立章节。",
+)
+screen gallery():
+    tag menu
+    default chosen = next((k for k in range(len(cast_names)) if k in persistent.met), 0)
+    default dressed = False
+    use panel_heading("角色图鉴")
+    $ total_met = sum(k in persistent.met for k in range(len(cast_names)))
+    text "已相遇   [total_met] / 10" pos (290,62) size 21 color "#ffca96"
+    vbox:
+        pos (72,127)
+        spacing 5
+        for k, title in enumerate(cast_names):
+            $ known_actor = k in persistent.met
+            textbutton ("%02d     %s"%(k+1,title if known_actor else "尚未相遇")):
+                action [SetScreenVariable("chosen",k),SetScreenVariable("dressed",False)]
+                sensitive known_actor
+                selected (chosen==k and known_actor)
+                background "#214459"
+                selected_background "#a34838"
+                hover_background "#ae5946"
+                xysize (264,49)
+                text_size 21
+                text_xalign 0.0
+    add Solid("#18394e") pos (360,127) xysize (848,535)
+    if chosen in persistent.met:
+        add Transform(portrait(10 if dressed else chosen),zoom=535.0/720) xpos 584 xanchor .5 ypos 127
+        vbox:
+            pos (814,212)
+            xsize 350
+            spacing 22
+            text ("人物档案   /   %02d"%(chosen+1)) color "#ffca96" size 19
+            text cast_names[chosen] size 42
+            add Solid("#ffca96") xysize (52,3)
+            text biographies[chosen] size 23 line_spacing 7
+            if chosen==7 and 10 in persistent.met:
+                textbutton ("换回西装" if dressed else "查看紫色长裙") action ToggleScreenVariable("dressed") text_size 20
+    else:
+        text "旅途中遇到角色后，即可在这里查看立绘和简介。" pos (784,393) anchor (.5,.5) size 24 color "#ffca96"
