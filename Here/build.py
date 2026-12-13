@@ -100,17 +100,36 @@ for s in lines:
             out.append('label bad%d:'%idx)
             segment=12+idx
             emit('$ ending_id = %d'%idx)
-        emit('scene black with fade')
+            early_theme = b in ('海难', '坠机')
+            if early_theme:
+                emit('play badtheme "fx/seeyouagain.wav" loop')
+            emit('scene expression backdrop(%d) as bg with dissolve' % (28+idx))
+        else:
+            emit('scene black with fade')
         actor=None
     elif a=='~':
         if idx in (0,2,3,4,10):
             dialogue('后来，我在学校的金智楼坠楼自尽。')
+        if idx < 11 and not early_theme:
+            # The last say may be appended above. Cue it before the player reads it.
+            final_line = out.pop()
+            assert final_line.startswith('    "')
+            if idx in (0,2,3,4,10):
+                emit('scene expression backdrop(39) as bg with dissolve')
+            cue = 'play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed'
+            emit(cue)
+            out.append(final_line)
         out.append('label finish%d:'%idx)
+        if idx < 11 and not early_theme:
+            # Fast-forward jumps here without the last say.
+            emit(cue)
         emit('$ persistent.found.add(endings[%d])'%idx)
         emit('$ renpy.save_persistent()')
         if idx>=11:
             sound('finish')
         emit('call screen finale(%d)'%idx)
+        if idx<11:
+            emit('stop badtheme fadeout 0.0')
         emit('return')
         if idx<11:
             segment=gate
@@ -126,6 +145,7 @@ for s in lines:
 assert len(counts)==26,counts
 for i,(n,title,person) in enumerate(replays):
     out.append('label replay%d:'%i)
+    emit('stop badtheme fadeout 0.0')
     emit('$ ending_id = -1')
     scene(n,title)
     if person is not None and person<8:
@@ -138,4 +158,5 @@ out.insert(0,'define leg_sizes = '+repr([counts[i] for i in range(26)]))
 body=''.join(text)
 print('Dialogue characters:',len(body),'Han:',len(re.findall('[一-鿿]',body)),'lines:',len(text),'FX:',sounds)
 print('Legs:',sorted(counts.items()))
+
 

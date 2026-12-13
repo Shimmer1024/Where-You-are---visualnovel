@@ -389,7 +389,7 @@ label fork0:
             jump bad0
 label bad0:
     $ ending_id = 0
-    scene black with fade
+    scene expression backdrop(28) as bg with dissolve
     $ leg, page_no = 12, 1
     $ save_name = progress_name(leg)
     "我让古天于替我跟老师请个假。小满在器材柜里没关机，一张接一张地写字，直到把纸全用光了。"
@@ -404,11 +404,15 @@ label bad0:
     $ leg, page_no = 12, 6
     "那一晚过后，我和同学们慢慢断了联系，连古天于也没能再见到我。"
     $ leg, page_no = 12, 7
+    scene expression backdrop(39) as bg with dissolve
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "后来，我在学校的金智楼坠楼自尽。"
 label finish0:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[0])
     $ renpy.save_persistent()
     call screen finale(0)
+    stop badtheme fadeout 0.0
     return
 label good0:
     $ gate = 1
@@ -798,7 +802,7 @@ label fork1:
             jump bad1
 label bad1:
     $ ending_id = 1
-    scene black with fade
+    scene expression backdrop(29) as bg with dissolve
     $ leg, page_no = 13, 1
     $ save_name = progress_name(leg)
     "第二天也有每日委托。这个发现让我足足忙了三个学期。"
@@ -813,11 +817,14 @@ label bad1:
     $ leg, page_no = 13, 6
     "古天于搬出宿舍那天，问我这学期还有几门要补。我把桌上旧报名表翻过来，列了一张长长的清单。"
     $ leg, page_no = 13, 7
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "直到留级通知寄到宁波，我才发觉，最近唯一主动约我出门的人是快递员。"
 label finish1:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[1])
     $ renpy.save_persistent()
     call screen finale(1)
+    stop badtheme fadeout 0.0
     return
 label good1:
     $ gate = 2
@@ -1067,7 +1074,7 @@ label fork2:
             jump bad2
 label bad2:
     $ ending_id = 2
-    scene black with fade
+    scene expression backdrop(30) as bg with dissolve
     $ leg, page_no = 14, 1
     $ save_name = progress_name(leg)
     "我告诉店主不用了，麻烦他当我没来过。又请他替我把那六十日元投进街口的捐款箱。"
@@ -1082,11 +1089,15 @@ label bad2:
     $ leg, page_no = 14, 6
     "我慢慢不再出门。那张找零单还停在三年前的傍晚，悔恨却占满了我往后的生活。"
     $ leg, page_no = 14, 7
+    scene expression backdrop(39) as bg with dissolve
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "后来，我在学校的金智楼坠楼自尽。"
 label finish2:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[2])
     $ renpy.save_persistent()
     call screen finale(2)
+    stop badtheme fadeout 0.0
     return
 label good2:
     $ gate = 3
@@ -1463,7 +1474,7 @@ label fork3:
             jump bad3
 label bad3:
     $ ending_id = 3
-    scene black with fade
+    scene expression backdrop(31) as bg with dissolve
     $ leg, page_no = 15, 1
     $ save_name = progress_name(leg)
     "我按下那个蓝色按钮的时候，还存着一丝侥幸。她每天都喊我的名字，连我家楼下那家酸菜鱼几点关门都知道。也许这回，她能认得出我。"
@@ -1479,11 +1490,15 @@ label bad3:
     $ leg, page_no = 15, 6
     "后来学校收到那封申请的回信。老师替我问起原来那位助手能不能一起转过去。对方说，没有查到她的记录。"
     $ leg, page_no = 15, 7
+    scene expression backdrop(39) as bg with dissolve
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "后来，我在学校的金智楼坠楼自尽。"
 label finish3:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[3])
     $ renpy.save_persistent()
     call screen finale(3)
+    stop badtheme fadeout 0.0
     return
 label good3:
     $ gate = 4
@@ -1774,7 +1789,7 @@ label fork4:
             jump bad4
 label bad4:
     $ ending_id = 4
-    scene black with fade
+    scene expression backdrop(32) as bg with dissolve
     $ leg, page_no = 16, 1
     $ save_name = progress_name(leg)
     "我跟着高钳离开大厅。临走时有人叫我们，同一趟船的老师追到门口，把我们没拿的发票送了出来。"
@@ -1794,11 +1809,15 @@ label bad4:
     $ leg, page_no = 16, 8
     "后来同学们又去了一趟宁波，替我领回落在港口的小满。我一直害怕见他们，没能当面说声谢谢。"
     $ leg, page_no = 16, 9
+    scene expression backdrop(39) as bg with dissolve
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "后来，我在学校的金智楼坠楼自尽。"
 label finish4:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[4])
     $ renpy.save_persistent()
     call screen finale(4)
+    stop badtheme fadeout 0.0
     return
 label good4:
     $ gate = 5
@@ -2230,7 +2249,8 @@ label fork5:
             jump bad5
 label bad5:
     $ ending_id = 5
-    scene black with fade
+    play badtheme "fx/seeyouagain.wav" loop
+    scene expression backdrop(33) as bg with dissolve
     $ leg, page_no = 17, 1
     $ save_name = progress_name(leg)
     "我点了录像。镜头里，船长向前迈了一步。高钳猛地转动了手里的舵。"
@@ -2246,6 +2266,7 @@ label finish5:
     $ persistent.found.add(endings[5])
     $ renpy.save_persistent()
     call screen finale(5)
+    stop badtheme fadeout 0.0
     return
 label good5:
     $ gate = 6
@@ -2391,7 +2412,7 @@ label fork6:
             jump bad6
 label bad6:
     $ ending_id = 6
-    scene black with fade
+    scene expression backdrop(34) as bg with dissolve
     $ leg, page_no = 18, 1
     $ save_name = progress_name(leg)
     "我扶着高钳往外走，撞上赶来的船长。那句「快掉头」喊得太响，旁边一位老先生以为船要出事，伸手抱住了救生圈。"
@@ -2407,11 +2428,14 @@ label bad6:
     $ leg, page_no = 18, 6
     "克劳德" "入境失败。唯一成功出境的是你母亲的汤圆。它们已被全员吃完。"
     $ leg, page_no = 18, 7
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "我打电话请绫华去唱片店，把我的歉意带到。她说好，过了一会儿又问，王禾，你以后遇到事，能不能先停下来听别人把话讲完？"
 label finish6:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[6])
     $ renpy.save_persistent()
     call screen finale(6)
+    stop badtheme fadeout 0.0
     return
 label good6:
     $ gate = 7
@@ -2578,7 +2602,8 @@ label fork7:
             jump bad7
 label bad7:
     $ ending_id = 7
-    scene black with fade
+    play badtheme "fx/seeyouagain.wav" loop
+    scene expression backdrop(35) as bg with dissolve
     $ leg, page_no = 19, 1
     $ save_name = progress_name(leg)
     "我看了眼飞行员，想说算了，又觉得一开口他们准要说我扫兴。"
@@ -2592,6 +2617,7 @@ label finish7:
     $ persistent.found.add(endings[7])
     $ renpy.save_persistent()
     call screen finale(7)
+    stop badtheme fadeout 0.0
     return
 label good7:
     $ gate = 8
@@ -2768,7 +2794,7 @@ label fork8:
             jump bad8
 label bad8:
     $ ending_id = 8
-    scene black with fade
+    scene expression backdrop(36) as bg with dissolve
     $ leg, page_no = 20, 1
     $ save_name = progress_name(leg)
     "我回了句「马上到」，关掉了手机提示。"
@@ -2790,11 +2816,14 @@ label bad8:
     $ leg, page_no = 20, 9
     "聊天列表里，东京的那几个人已经很久没说话。我把没能发出去的那些借口删得干干净净，给绫华写了一封道歉信。"
     $ leg, page_no = 20, 10
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "最末尾那句「你能原谅我吗」，我想了想，也删掉了。她已经等过我整整一个晚上了。"
 label finish8:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[8])
     $ renpy.save_persistent()
     call screen finale(8)
+    stop badtheme fadeout 0.0
     return
 label good8:
     $ gate = 9
@@ -2915,7 +2944,7 @@ label fork9:
             jump bad9
 label bad9:
     $ ending_id = 9
-    scene black with fade
+    scene expression backdrop(37) as bg with dissolve
     $ leg, page_no = 21, 1
     $ save_name = progress_name(leg)
     "我满脑子都是那几块板子。我推开拦着我的人，闯进了更衣室。"
@@ -2928,11 +2957,14 @@ label bad9:
     $ leg, page_no = 21, 5
     "我最终因伤人入狱。寄给受伤者的道歉信收到一封回信，是家里人代笔的，说他还要养很久，剧团暂时找了别人接手。"
     $ leg, page_no = 21, 6
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "我在纸上写了一遍又一遍他的名字。那天在走廊里，他也向我说过。那时我只顾着告诉他，我的机器叫什么。"
 label finish9:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[9])
     $ renpy.save_persistent()
     call screen finale(9)
+    stop badtheme fadeout 0.0
     return
 label good9:
     $ gate = 10
@@ -3141,7 +3173,7 @@ label fork10:
             jump bad10
 label bad10:
     $ ending_id = 10
-    scene black with fade
+    scene expression backdrop(38) as bg with dissolve
     $ leg, page_no = 22, 1
     $ save_name = progress_name(leg)
     "那天下午，我站在灯光底下，跟评委说起自己喜欢的人。说来奇怪，他们都听得很认真。我真正想讲给她听的那个人，却一直等在空椅子旁边。"
@@ -3161,11 +3193,15 @@ label bad10:
     $ leg, page_no = 22, 8
     "后来我把照片扣在桌子上，却再也摆脱不了错过她的痛苦。"
     $ leg, page_no = 22, 9
+    scene expression backdrop(39) as bg with dissolve
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     "后来，我在学校的金智楼坠楼自尽。"
 label finish10:
+    play badtheme "fx/badend_loop.ogg" loop fadein 0.08 if_changed
     $ persistent.found.add(endings[10])
     $ renpy.save_persistent()
     call screen finale(10)
+    stop badtheme fadeout 0.0
     return
 label good10:
     $ gate = 11
@@ -4720,6 +4756,7 @@ label finish13:
     call screen finale(13)
     return
 label replay0:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "金智楼前  /  移动书写平台展位"
     scene expression backdrop(12) as bg with dissolve
@@ -4728,6 +4765,7 @@ label replay0:
     $ save_name = progress_name(leg)
     jump fork0
 label replay1:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "男寝  /  上铺靠墙的一角"
     scene expression backdrop(13) as bg with dissolve
@@ -4736,6 +4774,7 @@ label replay1:
     $ save_name = progress_name(leg)
     jump fork1
 label replay2:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "金智楼  /  熄灯以前"
     scene expression backdrop(3) as bg with dissolve
@@ -4744,6 +4783,7 @@ label replay2:
     $ save_name = progress_name(leg)
     jump fork2
 label replay3:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "出发前一周  /  金智楼 / 联调之夜"
     scene expression backdrop(3) as bg with dissolve
@@ -4752,6 +4792,7 @@ label replay3:
     $ save_name = progress_name(leg)
     jump fork3
 label replay4:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "宁波港  /  候船大厅"
     scene expression backdrop(16) as bg with dissolve
@@ -4760,6 +4801,7 @@ label replay4:
     $ save_name = progress_name(leg)
     jump fork4
 label replay5:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "东海  /  驾驶舱参观时间"
     scene expression backdrop(5) as bg with dissolve
@@ -4768,6 +4810,7 @@ label replay5:
     $ save_name = progress_name(leg)
     jump fork5
 label replay6:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "太平洋  /  周四午后 / 服务台"
     scene expression backdrop(19) as bg with dissolve
@@ -4776,6 +4819,7 @@ label replay6:
     $ save_name = progress_name(leg)
     jump fork6
 label replay7:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "东京湾  /  袁家的直升机"
     scene expression backdrop(6) as bg with dissolve
@@ -4784,6 +4828,7 @@ label replay7:
     $ save_name = progress_name(leg)
     jump fork7
 label replay8:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "歌舞伎町  /  户外楼梯"
     scene expression backdrop(7) as bg with dissolve
@@ -4792,6 +4837,7 @@ label replay8:
     $ save_name = progress_name(leg)
     jump fork8
 label replay9:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "排练场  /  侧台"
     scene expression backdrop(20) as bg with dissolve
@@ -4800,6 +4846,7 @@ label replay9:
     $ save_name = progress_name(leg)
     jump fork9
 label replay10:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "隅田川边  /  下午三点二十"
     scene expression backdrop(10) as bg with dissolve
@@ -4808,6 +4855,7 @@ label replay10:
     $ save_name = progress_name(leg)
     jump fork10
 label replay11:
+    stop badtheme fadeout 0.0
     $ ending_id = -1
     $ place = "绿篷下  /  唱片的另一面"
     scene expression backdrop(27) as bg with dissolve

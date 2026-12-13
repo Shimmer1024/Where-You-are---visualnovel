@@ -29,6 +29,7 @@ style button_text:
     size 24
     xalign 0.5
 init python:
+    renpy.music.register_channel("badtheme", mixer="sfx", loop=True, stop_on_mute=False)
     def backdrop(i):
         j = i % 4
         return Transform("art/%d.png" % (2+i//4), crop=(836*(j%2)+6,470*(j//2)+5,824,460), size=(1280,720))
@@ -36,7 +37,7 @@ init python:
         x,w = [(0,409),(416,413),(838,415),(1265,407),(0,414),(421,381),(811,456),(1275,397)][i]
         return Transform("art/%d.png" % (i//4),crop=(x,0,w,941),zoom=.765)
 
-define config.version = "2.0"
+define config.version = "1.1.0"
 define config.confirm_screen = True
 define config.quit_action = Quit(confirm=True)
 define config.check_conflicting_properties = True
@@ -342,8 +343,8 @@ screen choice(items):
     use spoiler_toggle(60,615)
     textbutton "游戏菜单" action ShowMenu("pause_menu") pos (1060,615)
 screen finale(idx):
-    add backdrop(([11,8,3][idx-11] if idx>=11 else 0))
-    add Solid("#071a2dcc")
+    add backdrop(([11,8,3][idx-11] if idx>=11 else 28+idx))
+    add Solid("#071a2dcc" if idx>=11 else "#071a2d99")
     vbox:
         align (.5,.5)
         spacing 24
