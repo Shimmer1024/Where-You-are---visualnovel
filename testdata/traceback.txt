@@ -1,0 +1,68 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/script.rpy", line 384, in script
+    menu:
+  File "game/ui.rpy", line 111, in execute
+    screen choice(items):
+  File "game/ui.rpy", line 111, in execute
+    screen choice(items):
+  File "game/ui.rpy", line 112, in execute
+    if checking:
+  File "game/ui.rpy", line 114, in execute
+    timer .02 action items[test_index].action
+  File "game/ui.rpy", line 114, in keywords
+    timer .02 action items[test_index].action
+  File "game/ui.rpy", line 114, in <module>
+    timer .02 action items[test_index].action
+IndexError: list index out of range
+
+-- Full Traceback ------------------------------------------------------------
+
+Full traceback:
+  File "game/script.rpy", line 384, in script
+    menu:
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\ast.py", line 1632, in execute
+    choice = renpy.exports.menu(choices, self.set, args, kwargs, item_arguments)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\exports\menuexports.py", line 134, in menu
+    rv = renpy.store.menu(new_items)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\exports\menuexports.py", line 424, in display_menu
+    rv = renpy.ui.interact(mouse='menu', type=type, roll_forward=roll_forward)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "E:\workspace\create_gal\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/ui.rpy", line 111, in execute
+    screen choice(items):
+  File "game/ui.rpy", line 111, in execute
+    screen choice(items):
+  File "game/ui.rpy", line 112, in execute
+    if checking:
+  File "game/ui.rpy", line 114, in execute
+    timer .02 action items[test_index].action
+  File "game/ui.rpy", line 114, in keywords
+    timer .02 action items[test_index].action
+  File "game/ui.rpy", line 114, in <module>
+    timer .02 action items[test_index].action
+IndexError: list index out of range
+
+Windows-10-10.0.26100 
+Ren'Py 8.3.7.25031702
+有你的地方 
+Sun Dec 13 14:43:32 2026
