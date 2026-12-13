@@ -1,4 +1,4 @@
-# In Your Place有你的地方
+# Where You Are有你的地方
 
 这个是我自己鬼脑发动，写的人设和结局，让gpt6.3astra基于renpy生成的galgame
 
